@@ -208,7 +208,7 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
         continue;
 
       // set parent to Popup
-      auto popupFF = new PopupFieldFormat(static_cast<QObject*>(newPopup));
+      auto* popupFF = new PopupFieldFormat(static_cast<QObject*>(newPopup));
       popupFF->setDecimalPlaces(2);
       popupFF->setUseThousandsSeparator(true);
       field->setFormat(popupFF);
@@ -227,6 +227,21 @@ bool IdentifyController::canNext() const
 bool IdentifyController::canPrev() const
 {
   return m_currentPopupIndex > 0;
+}
+
+QString IdentifyController::resultPositionLabel() const
+{
+  if (m_currentPopupIndex < 0)
+  {
+    return {};
+  }
+
+  return QString{"%1 of %2"}.arg(m_currentPopupIndex + 1).arg(m_popups.size());
+}
+
+int IdentifyController::numberOfResults() const
+{
+  return m_popups.size();
 }
 
 PopupDefinition* IdentifyController::getPopupDefinitionForUrl(const QString& url, const QString& group)

@@ -17,6 +17,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.Material
+import QtQuick.Layouts
 import QtQuick.Window
 import QtQml.Models
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
@@ -232,6 +233,203 @@ Handheld {
             onCoordinatesSelected: mapToolRow.selectCoordinateTool();
         }
 
+        Rectangle {
+            property bool expanded: true
+            property int imageDimension: 25 * scaleFactor
+            id: identifyResultsContainer
+            anchors {
+                top: sceneView.top
+            }
+            clip: true
+            width: sceneView.width
+            height: expanded ? sceneView.height : popupHeader.height
+            visible: false
+            onVisibleChanged: {
+                expanded = visible
+            }
+
+            Behavior on height {
+                NumberAnimation { duration: 100 }
+            }
+
+            Rectangle {
+
+                visible: identifyResultsContainer.expanded
+
+                anchors {
+                    top: popupHeader.bottom
+                    bottom: parent.bottom
+                }
+                width: parent.width
+
+                Toolkit.PopupView {
+                    id: identifyResults
+
+                    anchors {
+                        top: parent.top
+                        bottom: popupFooter.top
+                    }
+                    width: parent.width
+
+                    closeCallback: null
+                    onPopupChanged: {
+                        if (identifyResults.popup) {
+                            identifyResultsContainer.expanded = true;
+                        }
+                    }
+                }
+
+
+                Rectangle {
+                    id: popupFooter
+                    anchors {
+                        bottom: parent.bottom
+                        horizontalCenter: parent.horizontalCenter
+                    }
+                    width: parent.width
+                    height: btnPrev.height
+                    color: Material.primaryColor
+
+                    Image {
+                        id: btnPrev
+                        visible: identifyController.canPrev
+                        source: DsaResources.iconBack
+                        height: identifyResultsContainer.imageDimension
+                        width: height
+                        anchors {
+                            left: parent.left
+                        }
+
+                        MouseArea {
+                            anchors {
+                                fill: parent
+                            }
+
+                            onClicked: {
+                                identifyController.prevPopup();
+                            }
+                        }
+                    }
+
+                    Image {
+                        id: imgResultPosition
+                        height: identifyResultsContainer.imageDimension
+                        width: height
+                        source: DsaResources.iconListView
+                        anchors {
+                            right: lblResultPosition.left
+                        }
+                    }
+
+                    Label {
+                        id: lblResultPosition
+                        text: identifyController.resultPositionLabel
+                        anchors {
+                            horizontalCenter: parent.horizontalCenter
+                            verticalCenter: parent.verticalCenter
+                        }
+                    }
+
+                    Image {
+                        id: btnNext
+                        visible: identifyController.canNext
+                        source: DsaResources.iconBack
+                        height: identifyResultsContainer.imageDimension
+                        width: height
+                        rotation: 180
+                        anchors {
+                            right: parent.right
+                        }
+
+                        MouseArea {
+                            onClicked: {
+                                identifyController.nextPopup();
+                            }
+                            anchors {
+                                fill: parent
+                            }
+                        }
+                    }
+                }
+            }
+
+            Rectangle {
+                id: popupHeader
+
+                anchors {
+                    left: parent.left
+                    right: parent.right
+                    top: parent.top
+                }
+
+                height: btnPopupHeaderExpand.height
+
+                color: Material.primaryColor
+
+                Rectangle {
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                    }
+
+                    Image {
+                        id: btnPopupHeaderExpand
+                        source: DsaResources.iconBack
+                        rotation: identifyResultsContainer.expanded ? 270 : 180
+                        height: identifyResultsContainer.imageDimension
+                        width: height
+                        anchors {
+                            left: parent.left
+                        }
+
+                        Behavior on rotation {
+                            NumberAnimation { duration: 100 }
+                        }
+
+                        MouseArea {
+                            anchors {
+                                fill: parent
+                            }
+
+                            onClicked: {
+                                identifyResultsContainer.expanded = !identifyResultsContainer.expanded
+                            }
+                        }
+                    }
+
+                    Label {
+                        id: lblPopupHeader
+                        text: "Identify Results"
+                        anchors {
+                            horizontalCenter: parent.horizontalCenter
+                            verticalCenter: btnPopupHeaderExpand.verticalCenter
+                        }
+                    }
+
+                    Image {
+                        source: DsaResources.iconClose
+                        height: identifyResultsContainer.imageDimension
+                        width: height
+                        anchors {
+                            right: parent.right
+                        }
+
+                        MouseArea {
+                            anchors {
+                                fill: parent
+                            }
+
+                            onClicked: {
+
+                                identifyResultsContainer.visible = false;
+                                identifyController.clearPopups();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         MessageFeeds {
             id: messageFeedsTool
             anchors {
@@ -435,60 +633,6 @@ Handheld {
                     visible = false;
                 else
                     visible = true;
-            }
-        }
-
-        Rectangle {
-            id: identifyResultsContainer
-            anchors {
-                left: sceneView.left
-                top: sceneView.top
-                right: sceneView.right
-                bottom: sceneView.attributionTop
-            }
-            visible: false
-
-            Toolkit.PopupView {
-                id: identifyResults
-                anchors.fill: parent
-
-                closeCallback: () => {
-                    identifyResultsContainer.visible = false;
-                    identifyController.clearPopups();
-                }
-            }
-
-            Rectangle {
-                anchors {
-                    left: parent.left
-                    right: parent.right
-                    bottom: parent.bottom
-                    margins: 5
-                }
-
-                Button {
-                    text: "Back"
-                    visible: identifyController.canPrev
-                    anchors {
-                        left: parent.left
-                        bottom: parent.bottom
-                    }
-                    onClicked: {
-                        identifyController.prevPopup();
-                    }
-                }
-
-                Button {
-                    text: "Next"
-                    visible: identifyController.canNext
-                    anchors {
-                        right: parent.right
-                        bottom: parent.bottom
-                    }
-                    onClicked: {
-                        identifyController.nextPopup();
-                    }
-                }
             }
         }
 

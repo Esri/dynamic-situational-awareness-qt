@@ -41,14 +41,18 @@ namespace Esri::ArcGISRuntime
   class Popup;
 } // namespace Esri::ArcGISRuntime
 
+Q_MOC_INCLUDE("LayerResultListModel.h")
+
 namespace Dsa
 {
+  class LayerResultListModel;
 
   class IdentifyController : public AbstractTool
   {
     Q_OBJECT
 
     Q_PROPERTY(Esri::ArcGISRuntime::Popup* popup READ popup NOTIFY popupChanged)
+    Q_PROPERTY(LayerResultListModel* results READ results NOTIFY resultsChanged)
     Q_PROPERTY(bool canNext READ canNext NOTIFY popupChanged)
     Q_PROPERTY(bool canPrev READ canPrev NOTIFY popupChanged)
     Q_PROPERTY(QString resultPositionLabel READ resultPositionLabel NOTIFY popupChanged)
@@ -64,9 +68,11 @@ namespace Dsa
     Q_INVOKABLE void nextPopup();
     Q_INVOKABLE void prevPopup();
     Q_INVOKABLE void clearPopups();
+    Q_INVOKABLE void resetResults();
 
   signals:
     void popupChanged();
+    void resultsChanged();
 
   private:
     bool addGeoElementPopup(Esri::ArcGISRuntime::GeoElement* geoElement, const QString& popupTitle);
@@ -76,11 +82,13 @@ namespace Dsa
     QString resultPositionLabel() const;
     int numberOfResults() const;
     Esri::ArcGISRuntime::PopupDefinition* getPopupDefinitionForUrl(const QString& url, const QString& group = "");
+    LayerResultListModel* results() const;
 
     double m_tolerance = 5.0;
     int m_currentPopupIndex = -1;
     std::vector<Esri::ArcGISRuntime::Popup*> m_popups;
     std::unordered_map<QString, std::unordered_map<QString, Esri::ArcGISRuntime::PopupDefinition*>> m_popupDefinitions;
+    LayerResultListModel* m_results = nullptr;
   };
 
   // some shortcuts for working with multiple identify operation futures in a single 'QtFuture::whenAll' handler

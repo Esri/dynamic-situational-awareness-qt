@@ -247,12 +247,18 @@ Vehicle {
         }
 
         PopupPanel {
+            id: identifyResults
             visible: false
             isCollapsable: false
             anchors {
                 top: sceneView.top
                 right: sceneView.right
                 bottom: sceneView.attributionTop
+            }
+
+            onClosed: {
+                identifyController.clearPopups();
+                identifyController.resetResults();
             }
 
             width: drawer.width
@@ -498,7 +504,9 @@ Vehicle {
         onPopupChanged: {
             if (popup) {
                 identifyResults.popup = popup;
-                identifyResultsContainer.visible = true;
+                identifyResults.results = identifyController.results;
+                identifyResults.swapPanel()
+                identifyResults.visible = true;
             }
         }
     }

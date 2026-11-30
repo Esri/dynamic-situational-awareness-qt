@@ -71,14 +71,7 @@ namespace Dsa
   {
     const int s = count();
     beginInsertRows({}, s, s);
-    auto* f = new FeatureResult(title, this);
-    static int rotation = 0;
-    for (int i = 0; i < rotation % 4; i++)
-    {
-      f->subFeatures()->addSubFeature(QString::number(i));
-    }
-    m_items.push_back(f);
-    rotation++;
+    m_items.push_back(new FeatureResult(title, this));
     endInsertRows();
 
     emit dataChanged();

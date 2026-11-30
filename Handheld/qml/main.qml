@@ -234,6 +234,7 @@ Handheld {
         }
 
         PopupPanel {
+            id: identifyResults
             visible: false
             isCollapsable: true
             anchors {
@@ -241,6 +242,11 @@ Handheld {
                 right: sceneView.right
                 left: sceneView.left
                 bottom: sceneView.attributionTop
+            }
+
+            onClosed: {
+                identifyController.clearPopups();
+                identifyController.resetResults();
             }
         }
 
@@ -508,7 +514,9 @@ Handheld {
         onPopupChanged: {
             if (popup) {
                 identifyResults.popup = popup;
-                identifyResultsContainer.visible = true;
+                identifyResults.results = identifyController.results;
+                identifyResults.swapPanel()
+                identifyResults.visible = true;
             }
         }
     }

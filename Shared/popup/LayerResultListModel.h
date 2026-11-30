@@ -53,7 +53,8 @@ namespace Dsa
 
     int count() const;
 
-    void addLayerResult(const QString& layerName);
+    void addFeatureResultForLayer(const QString& layerName, const QString& featureTitle);
+    void addSubFeatureResultForFeature(const QString& layerName, const QString& featureTitle, const QString& subFeatureTimeStamp);
 
     Q_INVOKABLE QAbstractListModel* features(int index);
 

@@ -1,11 +1,15 @@
 import QtQuick
 import QtQuick.Controls
+import Esri.ArcGISRuntime.Toolkit as Toolkit
 
 Item {
     id: root
     property bool collapsed: false
     property bool isCollapsable: false
-    property alias model: resultsList.model
+    property alias popup: resultPopup.popup
+    property alias results: resultsList.model
+
+    signal closed();
 
     height: contentArea.height < 1 ? bannerArea.height : parent.height
     visible: true
@@ -98,7 +102,8 @@ Item {
                     }
 
                     onClicked: {
-                        root.visible = false
+                        root.visible = false;
+                        closed();
                     }
                 }
             }
@@ -328,15 +333,16 @@ Item {
                     height: 25
                 }
 
-                Rectangle {
+                Toolkit.PopupView {
                     id: resultPopup
-                    color: "orange"
                     anchors {
                         margins: 5
                         top: resultHeader.bottom
                         bottom: resultNavigation.top
                     }
                     width: parent.width
+
+                    closeCallback: null
                 }
 
                 Rectangle {

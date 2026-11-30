@@ -36,6 +36,7 @@
 #include "PopupTypes.h"
 // DSA
 #include "GeoElementUtils.h"
+#include "LayerResultListModel.h"
 #include "MessageFeedConstants.h"
 #include "ToolManager.h"
 // Qt
@@ -67,6 +68,7 @@ QString IdentifyController::toolName() const
 void IdentifyController::showPopups(const QHash<QString, QList<GeoElement*>>& geoElementsByTitle)
 {
   clearPopups();
+  resetResults();
 
   if (geoElementsByTitle.isEmpty())
   {
@@ -77,7 +79,10 @@ void IdentifyController::showPopups(const QHash<QString, QList<GeoElement*>>& ge
   for (const auto& [title, geoElements] : geoElementsByTitle.asKeyValueRange())
   {
     for (auto* geoElement : geoElements)
+    {
+      m_results->addFeatureResultForLayer(title, "hey");
       addGeoElementPopup(geoElement, title);
+    }
   }
 
   // verify at least one popup was added and set the pointer to the start
@@ -113,6 +118,13 @@ void IdentifyController::clearPopups()
   m_popups.clear();
 
   m_currentPopupIndex = -1;
+}
+
+void IdentifyController::resetResults()
+{
+  delete m_results;
+
+  m_results = new LayerResultListModel(this);
 }
 
 QString getPopupDefinitionUrlForMessageType(const QString& messageType)
@@ -242,6 +254,11 @@ QString IdentifyController::resultPositionLabel() const
 int IdentifyController::numberOfResults() const
 {
   return m_popups.size();
+}
+
+LayerResultListModel* IdentifyController::results() const
+{
+  return m_results;
 }
 
 PopupDefinition* IdentifyController::getPopupDefinitionForUrl(const QString& url, const QString& group)

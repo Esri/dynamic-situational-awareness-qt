@@ -67,21 +67,25 @@ namespace Dsa
     return static_cast<int>(m_items.size());
   }
 
-  void LayerResultListModel::addLayerResult(const QString& layerName)
+  void LayerResultListModel::addFeatureResultForLayer(const QString& layerName, const QString& featureTitle)
   {
-    const int s = count();
-    beginInsertRows({}, s, s);
-    auto* f = new LayerResult(layerName, this);
-    // static int rotation = 0;
-    // for (int i = 0; i < rotation % 4; i++)
-    // {
-    //   f->features()->addFeatureResult(QString::number(i));
-    // }
-    // m_items.push_back(f);
-    // rotation++;
-    // endInsertRows();
+    for (auto* lr : m_items)
+    {
+      if (lr->layerName() != layerName)
+      {
+        continue;
+      }
 
-    emit dataChanged();
+      lr->features()->addFeatureResult(featureTitle);
+      return;
+    }
+
+    m_items.push_back(new LayerResult(layerName, this));
+    addFeatureResultForLayer(layerName, featureTitle);
+  }
+
+  void LayerResultListModel::addSubFeatureResultForFeature(const QString& layerName, const QString& featureTitle, const QString& subFeatureTimeStamp)
+  {
   }
 
   QAbstractListModel* LayerResultListModel::features(int index)

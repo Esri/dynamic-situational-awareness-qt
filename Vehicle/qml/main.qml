@@ -246,155 +246,16 @@ Vehicle {
             onAboutClicked: aboutTool.visible = true;
         }
 
-        Rectangle {
-            property int imageDimension: 25
-            id: identifyResultsContainer
+        PopupPanel {
+            visible: false
+            isCollapsable: false
             anchors {
                 top: sceneView.top
                 right: sceneView.right
                 bottom: sceneView.attributionTop
             }
+
             width: drawer.width
-            visible: false
-
-            Rectangle {
-                id: popupHeader
-
-                anchors {
-                    top: parent.top
-                }
-                width: parent.width
-                height: btnPopupClose.height
-
-                color: Material.backgroundColor
-
-                Label {
-                    id: lblResultsHeader
-                    text: "Identify Results"
-                    anchors {
-                        horizontalCenter: parent.horizontalCenter
-                        verticalCenter: parent.verticalCenter
-                    }
-                }
-
-                Image {
-                    id: btnPopupClose
-                    source: DsaResources.iconClose
-                    height: identifyResultsContainer.imageDimension
-                    width: height
-                    anchors {
-                        left: lblResultsHeader.right
-                    }
-
-                    MouseArea {
-                        anchors {
-                            fill: parent
-                        }
-
-                        onClicked: {
-                            identifyResultsContainer.visible = false;
-                            identifyController.clearPopups();
-                        }
-                    }
-                }
-            }
-
-            Toolkit.PopupView {
-                id: identifyResults
-
-                anchors {
-                    top: popupHeader.bottom
-                    bottom: popupFooter.top
-                }
-
-                width: parent.width
-
-                closeCallback: null
-            }
-
-            Rectangle {
-                id: popupFooter
-                anchors {
-                    bottom: parent.bottom
-                    horizontalCenter: parent.horizontalCenter
-                }
-                width: parent.width
-                height: btnPrev.height
-                color: Material.backgroundColor
-
-                Image {
-                    id: btnPrev
-                    visible: identifyController.canPrev
-                    source: DsaResources.iconBack
-                    height: identifyResultsContainer.imageDimension
-                    width: height
-                    anchors {
-                        left: parent.left
-                        leftMargin: 10
-                        topMargin: 10
-                        bottomMargin: 10
-                    }
-
-                    MouseArea {
-                        anchors {
-                            fill: parent
-                        }
-
-                        onClicked: {
-                            identifyController.prevPopup();
-                        }
-                    }
-                }
-
-                Image {
-                    id: imgResultPosition
-                    height: identifyResultsContainer.imageDimension
-                    width: height
-                    source: DsaResources.iconListView
-                    anchors {
-                        right: lblResultPosition.left
-                        leftMargin: 10
-                        topMargin: 10
-                        bottomMargin: 10
-                    }
-                }
-
-                Label {
-                    id: lblResultPosition
-                    text: identifyController.resultPositionLabel
-                    anchors {
-                        horizontalCenter: parent.horizontalCenter
-                        verticalCenter: parent.verticalCenter
-                        leftMargin: 10
-                        topMargin: 10
-                        bottomMargin: 10
-                    }
-                }
-
-                Image {
-                    id: btnNext
-                    visible: identifyController.canNext
-                    source: DsaResources.iconBack
-                    height: identifyResultsContainer.imageDimension
-                    width: height
-                    rotation: 180
-                    anchors {
-                        right: parent.right
-                        rightMargin: 10
-                        topMargin: 10
-                        bottomMargin: 10
-                    }
-
-                    MouseArea {
-                        onClicked: {
-                            identifyController.nextPopup();
-                        }
-                        anchors {
-                            fill: parent
-                        }
-                    }
-                }
-            }
         }
 
         MessageFeeds {

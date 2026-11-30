@@ -60,5 +60,6 @@
         <file>DsaYesNoDialog.qml</file>
         <file>OpenSceneTool.qml</file>
         <file>AddConfigurationTool.qml</file>
+        <file>PopupPanel.qml</file>
     </qresource>
 </RCC>

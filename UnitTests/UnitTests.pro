@@ -30,7 +30,8 @@ INCLUDEPATH += \
     $$PWD/../Shared/packages \
     $$PWD/../Shared/utilities \
     $$PWD/../Shared/markup \
-    $$PWD/../Shared/configurations
+    $$PWD/../Shared/configurations \
+    $$PWD/../Shared/popup
 
 HEADERS += \
     $$files($$PWD/test_*.h) \
@@ -41,7 +42,8 @@ HEADERS += \
     $$files($$PWD/../Shared/packages/*.h) \
     $$files($$PWD/../Shared/utilities/*.h) \
     $$files($$PWD/../Shared/markup/*.h) \
-    $$files($$PWD/../Shared/configurations/*.h)
+    $$files($$PWD/../Shared/configurations/*.h) \
+    $$files($$PWD/../Shared/popup/*.h)
 
 SOURCES += \
     main.cpp \
@@ -53,4 +55,5 @@ SOURCES += \
     $$files($$PWD/../Shared/packages/*.cpp) \
     $$files($$PWD/../Shared/utilities/*.cpp) \
     $$files($$PWD/../Shared/markup/*.cpp) \
-    $$files($$PWD/../Shared/configurations/*.cpp)
+    $$files($$PWD/../Shared/configurations/*.cpp) \
+    $$files($$PWD/../Shared/popup/*.cpp)

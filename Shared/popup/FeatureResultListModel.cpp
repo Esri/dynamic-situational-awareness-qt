@@ -31,6 +31,11 @@ namespace Dsa
     m_roles.emplace(FeatureResultListRoles::SubFeatureResultCount, "subFeatureResultCount");
   }
 
+  FeatureResultListModel::~FeatureResultListModel()
+  {
+    qDeleteAll(m_items);
+  }
+
   int FeatureResultListModel::rowCount(const QModelIndex&) const
   {
     return count();

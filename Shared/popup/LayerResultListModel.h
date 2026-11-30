@@ -45,6 +45,7 @@ namespace Dsa
     };
 
     explicit LayerResultListModel(QObject* parent = nullptr);
+    ~LayerResultListModel();
 
     int rowCount(const QModelIndex& parent = {}) const override;
 

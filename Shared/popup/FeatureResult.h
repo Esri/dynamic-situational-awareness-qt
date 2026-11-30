@@ -35,6 +35,7 @@ namespace Dsa
 
   public:
     FeatureResult(QString title, QObject* parent = nullptr);
+    ~FeatureResult();
 
     QString title() const;
     SubFeatureResultListModel* subFeatures() const;

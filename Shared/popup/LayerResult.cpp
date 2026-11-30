@@ -33,6 +33,11 @@ namespace Dsa
   {
   }
 
+  LayerResult::~LayerResult()
+  {
+    delete m_featureResults;
+  }
+
   FeatureResultListModel* LayerResult::features() const
   {
     return m_featureResults;

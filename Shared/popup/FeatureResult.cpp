@@ -33,6 +33,11 @@ namespace Dsa
   {
   }
 
+  FeatureResult::~FeatureResult()
+  {
+    delete m_subFeatures;
+  }
+
   QString FeatureResult::title() const
   {
     return m_title;

@@ -35,6 +35,7 @@ namespace Dsa
 
   public:
     LayerResult(QString layerName, QObject* parent = nullptr);
+    ~LayerResult();
 
     QString layerName() const;
     FeatureResultListModel* features() const;

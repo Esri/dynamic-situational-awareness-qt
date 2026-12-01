@@ -143,22 +143,43 @@ QString AlertListController::toolName() const
 }
 
 /*!
-  \brief Sets the highlight state for the active condition data at \a rowIndex in the filtered model to \a showHighlight.
+  \brief Sets the highlight state for the active alert with \a alertId to \a showHighlight.
 
   \note Only one alert can be highlighted at a given time.
 
   \sa PointHighlighter
  */
-void AlertListController::highlight(int rowIndex, bool showHighlight)
+void AlertListController::highlight(const QString& alertId, bool showHighlight)
 {
+  if (alertId.isEmpty())
+  {
+    if (!showHighlight)
+      emit highlightStopped();
+    return;
+  }
+
+  AlertConditionData* conditionData = nullptr;
+  const int rowCount = m_alertsProxyModel->rowCount();
+  for (int row = 0; row < rowCount; ++row)
+  {
+    const QModelIndex sourceIndex = m_alertsProxyModel->mapToSource(m_alertsProxyModel->index(row, 0));
+    AlertConditionData* candidate = AlertListModel::instance()->alertAt(sourceIndex.row());
+    if (candidate && candidate->id().toString() == alertId)
+    {
+      conditionData = candidate;
+      break;
+    }
+  }
+
+  if (!conditionData)
+  {
+    if (!showHighlight)
+      emit highlightStopped();
+    return;
+  }
+
   if (showHighlight)
   {
-    QModelIndex sourceIndex = m_alertsProxyModel->mapToSource(m_alertsProxyModel->index(rowIndex, 0));
-    AlertConditionData* conditionData = AlertListModel::instance()->alertAt(sourceIndex.row());
-
-    if (!conditionData)
-      return;
-
     for (const auto& connection : m_highlightConnections)
       disconnect(connection);
 

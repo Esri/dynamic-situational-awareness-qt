@@ -69,19 +69,22 @@ namespace Dsa
 
   void LayerResultListModel::addFeatureResultForLayer(const QString& layerName, const QString& featureTitle)
   {
-    for (auto* lr : m_items)
+    for (LayerResult* layerResult : m_items)
     {
-      if (lr->layerName() != layerName)
+      if (layerResult->layerName() == layerName)
       {
-        continue;
+        layerResult->features()->addFeatureResult(featureTitle);
+        emit dataChanged();
+        return;
       }
-
-      lr->features()->addFeatureResult(featureTitle);
-      return;
     }
 
-    m_items.push_back(new LayerResult(layerName, this));
-    addFeatureResultForLayer(layerName, featureTitle);
+    const int s = count();
+    beginInsertRows({}, s, s);
+    auto* newLayerResult = new LayerResult(layerName, this);
+    newLayerResult->features()->addFeatureResult(featureTitle);
+    m_items.push_back(newLayerResult);
+    endInsertRows();
   }
 
   void LayerResultListModel::addSubFeatureResultForFeature(const QString& layerName, const QString& featureTitle, const QString& subFeatureTimeStamp)

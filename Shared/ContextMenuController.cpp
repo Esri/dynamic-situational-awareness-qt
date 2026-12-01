@@ -391,6 +391,7 @@ void ContextMenuController::invokeIdentifyOnGeoView()
     {
       if (identifyResult.index() == IdentifyResultsVariant::Types::LAYERS)
       {
+        QHash<QString, QList<quint64>> addedEntities{};
         const QList<Esri::ArcGISRuntime::IdentifyLayerResult*> results = std::get<IdentifyResultsVariant::Types::LAYERS>(identifyResult).result();
         for (IdentifyLayerResult* result : results)
         {
@@ -406,6 +407,7 @@ void ContextMenuController::invokeIdentifyOnGeoView()
 
           QList<GeoElement*> geoElementsToOwn{};
           QList<GeoElement*> geoElements{};
+          QString layerName = result->layerContent()->name();
           for (GeoElement* ge : geoElementsAll)
           {
             // any non-observations (Feature, etc) should be owned
@@ -417,21 +419,28 @@ void ContextMenuController::invokeIdentifyOnGeoView()
               continue;
             }
 
-            // observations other than the latest at the time of the click
-            // should also be owned
+            // if the observation is not the latest, add it
             DynamicEntity* de = deo->dynamicEntity();
-            if (de->latestObservation()->observationId() != deo->observationId())
+            bool clickedLatest = true;
+            if (deo->observationId() != de->latestObservation()->observationId())
             {
               geoElementsToOwn.append(deo);
               geoElements.append(deo);
-              continue;
+              clickedLatest = false;
             }
 
-            // the remaining case is that the observation was itself the latest
-            // so we add the dynamic entity instead of the observation element
-            // and mark the observation as no longer needed
-            geoElements.append(de);
-            deo->deleteLater();
+            // add the entity if it has not already been added
+            if (!addedEntities.contains(layerName) && !addedEntities[layerName].contains(de->entityId()))
+            {
+              geoElements.append(de);
+            }
+
+            // when the latest observation was the click result, mark the observation as not needed
+            // since the entity object is what will be linked
+            if (clickedLatest)
+            {
+              deo->deleteLater();
+            }
           }
 
           // set the observations and any other non-DynamicEntity GeoElements to be owned by the tool

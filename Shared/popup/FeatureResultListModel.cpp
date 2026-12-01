@@ -73,8 +73,6 @@ namespace Dsa
     beginInsertRows({}, s, s);
     m_items.push_back(new FeatureResult(title, this));
     endInsertRows();
-
-    emit dataChanged();
   }
 
   QAbstractListModel* FeatureResultListModel::subFeatures(int index)

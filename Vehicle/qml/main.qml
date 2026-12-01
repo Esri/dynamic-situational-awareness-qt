@@ -256,11 +256,6 @@ Vehicle {
                 bottom: sceneView.attributionTop
             }
 
-            onClosed: {
-                identifyController.clearPopups();
-                identifyController.resetResults();
-            }
-
             width: drawer.width
         }
 
@@ -496,19 +491,6 @@ Vehicle {
         id: aboutTool
         anchors.fill: parent
         visible: false
-    }
-
-    IdentifyController {
-        id: identifyController
-
-        onPopupChanged: {
-            if (popup) {
-                identifyResults.popup = popup;
-                identifyResults.results = identifyController.results;
-                identifyResults.swapPanel()
-                identifyResults.visible = true;
-            }
-        }
     }
 
     onErrorOccurred: (message) => {

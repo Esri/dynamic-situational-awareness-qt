@@ -1,15 +1,12 @@
 import QtQuick
 import QtQuick.Controls
+import Esri.ArcGISRuntime.OpenSourceApps.DSA
 import Esri.ArcGISRuntime.Toolkit as Toolkit
 
 Item {
     id: root
     property bool collapsed: false
     property bool isCollapsable: false
-    property alias popup: resultPopup.popup
-    property alias results: resultsList.model
-
-    signal closed();
 
     height: contentArea.height < 1 ? bannerArea.height : parent.height
     visible: true
@@ -18,6 +15,17 @@ Item {
     property int panelState: 0
     function swapPanel() {
         panelState = contentArea.panelSelected = ++panelState % 2;
+    }
+
+    IdentifyController {
+        id: controller
+
+        onPopupChanged: {
+            if (popup) {
+                swapPanel();
+                root.visible = true;
+            }
+        }
     }
 
     // OVERALL CONTAINER TO FILL THE ENTIRE PANEL ITEM AREA
@@ -103,7 +111,7 @@ Item {
 
                     onClicked: {
                         root.visible = false;
-                        closed();
+                        controller.clearPopups();
                     }
                 }
             }
@@ -154,6 +162,7 @@ Item {
                             rightMargin: 5
                             bottomMargin: 5
                         }
+                        model: controller.results
                         clip: true
 
                         delegate: Rectangle {
@@ -213,8 +222,7 @@ Item {
                                     anchors {
                                         fill: parent
                                     }
-                                    model: resultsList.model.features(index)
-                                    // clip: true
+                                    model: controller.results.features(index)
 
                                     delegate: Rectangle {
                                         id: featureRoot
@@ -341,6 +349,7 @@ Item {
                         bottom: resultNavigation.top
                     }
                     width: parent.width
+                    popup: controller.popup
 
                     closeCallback: null
                 }
@@ -349,12 +358,22 @@ Item {
                     id: resultNavigation
                     color: "purple"
                     anchors {
-                        margins: 5
+                        margins: controller.numberOfResults > 1 ? 5 : 0
                         bottom: parent.bottom
                         left: parent.left
                         right: parent.right
                     }
-                    height: 25
+                    height: controller.numberOfResults > 1 ? 25 : 0
+
+                    MouseArea {
+                        anchors {
+                            fill: parent
+                        }
+
+                        onClicked: {
+                            swapPanel();
+                        }
+                    }
                 }
             }
         }

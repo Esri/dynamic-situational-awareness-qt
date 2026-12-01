@@ -243,11 +243,6 @@ Handheld {
                 left: sceneView.left
                 bottom: sceneView.attributionTop
             }
-
-            onClosed: {
-                identifyController.clearPopups();
-                identifyController.resetResults();
-            }
         }
 
         MessageFeeds {
@@ -506,19 +501,6 @@ Handheld {
         }
         height: DsaStyles.categoryToolbarWidth * scaleFactor
         appTitle: "DSA - H"
-    }
-
-    IdentifyController {
-        id: identifyController
-
-        onPopupChanged: {
-            if (popup) {
-                identifyResults.popup = popup;
-                identifyResults.results = identifyController.results;
-                identifyResults.swapPanel()
-                identifyResults.visible = true;
-            }
-        }
     }
 
     Options {

@@ -33,6 +33,8 @@
 #include <vector>
 #include <unordered_map>
 
+Q_MOC_INCLUDE("LayerResultListModel.h")
+
 namespace Esri::ArcGISRuntime
 {
   class GeoElement;
@@ -40,8 +42,6 @@ namespace Esri::ArcGISRuntime
   class IdentifyLayerResult;
   class Popup;
 } // namespace Esri::ArcGISRuntime
-
-Q_MOC_INCLUDE("LayerResultListModel.h")
 
 namespace Dsa
 {
@@ -51,12 +51,12 @@ namespace Dsa
   {
     Q_OBJECT
 
-    Q_PROPERTY(Esri::ArcGISRuntime::Popup* popup READ popup NOTIFY popupChanged)
-    Q_PROPERTY(LayerResultListModel* results READ results NOTIFY resultsChanged)
-    Q_PROPERTY(bool canNext READ canNext NOTIFY popupChanged)
-    Q_PROPERTY(bool canPrev READ canPrev NOTIFY popupChanged)
-    Q_PROPERTY(QString resultPositionLabel READ resultPositionLabel NOTIFY popupChanged)
-    Q_PROPERTY(int numberOfResults READ numberOfResults NOTIFY popupChanged)
+    Q_PROPERTY(Esri::ArcGISRuntime::Popup* popup READ popup NOTIFY dataChanged)
+    Q_PROPERTY(LayerResultListModel* results READ results NOTIFY dataChanged)
+    Q_PROPERTY(bool canNext READ canNext NOTIFY dataChanged)
+    Q_PROPERTY(bool canPrev READ canPrev NOTIFY dataChanged)
+    Q_PROPERTY(QString resultPositionLabel READ resultPositionLabel NOTIFY dataChanged)
+    Q_PROPERTY(int numberOfResults READ numberOfResults NOTIFY dataChanged)
 
   public:
     explicit IdentifyController(QObject* parent = nullptr);
@@ -68,11 +68,9 @@ namespace Dsa
     Q_INVOKABLE void nextPopup();
     Q_INVOKABLE void prevPopup();
     Q_INVOKABLE void clearPopups();
-    Q_INVOKABLE void resetResults();
 
   signals:
-    void popupChanged();
-    void resultsChanged();
+    void dataChanged();
 
   private:
     bool addGeoElementPopup(Esri::ArcGISRuntime::GeoElement* geoElement, const QString& popupTitle);
@@ -88,7 +86,7 @@ namespace Dsa
     int m_currentPopupIndex = -1;
     std::vector<Esri::ArcGISRuntime::Popup*> m_popups;
     std::unordered_map<QString, std::unordered_map<QString, Esri::ArcGISRuntime::PopupDefinition*>> m_popupDefinitions;
-    LayerResultListModel* m_results = nullptr;
+    LayerResultListModel* m_results;
   };
 
   // some shortcuts for working with multiple identify operation futures in a single 'QtFuture::whenAll' handler

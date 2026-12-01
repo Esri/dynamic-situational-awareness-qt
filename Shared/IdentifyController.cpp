@@ -50,7 +50,7 @@ using namespace Esri::ArcGISRuntime;
 namespace Dsa {
 
 IdentifyController::IdentifyController(QObject* parent /* = nullptr */):
-  AbstractTool(parent)
+    AbstractTool(parent), m_results(new LayerResultListModel(this))
 {
   ToolManager::instance().addTool(this);
 }
@@ -68,11 +68,10 @@ QString IdentifyController::toolName() const
 void IdentifyController::showPopups(const QHash<QString, QList<GeoElement*>>& geoElementsByTitle)
 {
   clearPopups();
-  resetResults();
 
   if (geoElementsByTitle.isEmpty())
   {
-    emit popupChanged();
+    emit dataChanged();
     return;
   }
 
@@ -89,7 +88,7 @@ void IdentifyController::showPopups(const QHash<QString, QList<GeoElement*>>& ge
   if (!m_popups.empty())
     m_currentPopupIndex = 0;
 
-  emit popupChanged();
+  emit dataChanged();
 }
 
 void IdentifyController::nextPopup()
@@ -98,7 +97,7 @@ void IdentifyController::nextPopup()
     return;
 
   ++m_currentPopupIndex;
-  emit popupChanged();
+  emit dataChanged();
 }
 
 void IdentifyController::prevPopup()
@@ -107,7 +106,7 @@ void IdentifyController::prevPopup()
     return;
 
   --m_currentPopupIndex;
-  emit popupChanged();
+  emit dataChanged();
 }
 
 void IdentifyController::clearPopups()
@@ -118,13 +117,11 @@ void IdentifyController::clearPopups()
   m_popups.clear();
 
   m_currentPopupIndex = -1;
-}
 
-void IdentifyController::resetResults()
-{
   delete m_results;
-
   m_results = new LayerResultListModel(this);
+
+  emit dataChanged();
 }
 
 QString getPopupDefinitionUrlForMessageType(const QString& messageType)

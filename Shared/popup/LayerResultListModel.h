@@ -17,6 +17,8 @@
 #ifndef LAYERRESULTLISTMODEL_H
 #define LAYERRESULTLISTMODEL_H
 
+// DSA
+#include "LayerResult.h"
 // Qt
 #include <QAbstractListModel>
 #include <QByteArray>
@@ -29,23 +31,21 @@
 
 namespace Dsa
 {
-  class LayerResult;
 
   class LayerResultListModel : public QAbstractListModel
   {
     Q_OBJECT
 
-    Q_PROPERTY(int count READ count NOTIFY dataChanged);
-
   public:
     enum LayerResultListRoles
     {
       LayerName = Qt::UserRole + 1,
-      FeatureResultCount = Qt::UserRole + 2
+      FeatureResultCount = Qt::UserRole + 2,
     };
 
     explicit LayerResultListModel(QObject* parent = nullptr);
-    ~LayerResultListModel();
+
+    Q_INVOKABLE QAbstractListModel* features(int index);
 
     int rowCount(const QModelIndex& parent = {}) const override;
 
@@ -56,18 +56,16 @@ namespace Dsa
     void addFeatureResultForLayer(const QString& layerName, const QString& featureTitle);
     void addSubFeatureResultForFeature(const QString& layerName, const QString& featureTitle, const QString& subFeatureTimeStamp);
 
-    Q_INVOKABLE QAbstractListModel* features(int index);
-
-  signals:
-    void dataChanged();
+    void clear();
 
   protected:
     QHash<int, QByteArray> roleNames() const override;
 
   private:
-    std::vector<LayerResult*> m_items;
+    std::vector<LayerResult> m_items;
     QHash<int, QByteArray> m_roles;
   };
+
 } // namespace Dsa
 
 #endif // LAYERRESULTLISTMODEL_H

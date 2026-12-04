@@ -17,8 +17,8 @@
 #ifndef SUBFEATURELISTMODEL_H
 #define SUBFEATURELISTMODEL_H
 
+// DSA
 #include "SubFeatureResult.h"
-
 // Qt
 #include <QAbstractListModel>
 #include <QByteArray>
@@ -30,16 +30,15 @@
 
 namespace Dsa
 {
+
   class SubFeatureResultListModel : public QAbstractListModel
   {
     Q_OBJECT
 
-    Q_PROPERTY(int count READ count NOTIFY dataChanged);
-
   public:
     enum SubFeatureListRoles
     {
-      TimeStamp = Qt::UserRole + 1
+      TimeStamp = Qt::UserRole + 1,
     };
 
     explicit SubFeatureResultListModel(QObject* parent = nullptr);
@@ -51,9 +50,6 @@ namespace Dsa
     int count() const;
 
     void addSubFeature(const QString& timestamp);
-
-  signals:
-    void dataChanged();
 
   protected:
     QHash<int, QByteArray> roleNames() const override;

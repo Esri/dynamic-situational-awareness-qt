@@ -18,24 +18,16 @@
 
 #include "FeatureResult.h"
 
-#include "SubFeatureResultListModel.h"
-
 // Std
 #include <utility>
 
 namespace Dsa
 {
 
-  FeatureResult::FeatureResult(QString title, QObject* parent) :
-    QObject(parent),
-    m_title(std::move(title)),
-    m_subFeatures(new SubFeatureResultListModel(this))
+  FeatureResult::FeatureResult(QString title) :
+    m_title(std::move(title))
   {
-  }
-
-  FeatureResult::~FeatureResult()
-  {
-    delete m_subFeatures;
+    m_subFeatures = std::make_shared<SubFeatureResultListModel>();
   }
 
   QString FeatureResult::title() const
@@ -45,7 +37,7 @@ namespace Dsa
 
   SubFeatureResultListModel* FeatureResult::subFeatures() const
   {
-    return m_subFeatures;
+    return m_subFeatures.get();
   }
 
 } // namespace Dsa

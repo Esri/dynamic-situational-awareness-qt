@@ -18,33 +18,26 @@
 
 #include "LayerResult.h"
 
-#include "FeatureResultListModel.h"
-
 // Std
 #include <utility>
 
 namespace Dsa
 {
 
-  LayerResult::LayerResult(QString layerName, QObject* parent) :
-    QObject(parent),
-    m_layerName(std::move(layerName)),
-    m_featureResults(new FeatureResultListModel(this))
+  LayerResult::LayerResult(QString layerName) :
+    m_layerName(std::move(layerName))
   {
-  }
-
-  LayerResult::~LayerResult()
-  {
-    delete m_featureResults;
+    m_featureResults = std::make_shared<FeatureResultListModel>();
   }
 
   FeatureResultListModel* LayerResult::features() const
   {
-    return m_featureResults;
+    return m_featureResults.get();
   }
 
   QString LayerResult::layerName() const
   {
     return m_layerName;
   }
+
 } // namespace Dsa

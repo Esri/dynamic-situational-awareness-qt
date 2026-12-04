@@ -24,16 +24,12 @@
 
 namespace Dsa
 {
+
   FeatureResultListModel::FeatureResultListModel(QObject* parent) :
     QAbstractListModel(parent)
   {
     m_roles.emplace(FeatureResultListRoles::Title, "title");
     m_roles.emplace(FeatureResultListRoles::SubFeatureResultCount, "subFeatureResultCount");
-  }
-
-  FeatureResultListModel::~FeatureResultListModel()
-  {
-    qDeleteAll(m_items);
   }
 
   int FeatureResultListModel::rowCount(const QModelIndex&) const
@@ -48,14 +44,14 @@ namespace Dsa
       return {};
     }
 
-    const FeatureResult* item = m_items.at(index.row());
+    const FeatureResult& item = m_items.at(index.row());
     switch (role)
     {
       case FeatureResultListRoles::Title:
-        return item->title();
+        return item.title();
 
       case FeatureResultListRoles::SubFeatureResultCount:
-        return item->subFeatures()->count();
+        return item.subFeatures()->count();
 
       default:
         return {};
@@ -69,19 +65,42 @@ namespace Dsa
 
   void FeatureResultListModel::addFeatureResult(const QString& title)
   {
-    const int s = count();
-    beginInsertRows({}, s, s);
-    m_items.push_back(new FeatureResult(title, this));
+    const int itemCount = count();
+    beginInsertRows({}, itemCount, itemCount);
+    m_items.emplace_back(title);
+    endInsertRows();
+  }
+
+  void FeatureResultListModel::addSubFeatureResultForFeature(const QString& title, const QString& timestamp)
+  {
+    const int itemCount = count();
+    for (int i = 0; i < itemCount; ++i)
+    {
+      FeatureResult& featureResult = m_items.at(i);
+      if (featureResult.title() == title)
+      {
+        featureResult.subFeatures()->addSubFeature(timestamp);
+        const QModelIndex loc = createIndex(i, 0);
+        emit dataChanged(loc, loc);
+        return;
+      }
+    }
+
+    beginInsertRows({}, itemCount, itemCount);
+    FeatureResult newFeatureResult{title};
+    newFeatureResult.subFeatures()->addSubFeature(timestamp);
+    m_items.push_back(newFeatureResult);
     endInsertRows();
   }
 
   QAbstractListModel* FeatureResultListModel::subFeatures(int index)
   {
-    if (index < count())
+    if (index < 0 && index > count() - 1)
     {
-      return m_items.at(index)->subFeatures();
+      return nullptr;
     }
-    return nullptr;
+
+    return m_items.at(index).subFeatures();
   }
 
   QHash<int, QByteArray> FeatureResultListModel::roleNames() const

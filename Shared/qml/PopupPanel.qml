@@ -12,18 +12,19 @@ Item {
     visible: true
     clip: true
 
-    property int panelState: 0
-    function swapPanel() {
-        panelState = contentArea.panelSelected = ++panelState % 2;
-    }
+    readonly property int panelStateResults: 0
+    readonly property int panelStatePopup: 1
+    property int panelState: panelStateResults
 
     IdentifyController {
         id: controller
 
         onPopupChanged: {
             if (popup) {
-                swapPanel();
                 root.visible = true;
+                root.collapsed = false;
+
+                panelState = numberOfResults > 1 ? panelStateResults : panelStatePopup
             }
         }
     }
@@ -120,7 +121,6 @@ Item {
         // POPUPS COLLAPSIBLE CONTENT AREA
         Rectangle {
             id: contentArea
-            property int panelSelected: 0
             height: root.collapsed ? 0 : parent.height - bannerArea.height
             anchors {
                 top: bannerArea.bottom
@@ -137,7 +137,7 @@ Item {
                 anchors {
                     fill: parent
                 }
-                visible: contentArea.panelSelected === 0
+                visible: panelState === panelStateResults
 
                 Rectangle {
                     id: resultsFrameBorder
@@ -198,6 +198,16 @@ Item {
                                 anchors {
                                     left: btnLayerResultExpander.right
                                 }
+
+                                MouseArea {
+                                    anchors {
+                                        fill: parent
+                                    }
+
+                                    onClicked: {
+                                        panelState = panelStatePopup
+                                    }
+                                }
                             }
 
                             Rectangle {
@@ -222,7 +232,7 @@ Item {
                                     anchors {
                                         fill: parent
                                     }
-                                    model: controller.results.features(index)
+                                    model: resultsList.model.features(index)
 
                                     delegate: Rectangle {
                                         id: featureRoot
@@ -254,6 +264,16 @@ Item {
                                             text: title
                                             anchors {
                                                 left: btnFeatureResultExpander.right
+                                            }
+
+                                            MouseArea {
+                                                anchors {
+                                                    fill: parent
+                                                }
+
+                                                onClicked: {
+                                                    panelState = panelStatePopup
+                                                }
                                             }
                                         }
 
@@ -287,6 +307,16 @@ Item {
                                                         anchors {
                                                             left: parent.left
                                                         }
+
+                                                        MouseArea {
+                                                            anchors {
+                                                                fill: parent
+                                                            }
+
+                                                            onClicked: {
+                                                                panelState = panelStatePopup
+                                                            }
+                                                        }
                                                     }
                                                 }
                                             }
@@ -311,7 +341,7 @@ Item {
                     width: resultsFrameLabelText.implicitWidth + 10
                     Label {
                         id: resultsFrameLabelText
-                        text: "Results"
+                        text: "Results (" + controller.numberOfResults + ")"
                         color: "white"
                         font.bold: true
                         anchors {
@@ -327,7 +357,7 @@ Item {
                 anchors {
                     fill: parent
                 }
-                visible: contentArea.panelSelected === 1
+                visible: panelState === panelStatePopup
 
                 Rectangle {
                     id: resultHeader
@@ -339,6 +369,16 @@ Item {
                         right: parent.right
                     }
                     height: 25
+
+                    MouseArea {
+                        anchors {
+                            fill: parent
+                        }
+
+                        onClicked: {
+                            panelState = panelStateResults
+                        }
+                    }
                 }
 
                 Toolkit.PopupView {
@@ -364,16 +404,6 @@ Item {
                         right: parent.right
                     }
                     height: controller.numberOfResults > 1 ? 25 : 0
-
-                    MouseArea {
-                        anchors {
-                            fill: parent
-                        }
-
-                        onClicked: {
-                            swapPanel();
-                        }
-                    }
                 }
             }
         }

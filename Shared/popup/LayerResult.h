@@ -18,34 +18,23 @@
 #define LAYERRESULT_H
 
 // Qt
-#include <QObject>
 #include <QString>
-
-Q_MOC_INCLUDE("FeatureResultListModel.h")
+#include "FeatureResultListModel.h"
 
 namespace Dsa
 {
-  class FeatureResultListModel;
 
-  class LayerResult : public QObject
+  class LayerResult
   {
-    Q_OBJECT
-
-    Q_PROPERTY(FeatureResultListModel* features READ features NOTIFY featuresChanged)
-
   public:
-    LayerResult(QString layerName, QObject* parent = nullptr);
-    ~LayerResult();
+    LayerResult(QString layerName);
 
     QString layerName() const;
     FeatureResultListModel* features() const;
 
-  signals:
-    void featuresChanged();
-
   private:
     QString m_layerName;
-    FeatureResultListModel* m_featureResults;
+    std::shared_ptr<FeatureResultListModel> m_featureResults;
   };
 
 } // namespace Dsa

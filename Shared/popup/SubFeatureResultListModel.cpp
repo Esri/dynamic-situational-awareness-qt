@@ -23,10 +23,12 @@
 
 namespace Dsa
 {
+
   SubFeatureResultListModel::SubFeatureResultListModel(QObject* parent) :
     QAbstractListModel(parent)
   {
     m_roles.emplace(SubFeatureListRoles::TimeStamp, "timestamp");
+
   }
 
   int SubFeatureResultListModel::rowCount(const QModelIndex&) const
@@ -36,7 +38,7 @@ namespace Dsa
 
   QVariant SubFeatureResultListModel::data(const QModelIndex& index, int role) const
   {
-    if (index.row() < 0 || index.row() >= count())
+    if (index.row() < 0 || index.row() > count() - 1)
     {
       return {};
     }
@@ -47,9 +49,17 @@ namespace Dsa
       case SubFeatureListRoles::TimeStamp:
         return item.timestamp();
 
+
+
+
       default:
         return {};
     }
+  }
+
+  int SubFeatureResultListModel::count() const
+  {
+    return static_cast<int>(m_items.size());
   }
 
   void SubFeatureResultListModel::addSubFeature(const QString& timestamp)
@@ -58,13 +68,6 @@ namespace Dsa
     beginInsertRows({}, currentCount, currentCount);
     m_items.emplace_back(timestamp);
     endInsertRows();
-
-    emit dataChanged();
-  }
-
-  int SubFeatureResultListModel::count() const
-  {
-    return static_cast<int>(m_items.size());
   }
 
   QHash<int, QByteArray> SubFeatureResultListModel::roleNames() const

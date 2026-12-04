@@ -17,6 +17,8 @@
 #ifndef FEATURERESULTLISTMODEL_H
 #define FEATURERESULTLISTMODEL_H
 
+// DSA
+#include "FeatureResult.h"
 // Qt
 #include <QAbstractListModel>
 #include <QByteArray>
@@ -29,23 +31,21 @@
 
 namespace Dsa
 {
-  class FeatureResult;
 
   class FeatureResultListModel : public QAbstractListModel
   {
     Q_OBJECT
 
-    Q_PROPERTY(int count READ count NOTIFY dataChanged);
-
   public:
     enum FeatureResultListRoles
     {
       Title = Qt::UserRole + 1,
-      SubFeatureResultCount = Qt::UserRole + 2
+      SubFeatureResultCount = Qt::UserRole + 2,
     };
 
     explicit FeatureResultListModel(QObject* parent = nullptr);
-    ~FeatureResultListModel();
+
+    Q_INVOKABLE QAbstractListModel* subFeatures(int index);
 
     int rowCount(const QModelIndex& parent = {}) const override;
 
@@ -54,19 +54,16 @@ namespace Dsa
     int count() const;
 
     void addFeatureResult(const QString& title);
-
-    Q_INVOKABLE QAbstractListModel* subFeatures(int index);
-
-  signals:
-    void dataChanged();
+    void addSubFeatureResultForFeature(const QString& title, const QString& timestamp);
 
   protected:
     QHash<int, QByteArray> roleNames() const override;
 
   private:
-    std::vector<FeatureResult*> m_items;
+    std::vector<FeatureResult> m_items;
     QHash<int, QByteArray> m_roles;
   };
+
 } // namespace Dsa
 
 #endif // FEATURERESULTLISTMODEL_H

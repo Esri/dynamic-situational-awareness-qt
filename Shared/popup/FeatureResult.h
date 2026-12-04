@@ -18,34 +18,23 @@
 #define FEATURERESULT_H
 
 // Qt
-#include <QObject>
 #include <QString>
-
-Q_MOC_INCLUDE("SubFeatureResultListModel.h")
+#include "SubFeatureResultListModel.h"
 
 namespace Dsa
 {
-  class SubFeatureResultListModel;
 
-  class FeatureResult : public QObject
+  class FeatureResult
   {
-    Q_OBJECT
-
-    Q_PROPERTY(SubFeatureResultListModel* subFeatures READ subFeatures NOTIFY subFeaturesChanged)
-
   public:
-    FeatureResult(QString title, QObject* parent = nullptr);
-    ~FeatureResult();
+    FeatureResult(QString title);
 
     QString title() const;
     SubFeatureResultListModel* subFeatures() const;
 
-  signals:
-    void subFeaturesChanged();
-
   private:
     QString m_title;
-    SubFeatureResultListModel* m_subFeatures;
+    std::shared_ptr<SubFeatureResultListModel> m_subFeatures;
   };
 
 } // namespace Dsa

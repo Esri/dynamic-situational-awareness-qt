@@ -24,6 +24,7 @@
 
 namespace Dsa
 {
+
   LayerResultListModel::LayerResultListModel(QObject* parent) :
     QAbstractListModel(parent)
   {
@@ -31,9 +32,11 @@ namespace Dsa
     m_roles.emplace(LayerResultListRoles::FeatureResultCount, "featureResultCount");
   }
 
-  LayerResultListModel::~LayerResultListModel()
+  void LayerResultListModel::clear()
   {
-    qDeleteAll(m_items);
+    beginResetModel();
+    m_items.clear();
+    endResetModel();
   }
 
   int LayerResultListModel::rowCount(const QModelIndex&) const
@@ -48,14 +51,14 @@ namespace Dsa
       return {};
     }
 
-    const LayerResult* item = m_items.at(index.row());
+    const LayerResult& item = m_items.at(index.row());
     switch (role)
     {
       case LayerResultListRoles::LayerName:
-        return item->layerName();
+        return item.layerName();
 
       case LayerResultListRoles::FeatureResultCount:
-        return item->features()->count();
+        return item.features()->count();
 
       default:
         return {};
@@ -69,39 +72,61 @@ namespace Dsa
 
   void LayerResultListModel::addFeatureResultForLayer(const QString& layerName, const QString& featureTitle)
   {
-    for (LayerResult* layerResult : m_items)
+    const int itemCount = count();
+    for (int i = 0; i < itemCount; ++i)
     {
-      if (layerResult->layerName() == layerName)
+      const LayerResult& lr = m_items.at(i);
+      if (lr.layerName() == layerName)
       {
-        layerResult->features()->addFeatureResult(featureTitle);
-        emit dataChanged();
+        lr.features()->addFeatureResult(featureTitle);
+        const QModelIndex loc = createIndex(i, 0);
+        emit dataChanged(loc, loc);
         return;
       }
     }
 
-    const int s = count();
-    beginInsertRows({}, s, s);
-    auto* newLayerResult = new LayerResult(layerName, this);
-    newLayerResult->features()->addFeatureResult(featureTitle);
+    beginInsertRows({}, itemCount, itemCount);
+    LayerResult newLayerResult{layerName};
+    newLayerResult.features()->addFeatureResult(featureTitle);
     m_items.push_back(newLayerResult);
     endInsertRows();
   }
 
   void LayerResultListModel::addSubFeatureResultForFeature(const QString& layerName, const QString& featureTitle, const QString& subFeatureTimeStamp)
   {
+    const int itemCount = count();
+    for (int i = 0; i < itemCount; ++i)
+    {
+      const LayerResult& lr = m_items.at(i);
+      if (lr.layerName() == layerName)
+      {
+        lr.features()->addSubFeatureResultForFeature(featureTitle, subFeatureTimeStamp);
+        const QModelIndex loc = createIndex(i, 0);
+        emit dataChanged(loc, loc);
+        return;
+      }
+    }
+
+    beginInsertRows({}, itemCount, itemCount);
+    LayerResult newLayerResult{layerName};
+    newLayerResult.features()->addSubFeatureResultForFeature(featureTitle, subFeatureTimeStamp);
+    m_items.push_back(newLayerResult);
+    endInsertRows();
   }
 
   QAbstractListModel* LayerResultListModel::features(int index)
   {
-    if (index < count())
+    if (index < 0 || index > count() - 1)
     {
-      return m_items.at(index)->features();
+      return nullptr;
     }
-    return nullptr;
+
+    return m_items.at(index).features();
   }
 
   QHash<int, QByteArray> LayerResultListModel::roleNames() const
   {
     return m_roles;
   }
+
 } // namespace Dsa

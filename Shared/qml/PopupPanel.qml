@@ -296,16 +296,17 @@ Item {
                                                 model: featuresList.model.subFeatures(index)
 
                                                 delegate: Rectangle {
-                                                    height: 10
+                                                    height: 15
                                                     width: resultsList.width
-                                                    border.width: 2
-                                                    border.color: "red"
 
                                                     Label {
                                                         text: timestamp
                                                         color: "blue"
                                                         anchors {
                                                             left: parent.left
+                                                            leftMargin: 2
+                                                            topMargin: 2
+                                                            rightMargin: 2
                                                         }
 
                                                         MouseArea {

@@ -433,6 +433,7 @@ void ContextMenuController::invokeIdentifyOnGeoView()
             if (!addedEntities.contains(layerName) && !addedEntities[layerName].contains(de->entityId()))
             {
               geoElements.append(de);
+              addedEntities[layerName].append(de->entityId());
             }
 
             // when the latest observation was the click result, mark the observation as not needed

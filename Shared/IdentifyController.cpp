@@ -79,7 +79,6 @@ void IdentifyController::showPopups(const QHash<QString, QList<GeoElement*>>& ge
   {
     for (auto* geoElement : geoElements)
     {
-      m_results->addFeatureResultForLayer(title, "hey");
       addGeoElementPopup(geoElement, title);
     }
   }
@@ -118,8 +117,7 @@ void IdentifyController::clearPopups()
 
   m_currentPopupIndex = -1;
 
-  delete m_results;
-  m_results = new LayerResultListModel(this);
+  m_results->clear();
 
   emit dataChanged();
 }
@@ -163,12 +161,14 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
   if (const auto* de = dynamic_cast<DynamicEntity*>(geoElement); de)
   {
     isDynamic = true;
+    m_results->addFeatureResultForLayer(popupTitle, QString::number(de->entityId()));
   }
   else if (const auto* deo = dynamic_cast<DynamicEntityObservation*>(geoElement); deo)
   {
     isDynamic = true;
     isObservation = true;
     groupName = QString{"observations"};
+    m_results->addSubFeatureResultForFeature(popupTitle, QString::number(deo->dynamicEntity()->entityId()), deo->attributes()->attributeValue(MessageFeeds::Fields::Common::SYS_TIMESTAMP).toString());
   }
 
   // This check is a dependency on the known schemas for messages/DEs being only of types:
@@ -201,6 +201,8 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
   auto* newPopup = new Popup(geoElement, this);
   newPopup->popupDefinition()->setTitle(popupTitle);
   GeoElementUtils::toQObject(geoElement)->setParent(newPopup);
+
+  m_results->addFeatureResultForLayer(popupTitle, "non-DE feature");
 
   const QList<PopupElement*> popupElements = newPopup->popupDefinition()->elements();
   for (const PopupElement* popupElement : popupElements)

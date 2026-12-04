@@ -19,11 +19,11 @@ Item {
     IdentifyController {
         id: controller
 
-        onPopupChanged: {
-            if (popup) {
+        onResultsChanged: {
+            if (numberOfResults > 0)
+            {
                 root.visible = true;
                 root.collapsed = false;
-
                 panelState = numberOfResults > 1 ? panelStateResults : panelStatePopup
             }
         }
@@ -354,7 +354,6 @@ Item {
 
             Rectangle {
                 id: resultView
-                color: "cyan"
                 anchors {
                     fill: parent
                 }
@@ -399,12 +398,54 @@ Item {
                     id: resultNavigation
                     color: "purple"
                     anchors {
-                        margins: controller.numberOfResults > 1 ? 5 : 0
+                        margins: controller.numberOfResults > 1 ? 2 : 0
                         bottom: parent.bottom
                         left: parent.left
                         right: parent.right
                     }
                     height: controller.numberOfResults > 1 ? 25 : 0
+                    clip: true
+
+                    Image {
+                        source: DsaResources.iconBack
+                        height: parent.height
+                        width: height
+                        anchors {
+                            left: parent.left
+                            verticalCenter: parent.verticalCenter
+                        }
+
+                        MouseArea {
+                            anchors {
+                                fill: parent
+                            }
+
+                            onClicked: {
+                                controller.prevPopup();
+                            }
+                        }
+                    }
+
+                    Image {
+                        source: DsaResources.iconBack
+                        rotation: 180
+                        height: parent.height
+                        width: height
+                        anchors {
+                            right: parent.right
+                            verticalCenter: parent.verticalCenter
+                        }
+
+                        MouseArea {
+                            anchors {
+                                fill: parent
+                            }
+
+                            onClicked: {
+                                controller.nextPopup();
+                            }
+                        }
+                    }
                 }
             }
         }

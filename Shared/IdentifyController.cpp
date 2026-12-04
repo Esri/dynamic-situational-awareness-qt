@@ -71,7 +71,7 @@ void IdentifyController::showPopups(const QHash<QString, QList<GeoElement*>>& ge
 
   if (geoElementsByTitle.isEmpty())
   {
-    emit dataChanged();
+    emit popupChanged();
     return;
   }
 
@@ -83,29 +83,37 @@ void IdentifyController::showPopups(const QHash<QString, QList<GeoElement*>>& ge
     }
   }
 
+  emit resultsChanged();
+
   // verify at least one popup was added and set the pointer to the start
   if (!m_popups.empty())
     m_currentPopupIndex = 0;
 
-  emit dataChanged();
+  emit popupChanged();
 }
 
 void IdentifyController::nextPopup()
 {
-  if (!canNext())
-    return;
-
   ++m_currentPopupIndex;
-  emit dataChanged();
+
+  if (m_currentPopupIndex > static_cast<int>(m_popups.size()) - 1)
+  {
+    m_currentPopupIndex = 0;
+  }
+
+  emit popupChanged();
 }
 
 void IdentifyController::prevPopup()
 {
-  if (!canPrev())
-    return;
-
   --m_currentPopupIndex;
-  emit dataChanged();
+
+  if (m_currentPopupIndex < 0)
+  {
+    m_currentPopupIndex = static_cast<int>(m_popups.size()) - 1;
+  }
+
+  emit popupChanged();
 }
 
 void IdentifyController::clearPopups()
@@ -119,7 +127,8 @@ void IdentifyController::clearPopups()
 
   m_results->clear();
 
-  emit dataChanged();
+  emit resultsChanged();
+  emit popupChanged();
 }
 
 QString getPopupDefinitionUrlForMessageType(const QString& messageType)
@@ -228,16 +237,6 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
   m_popups.push_back(newPopup);
 
   return true;
-}
-
-bool IdentifyController::canNext() const
-{
-  return m_currentPopupIndex < static_cast<int>(m_popups.size() - 1);
-}
-
-bool IdentifyController::canPrev() const
-{
-  return m_currentPopupIndex > 0;
 }
 
 QString IdentifyController::resultPositionLabel() const

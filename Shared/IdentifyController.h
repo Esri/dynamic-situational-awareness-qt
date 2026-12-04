@@ -51,12 +51,10 @@ namespace Dsa
   {
     Q_OBJECT
 
-    Q_PROPERTY(Esri::ArcGISRuntime::Popup* popup READ popup NOTIFY dataChanged)
-    Q_PROPERTY(LayerResultListModel* results READ results NOTIFY dataChanged)
-    Q_PROPERTY(bool canNext READ canNext NOTIFY dataChanged)
-    Q_PROPERTY(bool canPrev READ canPrev NOTIFY dataChanged)
-    Q_PROPERTY(QString resultPositionLabel READ resultPositionLabel NOTIFY dataChanged)
-    Q_PROPERTY(int numberOfResults READ numberOfResults NOTIFY dataChanged)
+    Q_PROPERTY(Esri::ArcGISRuntime::Popup* popup READ popup NOTIFY popupChanged)
+    Q_PROPERTY(LayerResultListModel* results READ results NOTIFY resultsChanged)
+    Q_PROPERTY(QString resultPositionLabel READ resultPositionLabel NOTIFY popupChanged)
+    Q_PROPERTY(int numberOfResults READ numberOfResults NOTIFY resultsChanged)
 
   public:
     explicit IdentifyController(QObject* parent = nullptr);
@@ -70,7 +68,8 @@ namespace Dsa
     Q_INVOKABLE void clearPopups();
 
   signals:
-    void dataChanged();
+    void popupChanged();
+    void resultsChanged();
 
   private:
     bool addGeoElementPopup(Esri::ArcGISRuntime::GeoElement* geoElement, const QString& popupTitle);

@@ -65,7 +65,18 @@ namespace Dsa
 
   void FeatureResultListModel::addFeatureResult(const QString& title)
   {
+    // if a dynamic entity observation is encountered before the entity itself
+    // the layer result will already have the feature result so it should not be added
     const int itemCount = count();
+    for (int i = 0; i < itemCount; ++i)
+    {
+      FeatureResult& featureResult = m_items.at(i);
+      if (featureResult.title() == title)
+      {
+        return;
+      }
+    }
+
     beginInsertRows({}, itemCount, itemCount);
     m_items.emplace_back(title);
     endInsertRows();

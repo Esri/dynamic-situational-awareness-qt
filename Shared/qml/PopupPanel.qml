@@ -198,6 +198,7 @@ Item {
                                 anchors {
                                     left: btnLayerResultExpander.right
                                 }
+                                color: "black"
 
                                 MouseArea {
                                     anchors {
@@ -265,6 +266,7 @@ Item {
                                             anchors {
                                                 left: btnFeatureResultExpander.right
                                             }
+                                            color: "black"
 
                                             MouseArea {
                                                 anchors {
@@ -369,16 +371,6 @@ Item {
                         right: parent.right
                     }
                     height: 25
-
-                    MouseArea {
-                        anchors {
-                            fill: parent
-                        }
-
-                        onClicked: {
-                            panelState = panelStateResults
-                        }
-                    }
                 }
 
                 Toolkit.PopupView {
@@ -422,6 +414,44 @@ Item {
 
                             onClicked: {
                                 controller.prevPopup();
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        height: parent.height
+                        width: goToResults.width + resultsPositionLabel.width
+                        anchors {
+                            centerIn: parent
+                        }
+                        color: "transparent"
+
+                        Image {
+                            id: goToResults
+                            source: DsaResources.iconListView
+                            height: controller.numberOfResults > 1 ? 25 : 0
+                            width: height
+                            anchors {
+                                left: parent.left
+                            }
+
+                            MouseArea {
+                                anchors {
+                                    fill: parent
+                                }
+
+                                onClicked: {
+                                    panelState = panelStateResults;
+                                }
+                            }
+                        }
+
+                        Label {
+                            id: resultsPositionLabel
+                            text: controller.resultPositionLabel
+                            anchors {
+                                right: parent.right
+                                verticalCenter: parent.verticalCenter
                             }
                         }
                     }

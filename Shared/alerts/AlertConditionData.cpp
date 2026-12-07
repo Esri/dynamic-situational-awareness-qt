@@ -96,6 +96,7 @@ AlertConditionData::AlertConditionData(const QString& name,
  */
 AlertConditionData::~AlertConditionData()
 {
+  highlight(false);
   emit noLongerValid();
 }
 

@@ -22,6 +22,7 @@
 
 // Qt headers
 #include <QAbstractListModel>
+#include <QString>
 
 namespace Esri::ArcGISRuntime {
   class GraphicsOverlay;
@@ -53,7 +54,7 @@ public:
   // AbstractTool interface
   QString toolName() const override;
 
-  Q_INVOKABLE void highlight(int rowIndex, bool showHighlight);
+  Q_INVOKABLE void highlight(const QString& alertId, bool showHighlight);
   Q_INVOKABLE void zoomTo(int rowIndex);
   Q_INVOKABLE void setViewed(int rowIndex);
   Q_INVOKABLE void dismiss(int rowIndex);

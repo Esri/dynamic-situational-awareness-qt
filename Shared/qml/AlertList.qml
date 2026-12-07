@@ -26,12 +26,23 @@ DsaPanel {
     clip: true
 
     property int hightlightIndex: -1
+    property string highlightedAlertId: ""
     property bool isMobile
+
+    function alertIsHighlighted(alertId) {
+        if (!alertId || !highlightedAlertId)
+            return false;
+
+        return alertId.toString() === highlightedAlertId;
+    }
 
     AlertListController {
         id: toolController
 
-        onHighlightStopped: hightlightIndex = -1;
+        onHighlightStopped: {
+            highlightedAlertId = "";
+            hightlightIndex = -1;
+        }
     }
 
     ListView {
@@ -121,16 +132,20 @@ DsaPanel {
                         }
 
                         ListLabel {
-                            text: index === hightlightIndex ? "Highlight (off)" : "Highlight"
+                            text: alertIsHighlighted(alertId) ? "Highlight (off)" : "Highlight"
                             onTriggered: {
                                 alertMenu.close();
-                                if (hightlightIndex === index) {
-                                    toolController.highlight(index, false);
+                                if (alertIsHighlighted(alertId)) {
+                                    toolController.highlight(alertId.toString(), false);
+                                    highlightedAlertId = "";
                                     hightlightIndex = -1;
                                 }
                                 else {
-                                    toolController.highlight(hightlightIndex, false);
-                                    toolController.highlight(index, true);
+                                    if (highlightedAlertId)
+                                        toolController.highlight(highlightedAlertId, false);
+
+                                    toolController.highlight(alertId.toString(), true);
+                                    highlightedAlertId = alertId.toString();
                                     hightlightIndex = index;
                                 }
                             }
@@ -330,15 +345,21 @@ DsaPanel {
 
             ListLabel {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: alertsView.currentIndex === hightlightIndex ? "Highlight (off)" : "Highlight"
+                text: alertsView.currentItem && alertIsHighlighted(alertsView.currentItem.alertId) ? "Highlight (off)" : "Highlight"
                 onTriggered: {
-                    if (hightlightIndex === alertsView.currentIndex) {
-                        toolController.highlight(alertsView.currentIndex, false);
+                    if (alertsView.currentItem && alertIsHighlighted(alertsView.currentItem.alertId)) {
+                        toolController.highlight(alertsView.currentItem.alertId.toString(), false);
+                        highlightedAlertId = "";
                         hightlightIndex = -1;
                     }
                     else {
-                        toolController.highlight(hightlightIndex, false);
-                        toolController.highlight(alertsView.currentIndex, true);
+                        if (highlightedAlertId)
+                            toolController.highlight(highlightedAlertId, false);
+
+                        if (alertsView.currentItem)
+                            toolController.highlight(alertsView.currentItem.alertId.toString(), true);
+
+                        highlightedAlertId = alertsView.currentItem ? alertsView.currentItem.alertId.toString() : "";
                         hightlightIndex = alertsView.currentIndex;
                     }
                     mobileMenu.close();

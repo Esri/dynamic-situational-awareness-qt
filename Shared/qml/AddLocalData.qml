@@ -16,7 +16,6 @@
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
@@ -67,7 +66,6 @@ DsaPanel {
                 text: control.text
                 font: control.font
                 opacity: enabled ? 1.0 : 0.3
-                color: Material.foreground
                 elide: Text.ElideRight
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter
@@ -99,7 +97,6 @@ DsaPanel {
         Label {
             text: "Filter:"
             font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
-            color: Material.foreground
         }
 
         ComboBox {
@@ -122,7 +119,6 @@ DsaPanel {
                 font: elevationCheckbox.font
                 verticalAlignment: Text.AlignVCenter
                 horizontalAlignment: Text.AlignHCenter
-                color: Material.foreground
                 leftPadding: elevationCheckbox.indicator.width + elevationCheckbox.spacing
             }
         }

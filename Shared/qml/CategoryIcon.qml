@@ -18,7 +18,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
-import QtQuick.Controls.Material
 
 Item {
     width: DsaStyles.secondaryIconSize * scaleFactor

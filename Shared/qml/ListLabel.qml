@@ -16,7 +16,6 @@
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
@@ -39,7 +38,6 @@ Item {
             family: DsaStyles.fontFamily
             pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
         }
-        color: Material.foreground
     }
 
     Rectangle {

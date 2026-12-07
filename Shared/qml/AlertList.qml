@@ -16,7 +16,6 @@
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
@@ -168,7 +167,6 @@ DsaPanel {
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
             text: "Viewing " + alertsView.count + " of " + toolController.allAlertsCount
             verticalAlignment: Text.AlignVCenter
-            color: Material.foreground
             font {
                 pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                 family: DsaStyles.fontFamily

@@ -16,7 +16,6 @@
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
@@ -44,7 +43,6 @@ Item {
             margins: 16 * scaleFactor
         }
         width: parent.width * 0.75
-        color: Material.accent
         font {
             pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
             family: DsaStyles.fontFamily

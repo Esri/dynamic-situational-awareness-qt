@@ -16,7 +16,6 @@
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
@@ -83,7 +82,6 @@ Item {
                 id: featureIdEdit
                 anchors.verticalCenter: singleFeatureRb.verticalCenter
                 validator: IntValidator{}
-                color: Material.accent
                 font {
                     pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                     bold: true

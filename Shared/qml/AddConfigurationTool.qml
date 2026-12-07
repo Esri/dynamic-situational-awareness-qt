@@ -17,7 +17,6 @@
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import QtQuick.Layouts
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
@@ -54,7 +53,6 @@ DsaPanel {
         width: parent.width
 
         Label {
-            color: Material.foreground
             Layout.alignment: Qt.AlignLeft
             text: "Resource Type"
             Layout.leftMargin: 5
@@ -110,7 +108,6 @@ DsaPanel {
         }
 
         Label {
-            color: Material.foreground
             Layout.alignment: Qt.AlignLeft
             Layout.leftMargin: 5
             Layout.topMargin: 5

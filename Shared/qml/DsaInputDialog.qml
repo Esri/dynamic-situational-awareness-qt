@@ -16,7 +16,6 @@
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import QtQuick.Window
 import QtQml.Models
 import Esri.ArcGISRuntime.OpenSourceApps.DSA

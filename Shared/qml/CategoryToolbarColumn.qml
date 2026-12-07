@@ -18,7 +18,6 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
-import QtQuick.Controls.Material
 
 CategoryToolbar {
 

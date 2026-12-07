@@ -19,7 +19,6 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
-import QtQuick.Controls.Material
 
 ToolBar {
     property alias toolbarLabelText: toolbarLabel.text
@@ -57,7 +56,6 @@ ToolBar {
                 pixelSize: DsaStyles.titleFontPixelSize * scaleFactor
                 family: DsaStyles.fontFamily
             }
-            color: Material.foreground
         }
     }
 }

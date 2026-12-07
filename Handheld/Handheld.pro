@@ -17,7 +17,7 @@
 TARGET = DSA_Handheld_Qt
 TEMPLATE = app
 
-QT += core gui opengl network positioning sensors qml quick xml concurrent
+QT += core gui opengl network positioning sensors qml quick quickcontrols2 xml concurrent
 CONFIG += c++17
 
 include($$PWD/../Shared/build/arcgisruntime.pri)
@@ -62,7 +62,8 @@ RESOURCES += \
     qml/qml.qrc \
     ../Shared/Resources/Resources.qrc \
     ../Shared/Resources/application.qrc \
-    ../Shared/qml/shared_qml.qrc
+    ../Shared/qml/shared_qml.qrc \
+    ../arcgis-maps-sdk-toolkit-qt/calcite/Calcite/calcite.qrc
 
 !android {
   PRECOMPILED_HEADER = $$PWD/../Shared/pch.hpp
@@ -71,7 +72,8 @@ RESOURCES += \
 
 #-------------------------------------------------------------------------------
 
-QML_IMPORT_PATH += $$PWD/../Shared/qml
+QML_IMPORT_PATH += $$PWD/../Shared/qml \
+    $$PWD/../arcgis-maps-sdk-toolkit-qt/calcite
 
 win32 {
     include (Win/Win.pri)

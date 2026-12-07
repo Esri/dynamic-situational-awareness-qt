@@ -16,7 +16,6 @@
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 import QtQuick.Layouts
@@ -96,7 +95,6 @@ Rectangle {
                         width: parent.width
                         horizontalAlignment: Text.AlignHCenter
                         text: "Settings are saved automatically"
-                        color: Material.foreground
                         font {
                             family: DsaStyles.fontFamily
                             italic: true
@@ -111,7 +109,6 @@ Rectangle {
                             underline: true
                             pixelSize: DsaStyles.heading1FontPixelSize * scaleFactor
                         }
-                        color: Material.foreground
                     }
 
                     // Toggle navigation controls
@@ -163,7 +160,6 @@ Rectangle {
                             underline: true
                             pixelSize: DsaStyles.heading1FontPixelSize * scaleFactor
                         }
-                        color: Material.foreground
                     }
 
                     // Whether to use GPS for the location/elevation display or not.
@@ -198,7 +194,6 @@ Rectangle {
                             Layout.preferredWidth: settingsLabelMinWidth
                             Layout.alignment: Qt.AlignVCenter
                             text: "Location Broadcast frequency (ms)"
-                            color: Material.foreground
                             font {
                                 pixelSize: settingsFontSize
                                 family: DsaStyles.fontFamily
@@ -210,7 +205,6 @@ Rectangle {
                             Layout.alignment: Qt.AlignVCenter
                             implicitHeight: settingsFieldHeight
                             text: messageFeeds.controller.locationBroadcastFrequency
-                            color: Material.foreground
                             font {
                                 pixelSize: settingsFontSize
                                 family: DsaStyles.fontFamily
@@ -233,7 +227,6 @@ Rectangle {
                             underline: true
                             pixelSize: DsaStyles.heading1FontPixelSize * scaleFactor
                         }
-                        color: Material.foreground
                     }
 
                     // Change the default coordinate formats between DMS, USNG, MGRS, etc.
@@ -249,7 +242,6 @@ Rectangle {
                                 pixelSize: settingsFontSize
                                 family: DsaStyles.fontFamily
                             }
-                            color: Material.foreground
                         }
 
                         Item {
@@ -292,7 +284,6 @@ Rectangle {
                                 pixelSize: settingsFontSize
                                 family: DsaStyles.fontFamily
                             }
-                            color: Material.foreground
                         }
 
                         Item {
@@ -335,7 +326,6 @@ Rectangle {
                                 pixelSize: settingsFontSize
                                 family: DsaStyles.fontFamily
                             }
-                            color: Material.foreground
                         }
 
                         Item {
@@ -371,7 +361,6 @@ Rectangle {
                             Layout.preferredWidth: Math.min(settingsLabelMinWidth, parent.width * 0.5)
                             Layout.alignment: Qt.AlignVCenter
                             text: "User name"
-                            color: Material.foreground
                             font {
                                 pixelSize: settingsFontSize
                                 family: DsaStyles.fontFamily
@@ -383,7 +372,6 @@ Rectangle {
                             Layout.alignment: Qt.AlignVCenter
                             implicitHeight: settingsFieldHeight
                             text: optionsController.userName
-                            color: Material.foreground
                             font {
                                 pixelSize: settingsFontSize
                                 family: DsaStyles.fontFamily

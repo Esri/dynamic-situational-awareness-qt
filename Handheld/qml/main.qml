@@ -16,7 +16,6 @@
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import QtQuick.Window
 import QtQml.Models
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
@@ -40,6 +39,8 @@ Handheld {
     signal closeDialogAccepted();
     signal inputDialogAccepted(var input, var index);
     signal markupLayerReceived(var path, var overlayVisible);
+
+    DsaTheme {}
 
     LocationController {
         id: locationController

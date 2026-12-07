@@ -16,7 +16,6 @@
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
@@ -58,7 +57,6 @@ Item {
 
             TextField {
                 id: attributeFieldEdit
-                color: Material.accent
                 font {
                     pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                     bold: true

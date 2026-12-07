@@ -17,7 +17,6 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Controls.Material
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
@@ -74,7 +73,6 @@ Item {
         Label {
             Layout.alignment: Qt.AlignHCenter
             text: "Date (YYYY-MM-DD)"
-            color: Material.accent
             font.family: DsaStyles.fontFamily
         }
 
@@ -91,7 +89,6 @@ Item {
         Label {
             Layout.alignment: Qt.AlignHCenter
             text: "Time (HH:MM:SS)"
-            color: Material.accent
             font.family: DsaStyles.fontFamily
         }
 

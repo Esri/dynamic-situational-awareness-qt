@@ -17,7 +17,7 @@
 TARGET = DSA_Vehicle_Qt
 TEMPLATE = app
 
-QT += core gui opengl network positioning sensors qml quick xml concurrent
+QT += core gui opengl network positioning sensors qml quick quickcontrols2 xml concurrent
 CONFIG += c++17
 
 
@@ -63,9 +63,11 @@ RESOURCES += \
     qml/qml.qrc \
     ../Shared/Resources/Resources.qrc \
     ../Shared/Resources/application.qrc \
-    ../Shared/qml/shared_qml.qrc
+    ../Shared/qml/shared_qml.qrc \
+    ../arcgis-maps-sdk-toolkit-qt/calcite/Calcite/calcite.qrc
 
-QML_IMPORT_PATH += $$PWD/../Shared/qml
+QML_IMPORT_PATH += $$PWD/../Shared/qml \
+    $$PWD/../arcgis-maps-sdk-toolkit-qt/calcite
 
 !android {
   PRECOMPILED_HEADER = $$PWD/../Shared/pch.hpp

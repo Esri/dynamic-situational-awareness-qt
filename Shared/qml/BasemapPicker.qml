@@ -16,7 +16,6 @@
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Material
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
@@ -71,7 +70,6 @@ DsaPanel {
 
                 wrapMode: Text.WrapAnywhere
                 font.bold: true
-                color: Material.foreground
             }
 
             MouseArea {

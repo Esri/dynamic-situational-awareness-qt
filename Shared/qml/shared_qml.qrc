@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/qml">
+        <file>DsaTheme.qml</file>
         <file>BasemapPicker.qml</file>
         <file>PrimaryActionButton.qml</file>
         <file>WizardNavigationFooter.qml</file>

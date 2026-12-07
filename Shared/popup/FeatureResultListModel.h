@@ -40,7 +40,8 @@ namespace Dsa
     enum FeatureResultListRoles
     {
       Title = Qt::UserRole + 1,
-      SubFeatureResultCount = Qt::UserRole + 2,
+      CanHaveSubFeatureResults = Qt::UserRole + 2,
+      SubFeatureResultCount = Qt::UserRole + 3,
     };
 
     explicit FeatureResultListModel(QObject* parent = nullptr);
@@ -53,7 +54,7 @@ namespace Dsa
 
     int count() const;
 
-    void addFeatureResult(const QString& title);
+    void addFeatureResult(const QString& title, bool canHaveSubFeatureResults = false);
     void addSubFeatureResultForFeature(const QString& title, const QString& timestamp);
 
   protected:

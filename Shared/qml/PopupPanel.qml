@@ -274,7 +274,7 @@ Item {
                                         }
 
                                         Label {
-                                            text: title
+                                            text: title + (canHaveSubFeatureResults ? " (Latest)" : "")
                                             anchors {
                                                 left: btnFeatureResultExpander.right
                                             }

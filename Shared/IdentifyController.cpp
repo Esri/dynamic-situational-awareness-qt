@@ -172,7 +172,7 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
   if (const auto* de = dynamic_cast<DynamicEntity*>(geoElement); de)
   {
     isDynamic = true;
-    m_results->addFeatureResultForLayer(popupTitle, QString::number(de->entityId()));
+    m_results->addFeatureResultForLayer(popupTitle, QString::number(de->entityId()), true);
   }
   else if (const auto* deo = dynamic_cast<DynamicEntityObservation*>(geoElement); deo)
   {

@@ -53,7 +53,7 @@ namespace Dsa
 
     int count() const;
 
-    void addFeatureResultForLayer(const QString& layerName, const QString& featureTitle);
+    void addFeatureResultForLayer(const QString& layerName, const QString& featureTitle, bool canHaveSubFeatureResults = false);
     void addSubFeatureResultForFeature(const QString& layerName, const QString& featureTitle, const QString& subFeatureTimeStamp);
 
     void clear();

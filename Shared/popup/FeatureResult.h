@@ -27,13 +27,15 @@ namespace Dsa
   class FeatureResult
   {
   public:
-    FeatureResult(QString title);
+    FeatureResult(QString title, bool canHaveSubFeatureResults = false);
 
     QString title() const;
+    bool canHaveSubFeatureResults() const;
     SubFeatureResultListModel* subFeatures() const;
 
   private:
     QString m_title;
+    bool m_canHaveSubFeatureResults = false;
     std::shared_ptr<SubFeatureResultListModel> m_subFeatures;
   };
 

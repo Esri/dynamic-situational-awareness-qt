@@ -70,7 +70,7 @@ namespace Dsa
     return static_cast<int>(m_items.size());
   }
 
-  void LayerResultListModel::addFeatureResultForLayer(const QString& layerName, const QString& featureTitle)
+  void LayerResultListModel::addFeatureResultForLayer(const QString& layerName, const QString& featureTitle, bool canHaveSubFeatureResults)
   {
     const int itemCount = count();
     for (int i = 0; i < itemCount; ++i)
@@ -78,7 +78,7 @@ namespace Dsa
       const LayerResult& lr = m_items.at(i);
       if (lr.layerName() == layerName)
       {
-        lr.features()->addFeatureResult(featureTitle);
+        lr.features()->addFeatureResult(featureTitle, canHaveSubFeatureResults);
         const QModelIndex loc = createIndex(i, 0);
         emit dataChanged(loc, loc);
         return;
@@ -87,7 +87,7 @@ namespace Dsa
 
     beginInsertRows({}, itemCount, itemCount);
     LayerResult newLayerResult{layerName};
-    newLayerResult.features()->addFeatureResult(featureTitle);
+    newLayerResult.features()->addFeatureResult(featureTitle, canHaveSubFeatureResults);
     m_items.push_back(newLayerResult);
     endInsertRows();
   }

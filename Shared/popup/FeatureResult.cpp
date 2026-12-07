@@ -24,8 +24,9 @@
 namespace Dsa
 {
 
-  FeatureResult::FeatureResult(QString title) :
-    m_title(std::move(title))
+  FeatureResult::FeatureResult(QString title, bool canHaveSubFeatureResults) :
+    m_title(std::move(title)),
+    m_canHaveSubFeatureResults(canHaveSubFeatureResults)
   {
     m_subFeatures = std::make_shared<SubFeatureResultListModel>();
   }
@@ -33,6 +34,11 @@ namespace Dsa
   QString FeatureResult::title() const
   {
     return m_title;
+  }
+
+  bool FeatureResult::canHaveSubFeatureResults() const
+  {
+    return m_canHaveSubFeatureResults;
   }
 
   SubFeatureResultListModel* FeatureResult::subFeatures() const

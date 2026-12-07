@@ -29,6 +29,7 @@ namespace Dsa
     QAbstractListModel(parent)
   {
     m_roles.emplace(FeatureResultListRoles::Title, "title");
+    m_roles.emplace(FeatureResultListRoles::CanHaveSubFeatureResults, "canHaveSubFeatureResults");
     m_roles.emplace(FeatureResultListRoles::SubFeatureResultCount, "subFeatureResultCount");
   }
 
@@ -50,6 +51,9 @@ namespace Dsa
       case FeatureResultListRoles::Title:
         return item.title();
 
+      case FeatureResultListRoles::CanHaveSubFeatureResults:
+        return item.canHaveSubFeatureResults();
+
       case FeatureResultListRoles::SubFeatureResultCount:
         return item.subFeatures()->count();
 
@@ -63,7 +67,7 @@ namespace Dsa
     return static_cast<int>(m_items.size());
   }
 
-  void FeatureResultListModel::addFeatureResult(const QString& title)
+  void FeatureResultListModel::addFeatureResult(const QString& title, bool canHaveSubFeatureResults)
   {
     // if a dynamic entity observation is encountered before the entity itself
     // the layer result will already have the feature result so it should not be added
@@ -78,7 +82,7 @@ namespace Dsa
     }
 
     beginInsertRows({}, itemCount, itemCount);
-    m_items.emplace_back(title);
+    m_items.emplace_back(title, canHaveSubFeatureResults);
     endInsertRows();
   }
 
@@ -98,7 +102,7 @@ namespace Dsa
     }
 
     beginInsertRows({}, itemCount, itemCount);
-    FeatureResult newFeatureResult{title};
+    FeatureResult newFeatureResult{title, true};
     newFeatureResult.subFeatures()->addSubFeature(timestamp);
     m_items.push_back(newFeatureResult);
     endInsertRows();

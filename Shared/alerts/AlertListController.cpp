@@ -174,7 +174,10 @@ void AlertListController::highlight(const QString& alertId, bool showHighlight)
   if (!conditionData)
   {
     if (!showHighlight)
+    {
       emit highlightStopped();
+    }
+    
     return;
   }
 

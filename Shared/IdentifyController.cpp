@@ -83,6 +83,8 @@ void IdentifyController::showPopups(const QHash<QString, QList<GeoElement*>>& ge
     }
   }
 
+  // sort the popup order to match the result list
+
   emit resultsChanged();
 
   // verify at least one popup was added and set the pointer to the start
@@ -96,7 +98,7 @@ void IdentifyController::nextPopup()
 {
   ++m_currentPopupIndex;
 
-  if (m_currentPopupIndex > static_cast<int>(m_popups.size()) - 1)
+  if (m_currentPopupIndex > numberOfResults() - 1)
   {
     m_currentPopupIndex = 0;
   }
@@ -110,7 +112,7 @@ void IdentifyController::prevPopup()
 
   if (m_currentPopupIndex < 0)
   {
-    m_currentPopupIndex = static_cast<int>(m_popups.size()) - 1;
+    m_currentPopupIndex = numberOfResults() - 1;
   }
 
   emit popupChanged();
@@ -251,7 +253,7 @@ QString IdentifyController::resultPositionLabel() const
 
 int IdentifyController::numberOfResults() const
 {
-  return m_popups.size();
+  return static_cast<int>(m_popups.size());
 }
 
 LayerResultListModel* IdentifyController::results() const

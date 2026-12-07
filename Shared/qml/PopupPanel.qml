@@ -55,16 +55,17 @@ Item {
         // POPUP BANNER
         Rectangle {
             id: bannerArea
-            height: 25
-            color: "white"
+            height: 40 * scaleFactor
+            color: Material.backgroundColor
             width: parent.width
             anchors {
                 top: parent.top
             }
 
             // EXPAND COLLAPSE BUTTON
-            Rectangle {
-                color: "green"
+            Image {
+                source: DsaResources.iconBack
+                rotation: root.collapsed ? 180 : 270
                 height: parent.height - 10
                 width: height
                 anchors {
@@ -83,6 +84,12 @@ Item {
                         root.collapsed = !root.collapsed
                     }
                 }
+
+                Behavior on rotation {
+                    NumberAnimation {
+                        duration: 100
+                    }
+                }
             }
 
             // IDENTIFY RESULTS LABEL
@@ -95,8 +102,8 @@ Item {
             }
 
             // CLOSE BUTTON
-            Rectangle {
-                color: "red"
+            Image {
+                source: DsaResources.iconClose
                 height: parent.height - 10
                 width: height
                 anchors {
@@ -127,7 +134,7 @@ Item {
             }
             width: parent.width
             clip: true
-            color: "gray"
+            color: Material.background
 
             Behavior on height {
                 NumberAnimation { duration: 100 }
@@ -148,7 +155,7 @@ Item {
                         bottomMargin: 5
                         topMargin: 15
                     }
-                    border.color: "white"
+                    border.color: Material.foreground
                     border.width: 2
                     color: "transparent"
                     radius: 5
@@ -169,12 +176,14 @@ Item {
                             property bool expanded: true
                             id: layerRoot
                             width: resultsList.width
+                            color: Material.background
                             height: layerRoot.expanded ? btnLayerResultExpander.height + resultLayerArea.height : btnLayerResultExpander.height
                             clip: true
 
-                            Rectangle {
+                            Image {
                                 id: btnLayerResultExpander
-                                color: "blue"
+                                source: DsaResources.iconBack
+                                rotation: layerRoot.expanded ? 270 : 180
                                 height: 20
                                 width: height
                                 anchors {
@@ -198,7 +207,7 @@ Item {
                                 anchors {
                                     left: btnLayerResultExpander.right
                                 }
-                                color: "black"
+                                color: Material.foreground
 
                                 MouseArea {
                                     anchors {
@@ -206,7 +215,7 @@ Item {
                                     }
 
                                     onClicked: {
-                                        panelState = panelStatePopup
+                                        layerRoot.expanded = !layerRoot.expanded
                                     }
                                 }
                             }
@@ -238,11 +247,14 @@ Item {
                                     delegate: Rectangle {
                                         id: featureRoot
                                         property bool expanded: true
+                                        color: Material.background
                                         width: resultsList.width
                                         height: featureRoot.expanded ? btnFeatureResultExpander.height + resultFeatureArea.height : btnFeatureResultExpander.height
-                                        Rectangle {
+                                        Image {
                                             id: btnFeatureResultExpander
-                                            color: "blue"
+                                            source: DsaResources.iconBack
+                                            rotation: featureRoot.expanded ? 270 : 180
+                                            visible: subFeatureResultCount > 0
                                             height: 20
                                             width: height
                                             anchors {
@@ -266,7 +278,7 @@ Item {
                                             anchors {
                                                 left: btnFeatureResultExpander.right
                                             }
-                                            color: "black"
+                                            color: Material.foreground
 
                                             MouseArea {
                                                 anchors {
@@ -300,15 +312,16 @@ Item {
                                                 delegate: Rectangle {
                                                     height: 15
                                                     width: resultsList.width
+                                                    color: Material.background
 
                                                     Label {
                                                         text: timestamp
-                                                        color: "blue"
+                                                        color: Material.foreground
                                                         anchors {
                                                             left: parent.left
                                                             leftMargin: 2
-                                                            topMargin: 2
                                                             rightMargin: 2
+                                                            bottomMargin: 2
                                                         }
 
                                                         MouseArea {
@@ -339,13 +352,13 @@ Item {
                         leftMargin: 15
                         topMargin: 10
                     }
-                    color: "gray"
+                    color: Material.background
                     height: resultsFrameLabelText.implicitHeight
                     width: resultsFrameLabelText.implicitWidth + 10
                     Label {
                         id: resultsFrameLabelText
                         text: "Results (" + controller.numberOfResults + ")"
-                        color: "white"
+                        color: Material.foreground
                         font.bold: true
                         anchors {
                             centerIn: parent

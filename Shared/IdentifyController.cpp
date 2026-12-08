@@ -165,11 +165,18 @@ static QString getTitleForGeoElement(GeoElement* ge)
     return {};
   }
 
-  static const QStringList preferredAttrNames{"name", "uniquedesignation", "objectid", "fid", "id", "_id", "band_0"};
+  static const QStringList preferredAttrNames{"name", "uniquedesignation", "type", "objectid", "fid", "id", "_id", "band_0"};
   for (const QString& s : preferredAttrNames)
   {
     if (ge->attributes()->containsAttribute(s))
     {
+      // for rasters, indicate a pixel value from the first band
+      if (s == "band_0")
+      {
+        return QString{"PixelValue = %1"}.arg(ge->attributes()->attributeValue(s).toString());
+      }
+
+      // otherwise just return the value itself
       return ge->attributes()->attributeValue(s).toString();
     }
   }

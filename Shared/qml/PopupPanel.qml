@@ -95,10 +95,17 @@ Item {
             // IDENTIFY RESULTS LABEL
             Label {
                 id: lblBannerMain
-                text: "Identify Results"
                 anchors {
                     centerIn: parent
+                    leftMargin: 12 * scaleFactor
+                    rightMargin: leftMargin
                 }
+                text: "Identify Results"
+                color: Material.foreground
+                font.pixelSize: DsaStyles.titleFontPixelSize * scaleFactor
+                elide: Text.ElideRight
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
             }
 
             // CLOSE BUTTON

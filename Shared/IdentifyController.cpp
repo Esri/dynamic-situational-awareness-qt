@@ -157,6 +157,26 @@ bool isObjectIdFieldName(QStringView fieldName)
   return std::any_of(cbegin, cend, [fieldName](auto oidFieldName) { return fieldName.compare(oidFieldName, Qt::CaseInsensitive) == 0; });
 }
 
+// placeholder method for getting a label in the results view
+static QString getTitleForGeoElement(GeoElement* ge)
+{
+  if (!ge || ge->attributes() == nullptr || ge->attributes()->isEmpty())
+  {
+    return {};
+  }
+
+  static const QStringList preferredAttrNames{"name", "uniquedesignation", "objectid", "fid", "id", "_id", "band_0"};
+  for (const QString& s : preferredAttrNames)
+  {
+    if (ge->attributes()->containsAttribute(s))
+    {
+      return ge->attributes()->attributeValue(s).toString();
+    }
+  }
+
+  return {};
+}
+
 bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QString& popupTitle)
 {
   if (!geoElement)
@@ -172,14 +192,14 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
   if (const auto* de = dynamic_cast<DynamicEntity*>(geoElement); de)
   {
     isDynamic = true;
-    m_results->addFeatureResultForLayer(popupTitle, QString::number(de->entityId()), true);
+    m_results->addFeatureResultForLayer(popupTitle, getTitleForGeoElement(geoElement), true);
   }
   else if (const auto* deo = dynamic_cast<DynamicEntityObservation*>(geoElement); deo)
   {
     isDynamic = true;
     isObservation = true;
     groupName = QString{"observations"};
-    m_results->addSubFeatureResultForFeature(popupTitle, QString::number(deo->dynamicEntity()->entityId()), deo->attributes()->attributeValue(MessageFeeds::Fields::Common::SYS_TIMESTAMP).toString());
+    m_results->addSubFeatureResultForFeature(popupTitle, getTitleForGeoElement(deo->dynamicEntity()), deo->attributes()->attributeValue(MessageFeeds::Fields::Common::SYS_TIMESTAMP).toString());
   }
 
   // This check is a dependency on the known schemas for messages/DEs being only of types:
@@ -213,7 +233,7 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
   newPopup->popupDefinition()->setTitle(popupTitle);
   GeoElementUtils::toQObject(geoElement)->setParent(newPopup);
 
-  m_results->addFeatureResultForLayer(popupTitle, "non-DE feature");
+  m_results->addFeatureResultForLayer(popupTitle, getTitleForGeoElement(geoElement));
 
   const QList<PopupElement*> popupElements = newPopup->popupDefinition()->elements();
   for (const PopupElement* popupElement : popupElements)

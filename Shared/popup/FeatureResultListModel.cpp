@@ -72,12 +72,15 @@ namespace Dsa
     // if a dynamic entity observation is encountered before the entity itself
     // the layer result will already have the feature result so it should not be added
     const int itemCount = count();
-    for (int i = 0; i < itemCount; ++i)
+    if (canHaveSubFeatureResults)
     {
-      FeatureResult& featureResult = m_items.at(i);
-      if (featureResult.title() == title)
+      for (int i = 0; i < itemCount; ++i)
       {
-        return;
+        FeatureResult& featureResult = m_items.at(i);
+        if (featureResult.title() == title)
+        {
+          return;
+        }
       }
     }
 

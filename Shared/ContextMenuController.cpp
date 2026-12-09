@@ -430,7 +430,7 @@ void ContextMenuController::invokeIdentifyOnGeoView()
             }
 
             // add the entity if it has not already been added
-            if (!addedEntities.contains(layerName) && !addedEntities[layerName].contains(de->entityId()))
+            if (!addedEntities.contains(layerName) || !addedEntities[layerName].contains(de->entityId()))
             {
               geoElements.append(de);
               addedEntities[layerName].append(de->entityId());

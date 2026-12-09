@@ -325,6 +325,7 @@ Item {
                                                     Label {
                                                         text: timestamp
                                                         color: Material.foreground
+                                                        font.italic: true
                                                         anchors {
                                                             left: parent.left
                                                             leftMargin: 2

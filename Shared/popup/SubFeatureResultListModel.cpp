@@ -20,6 +20,10 @@
 
 // DSA
 #include "SubFeatureResult.h"
+// C++ API
+#include "Popup.h"
+
+using namespace Esri::ArcGISRuntime;
 
 namespace Dsa
 {
@@ -28,7 +32,7 @@ namespace Dsa
     QAbstractListModel(parent)
   {
     m_roles.emplace(SubFeatureListRoles::TimeStamp, "timestamp");
-
+    m_roles.emplace(SubFeatureListRoles::Position, "position");
   }
 
   int SubFeatureResultListModel::rowCount(const QModelIndex&) const
@@ -49,11 +53,37 @@ namespace Dsa
       case SubFeatureListRoles::TimeStamp:
         return item.timestamp();
 
-
-
+      case SubFeatureListRoles::Position:
+        return item.position();
 
       default:
         return {};
+    }
+  }
+
+  bool SubFeatureResultListModel::setData(const QModelIndex& index, const QVariant& value, int role)
+  {
+    if (!index.isValid() || index.row() < 0 || index.row() > count() - 1)
+    {
+      return false;
+    }
+
+    SubFeatureResult& item = m_items.at(index.row());
+    bool ok = false;
+    switch (role)
+    {
+      case SubFeatureListRoles::Position:
+        if (int newPosition = value.toInt(&ok); ok)
+        {
+          item.setPosition(newPosition);
+          return true;
+        }
+
+        return false;
+
+      case SubFeatureListRoles::TimeStamp:
+      default:
+        return false;
     }
   }
 
@@ -62,11 +92,21 @@ namespace Dsa
     return static_cast<int>(m_items.size());
   }
 
-  void SubFeatureResultListModel::addSubFeature(const QString& timestamp)
+  Popup* SubFeatureResultListModel::popup(int index) const
+  {
+    if (index < 0 && index > count() - 1)
+    {
+      return nullptr;
+    }
+
+    return m_items.at(index).popup();
+  }
+
+  void SubFeatureResultListModel::addSubFeature(Popup* popup, const QString& timestamp)
   {
     const int currentCount = count();
     beginInsertRows({}, currentCount, currentCount);
-    m_items.emplace_back(timestamp);
+    m_items.emplace_back(popup, timestamp);
     endInsertRows();
   }
 

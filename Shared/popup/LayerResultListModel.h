@@ -29,6 +29,11 @@
 // Std
 #include <vector>
 
+namespace Esri::ArcGISRuntime
+{
+  class Popup;
+}
+
 namespace Dsa
 {
 
@@ -53,8 +58,14 @@ namespace Dsa
 
     int count() const;
 
-    void addFeatureResultForLayer(const QString& layerName, const QString& featureTitle, bool canHaveSubFeatureResults = false);
-    void addSubFeatureResultForFeature(const QString& layerName, const QString& featureTitle, const QString& subFeatureTimeStamp);
+    void addFeatureResultForLayer(Esri::ArcGISRuntime::Popup* popup,
+                                  const QString& layerName,
+                                  const QString& featureTitle,
+                                  bool canHaveSubFeatureResults = false);
+    void addSubFeatureResultForFeature(Esri::ArcGISRuntime::Popup* popup,
+                                       const QString& layerName,
+                                       const QString& featureTitle,
+                                       const QString& subFeatureTimeStamp);
 
     void clear();
 

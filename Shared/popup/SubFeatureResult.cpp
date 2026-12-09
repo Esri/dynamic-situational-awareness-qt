@@ -18,20 +18,40 @@
 
 #include "SubFeatureResult.h"
 
+// C++ API
+#include "Popup.h"
 // Std
 #include <utility>
+
+using namespace Esri::ArcGISRuntime;
 
 namespace Dsa
 {
 
-  SubFeatureResult::SubFeatureResult(QString timestamp) :
+  SubFeatureResult::SubFeatureResult(Popup* popup, QString timestamp) :
+    m_popup(popup),
     m_timestamp(std::move(timestamp))
   {
+  }
+
+  Esri::ArcGISRuntime::Popup* SubFeatureResult::popup() const
+  {
+    return m_popup;
   }
 
   QString SubFeatureResult::timestamp() const
   {
     return m_timestamp;
+  }
+
+  int SubFeatureResult::position() const
+  {
+    return m_position;
+  }
+
+  void SubFeatureResult::setPosition(int position)
+  {
+    m_position = position;
   }
 
 } // namespace Dsa

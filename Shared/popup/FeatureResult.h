@@ -17,9 +17,15 @@
 #ifndef FEATURERESULT_H
 #define FEATURERESULT_H
 
+// DSA
+#include "SubFeatureResultListModel.h"
 // Qt
 #include <QString>
-#include "SubFeatureResultListModel.h"
+
+namespace Esri::ArcGISRuntime
+{
+  class Popup;
+}
 
 namespace Dsa
 {
@@ -27,15 +33,20 @@ namespace Dsa
   class FeatureResult
   {
   public:
-    FeatureResult(QString title, bool canHaveSubFeatureResults = false);
+    FeatureResult(Esri::ArcGISRuntime::Popup* popup, QString title, bool canHaveSubFeatureResults = false);
 
+    Esri::ArcGISRuntime::Popup* popup() const;
     QString title() const;
     bool canHaveSubFeatureResults() const;
     SubFeatureResultListModel* subFeatures() const;
+    int position() const;
+    void setPosition(int position);
 
   private:
+    Esri::ArcGISRuntime::Popup* m_popup = nullptr;
     QString m_title;
     bool m_canHaveSubFeatureResults = false;
+    int m_position = 0;
     std::shared_ptr<SubFeatureResultListModel> m_subFeatures;
   };
 

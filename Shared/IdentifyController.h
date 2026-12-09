@@ -66,6 +66,7 @@ namespace Dsa
     Q_INVOKABLE void nextPopup();
     Q_INVOKABLE void prevPopup();
     Q_INVOKABLE void clearPopups();
+    Q_INVOKABLE void showPopup(int position);
 
   signals:
     void popupChanged();

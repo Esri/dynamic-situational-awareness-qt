@@ -84,6 +84,33 @@ void IdentifyController::showPopups(const QHash<QString, QList<GeoElement*>>& ge
   }
 
   // sort the popup order to match the result list
+  int position = 0;
+  for (int i = 0; i < m_results->count(); ++i)
+  {
+    auto* features = static_cast<FeatureResultListModel*>(m_results->features(i));
+    for (int j = 0; j < features->count(); ++j)
+    {
+      const QModelIndex idx = features->index(j);
+      m_popups.push_back(features->popup(j));
+      features->setData(idx, position++, FeatureResultListModel::Position);
+
+      if (QVariant canHaveSubFeatureResultsV = features->data(idx, FeatureResultListModel::CanHaveSubFeatureResults);
+          canHaveSubFeatureResultsV.canConvert<bool>())
+      {
+        if (!canHaveSubFeatureResultsV.toBool())
+        {
+          continue;
+        }
+
+        auto* subFeatures = static_cast<SubFeatureResultListModel*>(features->subFeatures(j));
+        for (int k = 0; k < subFeatures->count(); ++k)
+        {
+          m_popups.push_back(subFeatures->popup(k));
+          subFeatures->setData(subFeatures->index(k), position++, SubFeatureResultListModel::Position);
+        }
+      }
+    }
+  }
 
   emit resultsChanged();
 
@@ -130,6 +157,15 @@ void IdentifyController::clearPopups()
   m_results->clear();
 
   emit resultsChanged();
+  emit popupChanged();
+}
+
+void IdentifyController::showPopup(int position)
+{
+  if (m_currentPopupIndex == position || position < 0 || position > numberOfResults() - 1)
+    return;
+
+  m_currentPopupIndex = position;
   emit popupChanged();
 }
 
@@ -196,17 +232,20 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
   bool isDynamic = false;
   bool isObservation = false;
   QString groupName{};
+  QString resultTitle{};
+  QString resultTimestamp{};
   if (const auto* de = dynamic_cast<DynamicEntity*>(geoElement); de)
   {
     isDynamic = true;
-    m_results->addFeatureResultForLayer(popupTitle, getTitleForGeoElement(geoElement), true);
+    resultTitle = getTitleForGeoElement(geoElement);
   }
   else if (const auto* deo = dynamic_cast<DynamicEntityObservation*>(geoElement); deo)
   {
     isDynamic = true;
     isObservation = true;
     groupName = QString{"observations"};
-    m_results->addSubFeatureResultForFeature(popupTitle, getTitleForGeoElement(deo->dynamicEntity()), deo->attributes()->attributeValue(MessageFeeds::Fields::Common::SYS_TIMESTAMP).toString());
+    resultTitle = getTitleForGeoElement(deo->dynamicEntity());
+    resultTimestamp = deo->attributes()->attributeValue(MessageFeeds::Fields::Common::SYS_TIMESTAMP).toString();
   }
 
   // This check is a dependency on the known schemas for messages/DEs being only of types:
@@ -227,11 +266,16 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
       newPopup = new Popup(geoElement, this);
 
     if (!isObservation)
+    {
       newPopup->popupDefinition()->setTitle(QString{"%1<br><i><font size=\"4\" color=\"#68C1F9\">live track info</font></i>"}.arg(popupTitle));
+      m_results->addFeatureResultForLayer(newPopup, popupTitle, getTitleForGeoElement(geoElement), true);
+    }
     else
+    {
       newPopup->popupDefinition()->setTitle(popupTitle);
+      m_results->addSubFeatureResultForFeature(newPopup, popupTitle, resultTitle, resultTimestamp);
+    }
 
-    m_popups.push_back(newPopup);
     return true;
   }
 
@@ -239,8 +283,6 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
   auto* newPopup = new Popup(geoElement, this);
   newPopup->popupDefinition()->setTitle(popupTitle);
   GeoElementUtils::toQObject(geoElement)->setParent(newPopup);
-
-  m_results->addFeatureResultForLayer(popupTitle, getTitleForGeoElement(geoElement));
 
   const QList<PopupElement*> popupElements = newPopup->popupDefinition()->elements();
   for (const PopupElement* popupElement : popupElements)
@@ -263,7 +305,8 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
       field->setFormat(popupFF);
     }
   }
-  m_popups.push_back(newPopup);
+
+  m_results->addFeatureResultForLayer(newPopup, popupTitle, getTitleForGeoElement(geoElement));
 
   return true;
 }

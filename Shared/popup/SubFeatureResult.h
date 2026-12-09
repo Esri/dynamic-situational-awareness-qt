@@ -20,18 +20,28 @@
 // Qt
 #include <QString>
 
+namespace Esri::ArcGISRuntime
+{
+  class Popup;
+}
+
 namespace Dsa
 {
 
   class SubFeatureResult
   {
   public:
-    explicit SubFeatureResult(QString timestamp);
+    explicit SubFeatureResult(Esri::ArcGISRuntime::Popup* popup, QString timestamp);
 
+    Esri::ArcGISRuntime::Popup* popup() const;
     QString timestamp() const;
+    int position() const;
+    void setPosition(int position);
 
   private:
+    Esri::ArcGISRuntime::Popup* m_popup = nullptr;
     QString m_timestamp;
+    int m_position = 0;
   };
 
 } // namespace Dsa

@@ -21,6 +21,10 @@
 // DSA
 #include "FeatureResult.h"
 #include "SubFeatureResultListModel.h"
+// C++ API
+#include "Popup.h"
+
+using namespace Esri::ArcGISRuntime;
 
 namespace Dsa
 {
@@ -31,6 +35,7 @@ namespace Dsa
     m_roles.emplace(FeatureResultListRoles::Title, "title");
     m_roles.emplace(FeatureResultListRoles::CanHaveSubFeatureResults, "canHaveSubFeatureResults");
     m_roles.emplace(FeatureResultListRoles::SubFeatureResultCount, "subFeatureResultCount");
+    m_roles.emplace(FeatureResultListRoles::Position, "position");
   }
 
   int FeatureResultListModel::rowCount(const QModelIndex&) const
@@ -57,8 +62,39 @@ namespace Dsa
       case FeatureResultListRoles::SubFeatureResultCount:
         return item.subFeatures()->count();
 
+      case FeatureResultListModel::Position:
+        return item.position();
+
       default:
         return {};
+    }
+  }
+
+  bool FeatureResultListModel::setData(const QModelIndex& index, const QVariant& value, int role)
+  {
+    if (!index.isValid() || index.row() < 0 || index.row() > count() - 1)
+    {
+      return {};
+    }
+
+    FeatureResult& item = m_items.at(index.row());
+    bool ok = false;
+    switch (role)
+    {
+      case FeatureResultListModel::Position:
+        if (int newPosition = value.toInt(&ok); ok)
+        {
+          item.setPosition(newPosition);
+          return true;
+        }
+
+        return false;
+
+      case FeatureResultListRoles::Title:
+      case FeatureResultListRoles::CanHaveSubFeatureResults:
+      case FeatureResultListRoles::SubFeatureResultCount:
+      default:
+        return false;
     }
   }
 
@@ -67,7 +103,17 @@ namespace Dsa
     return static_cast<int>(m_items.size());
   }
 
-  void FeatureResultListModel::addFeatureResult(const QString& title, bool canHaveSubFeatureResults)
+  Popup* FeatureResultListModel::popup(int index) const
+  {
+    if (index < 0 && index > count() - 1)
+    {
+      return nullptr;
+    }
+
+    return m_items.at(index).popup();
+  }
+
+  void FeatureResultListModel::addFeatureResult(Popup* popup, const QString& title, bool canHaveSubFeatureResults)
   {
     // if a dynamic entity observation is encountered before the entity itself
     // the layer result will already have the feature result so it should not be added
@@ -85,11 +131,11 @@ namespace Dsa
     }
 
     beginInsertRows({}, itemCount, itemCount);
-    m_items.emplace_back(title, canHaveSubFeatureResults);
+    m_items.emplace_back(popup, title, canHaveSubFeatureResults);
     endInsertRows();
   }
 
-  void FeatureResultListModel::addSubFeatureResultForFeature(const QString& title, const QString& timestamp)
+  void FeatureResultListModel::addSubFeatureResultForFeature(Popup* popup, const QString& title, const QString& timestamp)
   {
     const int itemCount = count();
     for (int i = 0; i < itemCount; ++i)
@@ -97,7 +143,7 @@ namespace Dsa
       FeatureResult& featureResult = m_items.at(i);
       if (featureResult.title() == title)
       {
-        featureResult.subFeatures()->addSubFeature(timestamp);
+        featureResult.subFeatures()->addSubFeature(popup, timestamp);
         const QModelIndex loc = createIndex(i, 0);
         emit dataChanged(loc, loc);
         return;
@@ -105,8 +151,8 @@ namespace Dsa
     }
 
     beginInsertRows({}, itemCount, itemCount);
-    FeatureResult newFeatureResult{title, true};
-    newFeatureResult.subFeatures()->addSubFeature(timestamp);
+    FeatureResult newFeatureResult{popup, title, true};
+    newFeatureResult.subFeatures()->addSubFeature(popup, timestamp);
     m_items.push_back(newFeatureResult);
     endInsertRows();
   }

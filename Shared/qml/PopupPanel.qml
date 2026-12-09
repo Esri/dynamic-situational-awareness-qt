@@ -98,7 +98,7 @@ Item {
                 anchors {
                     centerIn: parent
                     leftMargin: 12 * scaleFactor
-                    rightMargin: leftMargin
+                    rightMargin: 12 * scaleFactor
                 }
                 text: "Identify Results"
                 color: Material.foreground
@@ -294,6 +294,7 @@ Item {
 
                                                 onClicked: {
                                                     panelState = panelStatePopup
+                                                    controller.showPopup(position)
                                                 }
                                             }
                                         }
@@ -338,6 +339,7 @@ Item {
 
                                                             onClicked: {
                                                                 panelState = panelStatePopup
+                                                                controller.showPopup(position);
                                                             }
                                                         }
                                                     }

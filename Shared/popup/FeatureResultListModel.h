@@ -29,6 +29,11 @@
 // Std
 #include <vector>
 
+namespace Esri::ArcGISRuntime
+{
+  class Popup;
+}
+
 namespace Dsa
 {
 
@@ -42,6 +47,7 @@ namespace Dsa
       Title = Qt::UserRole + 1,
       CanHaveSubFeatureResults = Qt::UserRole + 2,
       SubFeatureResultCount = Qt::UserRole + 3,
+      Position = Qt::UserRole + 4,
     };
 
     explicit FeatureResultListModel(QObject* parent = nullptr);
@@ -51,11 +57,13 @@ namespace Dsa
     int rowCount(const QModelIndex& parent = {}) const override;
 
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
+    bool setData(const QModelIndex& index, const QVariant& value, int role) override;
 
     int count() const;
+    Esri::ArcGISRuntime::Popup* popup(int index) const;
 
-    void addFeatureResult(const QString& title, bool canHaveSubFeatureResults = false);
-    void addSubFeatureResultForFeature(const QString& title, const QString& timestamp);
+    void addFeatureResult(Esri::ArcGISRuntime::Popup* popup, const QString& title, bool canHaveSubFeatureResults = false);
+    void addSubFeatureResultForFeature(Esri::ArcGISRuntime::Popup* popup, const QString& title, const QString& timestamp);
 
   protected:
     QHash<int, QByteArray> roleNames() const override;

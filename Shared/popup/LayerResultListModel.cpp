@@ -21,6 +21,10 @@
 // DSA
 #include "LayerResult.h"
 #include "FeatureResultListModel.h"
+// C++ API
+#include "Popup.h"
+
+using namespace Esri::ArcGISRuntime;
 
 namespace Dsa
 {
@@ -70,7 +74,7 @@ namespace Dsa
     return static_cast<int>(m_items.size());
   }
 
-  void LayerResultListModel::addFeatureResultForLayer(const QString& layerName, const QString& featureTitle, bool canHaveSubFeatureResults)
+  void LayerResultListModel::addFeatureResultForLayer(Popup* popup, const QString& layerName, const QString& featureTitle, bool canHaveSubFeatureResults)
   {
     const int itemCount = count();
     for (int i = 0; i < itemCount; ++i)
@@ -78,7 +82,7 @@ namespace Dsa
       const LayerResult& lr = m_items.at(i);
       if (lr.layerName() == layerName)
       {
-        lr.features()->addFeatureResult(featureTitle, canHaveSubFeatureResults);
+        lr.features()->addFeatureResult(popup, featureTitle, canHaveSubFeatureResults);
         const QModelIndex loc = createIndex(i, 0);
         emit dataChanged(loc, loc);
         return;
@@ -87,12 +91,12 @@ namespace Dsa
 
     beginInsertRows({}, itemCount, itemCount);
     LayerResult newLayerResult{layerName};
-    newLayerResult.features()->addFeatureResult(featureTitle, canHaveSubFeatureResults);
+    newLayerResult.features()->addFeatureResult(popup, featureTitle, canHaveSubFeatureResults);
     m_items.push_back(newLayerResult);
     endInsertRows();
   }
 
-  void LayerResultListModel::addSubFeatureResultForFeature(const QString& layerName, const QString& featureTitle, const QString& subFeatureTimeStamp)
+  void LayerResultListModel::addSubFeatureResultForFeature(Popup* popup, const QString& layerName, const QString& featureTitle, const QString& subFeatureTimeStamp)
   {
     const int itemCount = count();
     for (int i = 0; i < itemCount; ++i)
@@ -100,7 +104,7 @@ namespace Dsa
       const LayerResult& lr = m_items.at(i);
       if (lr.layerName() == layerName)
       {
-        lr.features()->addSubFeatureResultForFeature(featureTitle, subFeatureTimeStamp);
+        lr.features()->addSubFeatureResultForFeature(popup, featureTitle, subFeatureTimeStamp);
         const QModelIndex loc = createIndex(i, 0);
         emit dataChanged(loc, loc);
         return;
@@ -109,7 +113,7 @@ namespace Dsa
 
     beginInsertRows({}, itemCount, itemCount);
     LayerResult newLayerResult{layerName};
-    newLayerResult.features()->addSubFeatureResultForFeature(featureTitle, subFeatureTimeStamp);
+    newLayerResult.features()->addSubFeatureResultForFeature(popup, featureTitle, subFeatureTimeStamp);
     m_items.push_back(newLayerResult);
     endInsertRows();
   }

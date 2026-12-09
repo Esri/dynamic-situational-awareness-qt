@@ -268,7 +268,7 @@ Item {
     SecondaryToolbar {
         id: colorPane
 
-        Text {
+        Label {
             id: colorTitle
             anchors {
                 top: parent.top
@@ -280,7 +280,6 @@ Item {
                 family: DsaStyles.fontFamily
             }
             text: qsTr("Draw Color")
-            color: Material.foreground
         }
 
         ListView {

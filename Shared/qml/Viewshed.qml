@@ -54,7 +54,7 @@ Item {
         }
         color: Material.background
 
-        Text {
+        Label {
             anchors {
                 horizontalCenter: parent.horizontalCenter
                 top: parent.top
@@ -65,7 +65,6 @@ Item {
                 family: DsaStyles.fontFamily
                 pixelSize: DsaStyles.secondaryTitleFontPixelSize * scaleFactor
             }
-            color: Material.foreground
             text: "Add new viewshed to:"
         }
     }
@@ -112,7 +111,7 @@ Item {
                 }
             }
 
-            Text {
+            Label {
                 anchors.left: parent.left
                 horizontalAlignment: Text.AlignHCenter
 
@@ -121,7 +120,6 @@ Item {
                     pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                 }
 
-                color: Material.foreground
                 text: "Current\nLocation"
             }
         }
@@ -145,7 +143,7 @@ Item {
                         toolController.activeMode = ViewshedController.NoActiveMode;
                 }
             }
-            Text {
+            Label {
                 anchors.left: parent.left
                 horizontalAlignment: Text.AlignHCenter
                 font {
@@ -153,7 +151,6 @@ Item {
                     pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                 }
 
-                color: Material.foreground
 
                 text: "Map\nElement"
             }
@@ -179,7 +176,7 @@ Item {
                 }
             }
 
-            Text {
+            Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 horizontalAlignment: Text.AlignHCenter
 
@@ -188,7 +185,6 @@ Item {
                     pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                 }
 
-                color: Material.foreground
                 text: "Follow\nTouch"
             }
         }
@@ -232,7 +228,7 @@ Item {
                 }
             }
 
-            Text {
+            Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 horizontalAlignment: Text.AlignHCenter
 
@@ -241,13 +237,12 @@ Item {
                     pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                 }
 
-                color: Material.foreground
                 text: "360 °"
             }
         }
     }
 
-    Text {
+    Label {
         id: distanceRangeLabel
         visible: toolController.activeViewshedEnabled
         anchors{
@@ -256,7 +251,6 @@ Item {
             margins: 8 * scaleFactor
         }
         text: qsTr("Distance\n(meters)")
-        color: Material.foreground
         font {
             family: DsaStyles.fontFamily
             pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
@@ -292,7 +286,7 @@ Item {
         }
     }
 
-    Text {
+    Label {
         id: distanceRangeText
         visible: toolController.activeViewshedEnabled
         anchors {
@@ -302,7 +296,6 @@ Item {
         }
         horizontalAlignment: Text.AlignRight
         text: Math.round(toolController.activeViewshedMinDistance) + " - " + Math.round(toolController.activeViewshedMaxDistance)
-        color: Material.foreground
         font {
             family: DsaStyles.fontFamily
             pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
@@ -412,7 +405,7 @@ Item {
         }
     }
 
-    Text {
+    Label {
         id: angleText
         visible: angleSelector.visible
         anchors {
@@ -424,7 +417,6 @@ Item {
         horizontalAlignment: Text.AlignLeft
         verticalAlignment: Text.AlignVCenter
         text: getAngleText()
-        color: Material.foreground
         font {
             family: DsaStyles.fontFamily
             pixelSize: DsaStyles.toolFontPixelSize * scaleFactor

@@ -46,10 +46,9 @@ Item {
             columns: 2
             spacing: 8 * scaleFactor
 
-            Text {
+            Label {
                 id: fieldLabel
                 text: qsTr("have attribute")
-                color: Material.foreground
                 font.pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter
@@ -66,9 +65,8 @@ Item {
                 placeholderText: "<enter attribute name>"
             }
 
-            Text {
+            Label {
                 text: qsTr("equal to")
-                color: Material.foreground
                 font.pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter

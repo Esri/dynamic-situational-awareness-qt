@@ -201,7 +201,7 @@ DsaPanel {
             margins: 8 * scaleFactor
         }
 
-        Text {
+        Label {
             anchors.verticalCenter: levelFilter.verticalCenter
             verticalAlignment: Text.AlignVCenter
             horizontalAlignment: Text.AlignHCenter
@@ -220,7 +220,7 @@ DsaPanel {
         }
     }
 
-    Text {
+    Label {
         anchors {
             left: parent.left
             right: parent.right
@@ -229,7 +229,6 @@ DsaPanel {
         }
         visible: alertsView.count === 0
         text: "No active alerts.\n\nSelect 'Conditions' to set up alert queries."
-        color: Material.foreground
         horizontalAlignment: Text.AlignHCenter
         font {
             pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor

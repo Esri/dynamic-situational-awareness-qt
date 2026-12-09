@@ -310,7 +310,7 @@ DsaPanel {
         }
     }
 
-    Text {
+    Label {
         anchors {
             left: parent.left
             right: parent.right
@@ -319,7 +319,6 @@ DsaPanel {
         }
         visible: layersList.count === 0
         text: "No overlays have been added.\n\nSelect 'Add Data' to add overlays to the map."
-        color: Material.foreground
         horizontalAlignment: Text.AlignHCenter
         font {
             pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor

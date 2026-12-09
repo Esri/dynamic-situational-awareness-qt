@@ -57,24 +57,22 @@ Item {
         anchors.centerIn: parent
         spacing: 1 * scaleFactor
 
-        Text {
+        Label {
             id: locationText
             font {
                 pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                 family: DsaStyles.fontFamily
             }
             text: locationTextController.currentLocationText
-            color: Material.foreground
         }
 
-        Text {
+        Label {
             id: elevationText
             text: locationTextController.currentElevationText
             font {
                 pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                 family: DsaStyles.fontFamily
             }
-            color: Material.foreground
         }
     }
 }

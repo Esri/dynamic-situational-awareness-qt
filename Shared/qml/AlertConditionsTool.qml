@@ -409,7 +409,7 @@ DsaPanel {
         }
     }
 
-    Text {
+    Label {
         anchors {
             left: parent.left
             right: parent.right
@@ -418,7 +418,6 @@ DsaPanel {
         }
         visible: conditionsList.count === 0
         text: "No Conditions.\n\nSelect 'Create New' to set up alert queries."
-        color: Material.foreground
         horizontalAlignment: Text.AlignHCenter
         font {
             pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor

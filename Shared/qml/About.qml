@@ -51,9 +51,8 @@ Item {
                 height: 100 * scaleFactor
                 spacing: 25 * scaleFactor
 
-                Text {
+                Label {
                     text: "Dynamic\nSituational\nAwareness"
-                    color: Material.foreground
                     Layout.alignment: Qt.AlignVCenter
                     Layout.leftMargin: 30 * scaleFactor
                     font {
@@ -79,33 +78,30 @@ Item {
                 color: Material.foreground
             }
 
-            Text {
+            Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: "Version: %1".arg(Qt.application.version)
-                color: Material.foreground
                 font {
                     pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                     family: DsaStyles.fontFamily
                 }
             }
 
-            Text {
+            Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: parent.width
                 wrapMode: Text.Wrap
                 horizontalAlignment: Text.AlignHCenter
                 text: "This open source application is built to demonstrate how situational awareness applications can be built with ArcGIS Maps SDK for Native Apps. It incorporates common workflows such as adding local data sources, sending messages over a secured network, visualizing military symbols, and creating and viewing alerts from those that are in the field."
-                color: Material.foreground
                 font {
                     pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                     family: DsaStyles.fontFamily
                 }
             }
 
-            Text {
+            Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: "Built with ArcGIS Maps SDK %1 for Qt".arg(DsaResources.ArcGISMapsSDKVersion)
-                color: Material.foreground
                 font {
                     pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                     family: DsaStyles.fontFamily

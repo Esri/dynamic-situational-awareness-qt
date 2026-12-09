@@ -238,7 +238,7 @@ DsaPanel {
         }
     }
 
-    Text {
+    Label {
         anchors {
             left: parent.left
             right: parent.right
@@ -247,7 +247,6 @@ DsaPanel {
         }
         visible: analysisList.count === 0
         text: "No analyses have been added.\n\nSelect 'Line of Sight' or 'Viewshed' \nto perform analysis."
-        color: Material.foreground
         horizontalAlignment: Text.AlignHCenter
         font {
             pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor

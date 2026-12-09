@@ -38,7 +38,7 @@ Rectangle {
                                            ? Math.min(Qt.inputMethod.keyboardRectangle.height, maxKeyboardOffset)
                                            : 0
 
-    Text {
+    Label {
         id: titleRow
         anchors {
             top: parent.top
@@ -54,7 +54,7 @@ Rectangle {
         text: "Create new Condition"
     }
 
-    Text {
+    Label {
         id: summaryText
         anchors {
             top: titleRow.bottom
@@ -69,11 +69,10 @@ Rectangle {
         }
         wrapMode: Text.Wrap
         elide: Text.ElideRight
-        color: Material.foreground
         horizontalAlignment: Text.AlignHCenter
     }
 
-    Text {
+    Label {
         id: instructionText
         anchors {
             top: summaryText.bottom
@@ -198,7 +197,7 @@ Rectangle {
                 summaryText.text = "";
             }
 
-            Text {
+            Label {
                 id: reviewText
                 text: "Create condition?"
                 anchors.centerIn: parent
@@ -209,7 +208,6 @@ Rectangle {
                 }
                 wrapMode: Text.Wrap
                 elide: Text.ElideRight
-                color: Material.foreground
                 horizontalAlignment: Text.AlignHCenter
             }
         }

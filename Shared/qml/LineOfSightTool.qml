@@ -85,7 +85,7 @@ Item {
             toolController.selectOverlayIndex(currentIndex)
         }
 
-        Text {
+        Label {
             anchors.centerIn: parent
             visible: overlayNameCB.currentIndex == -1
             text: "<select overlay>"
@@ -114,7 +114,7 @@ Item {
         }
     }
 
-    Text {
+    Label {
         id: viewCount
         visible: overlayNameCB.currentIndex !== -1
         height: 16 * scaleFactor

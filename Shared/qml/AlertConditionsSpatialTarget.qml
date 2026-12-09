@@ -92,10 +92,9 @@ Item {
                 width: 64 * scaleFactor
             }
 
-            Text {
+            Label {
                 text: qsTr("from")
                 anchors.verticalCenter: singleFeatureRb.verticalCenter
-                color: Material.foreground
                 font.pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter

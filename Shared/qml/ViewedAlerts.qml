@@ -33,7 +33,7 @@ Rectangle {
         id: toolController
     }
 
-    Text {
+    Label {
         visible: parent.width > 0
         anchors.fill: parent
         color: "white"

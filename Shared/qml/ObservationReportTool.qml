@@ -54,7 +54,7 @@ DsaPanel {
         }
     }
 
-    Text {
+    Label {
         id: instructionText
         anchors {
             top: titleBar.bottom
@@ -153,7 +153,7 @@ DsaPanel {
                 summaryText.text = newText;
             }
 
-            Text {
+            Label {
                 id: reviewText
                 text: "Create report?"
                 anchors {
@@ -168,11 +168,10 @@ DsaPanel {
                 }
                 wrapMode: Text.Wrap
                 elide: Text.ElideRight
-                color: Material.foreground
                 horizontalAlignment: Text.AlignHCenter
             }
 
-            Text {
+            Label {
                 id: summaryText
                 anchors {
                     top: reviewText.bottom
@@ -187,7 +186,6 @@ DsaPanel {
                 }
                 wrapMode: Text.Wrap
                 elide: Text.ElideRight
-                color: Material.foreground
                 horizontalAlignment: Text.AlignLeft
             }
         }

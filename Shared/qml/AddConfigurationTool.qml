@@ -74,16 +74,15 @@ DsaPanel {
         }
 
         RowLayout {
-            Text {
+            Label {
                 Layout.leftMargin: 5
                 Layout.topMargin: 5
                 Layout.rightMargin: 5
                 Layout.fillWidth: true
-                color: Material.foreground
                 Layout.alignment: Qt.AlignLeft
                 text: "Name for the configuration"
             }
-            Text {
+            Label {
                 Layout.leftMargin: 5
                 Layout.topMargin: 5
                 Layout.rightMargin: 5

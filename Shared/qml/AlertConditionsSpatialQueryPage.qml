@@ -82,11 +82,10 @@ Item {
                 to: 9999
             }
 
-            Text {
+            Label {
                 anchors.verticalCenter: withinDistanceRb.verticalCenter
                 visible: withinDistanceRb.checked
                 text: qsTr("m of")
-                color: Material.foreground
                 font.pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter

@@ -138,7 +138,7 @@ Item {
             color: "transparent"
         }
 
-        Text {
+        Label {
             anchors.centerIn: parent
             visible: locationField.text.length === 0
             font {

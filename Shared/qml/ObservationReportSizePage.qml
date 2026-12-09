@@ -80,7 +80,7 @@ Item {
             color: "transparent"
         }
 
-        Text {
+        Label {
             anchors.centerIn: parent
             visible: sizeField.text.length === 0
             font {

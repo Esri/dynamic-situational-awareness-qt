@@ -55,7 +55,7 @@ Rectangle {
             height: showLeftTitleAction && showRightCloseAction ? 88 * scaleFactor : 44 * scaleFactor
             width: parent.width
 
-            Text {
+            Label {
                 id: titleText
                 anchors {
                     left: parent.left
@@ -69,7 +69,6 @@ Rectangle {
                                  (showLeftTitleAction || showRightCloseAction) ? 52 * scaleFactor : 12 * scaleFactor
                 }
                 text: qsTr(title)
-                color: Material.foreground
                 font.pixelSize: DsaStyles.titleFontPixelSize * scaleFactor
                 elide: Text.ElideRight
                 horizontalAlignment: Text.AlignHCenter

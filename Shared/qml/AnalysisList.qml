@@ -102,26 +102,21 @@ DsaPanel {
                     id: vehicleMenu
                     width: 125 * scaleFactor
 
-                    Column {
-                        anchors.margins: 10 * scaleFactor
-                        width: parent.width
-                        spacing: 10 * scaleFactor
-
-                        ListLabel {
-                            text: "Zoom to"
-                            onTriggered: {
-                                vehicleMenu.close();
-                                toolController.zoomTo(analysisList.currentIndex);
-                            }
+                    MenuItem {
+                        font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                        text: "Zoom to"
+                        onTriggered: {
+                            vehicleMenu.close();
+                            toolController.zoomTo(analysisList.currentIndex);
                         }
+                    }
 
-                        ListLabel {
-                            text: "Remove"
-                            separatorVisible: false
-                            onTriggered: {
-                                vehicleMenu.close()
-                                toolController.removeAt(analysisList.currentIndex);
-                            }
+                    MenuItem {
+                        font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                        text: "Remove"
+                        onTriggered: {
+                            vehicleMenu.close()
+                            toolController.removeAt(analysisList.currentIndex);
                         }
                     }
                 }
@@ -204,10 +199,9 @@ DsaPanel {
                 margins: 10 * scaleFactor
             }
 
-            spacing: 5 * scaleFactor
-
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Zoom to"
                 onTriggered: {
                     var i = analysisList.currentIndex;
@@ -217,8 +211,9 @@ DsaPanel {
                 }
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Remove"
                 onTriggered: {
                     toolController.removeAt(analysisList.currentIndex);
@@ -226,9 +221,9 @@ DsaPanel {
                 }
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
-                separatorVisible: false
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Cancel"
                 onTriggered: {
                     mobileMenu.close();

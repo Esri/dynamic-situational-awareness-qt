@@ -116,50 +116,52 @@ DsaPanel {
                     id: vehicleMenu
                     width: 125 * scaleFactor
 
-                    Column {
-                        width: parent.width
-                        spacing: 10 * scaleFactor
-
-                        ListLabel {
-                            text: "Zoom to"
-                            separatorVisible: visible
-                            available: tocItemDelegate.spatialReferenceOk
-                            onTriggered: {
-                                vehicleMenu.close();
-                                tocRoot.closed();
-                                toolController.zoomTo(layersList.currentIndex);
-                            }
+                    MenuItem {
+                        font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                        property bool available: tocItemDelegate.spatialReferenceOk
+                        text: "Zoom to"
+                        visible: available
+                        enabled: available
+                        height: available ? implicitHeight : 0
+                        onTriggered: {
+                            vehicleMenu.close();
+                            tocRoot.closed();
+                            toolController.zoomTo(layersList.currentIndex);
                         }
+                    }
 
-                        ListLabel {
-                            text: "Remove"
-                            separatorVisible: moveUpLabel.visible || moveDownLabel.visible
-                            onTriggered: {
-                                vehicleMenu.close()
-                                toolController.removeAt(layersList.currentIndex);
-                            }
+                    MenuItem {
+                        font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                        text: "Remove"
+                        onTriggered: {
+                            vehicleMenu.close()
+                            toolController.removeAt(layersList.currentIndex);
                         }
+                    }
 
-                        ListLabel {
-                            id: moveUpLabel
-                            text: "Move up"
-                            visible: layersList.currentIndex !== 0
-                            separatorVisible: layersList.currentIndex !== layersList.count -1
-                            onTriggered: {
-                                vehicleMenu.close()
-                                toolController.moveUp(layersList.currentIndex);
-                            }
+                    MenuItem {
+                        font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                        property bool available: layersList.currentIndex !== 0
+                        text: "Move up"
+                        visible: available
+                        enabled: available
+                        height: available ? implicitHeight : 0
+                        onTriggered: {
+                            vehicleMenu.close()
+                            toolController.moveUp(layersList.currentIndex);
                         }
+                    }
 
-                        ListLabel {
-                            id: moveDownLabel
-                            text: "Move down"
-                            visible: layersList.currentIndex + 1 !== layersList.count
-                            separatorVisible: false
-                            onTriggered: {
-                                vehicleMenu.close()
-                                toolController.moveDown(layersList.currentIndex);
-                            }
+                    MenuItem {
+                        font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                        property bool available: layersList.currentIndex + 1 !== layersList.count
+                        text: "Move down"
+                        visible: available
+                        enabled: available
+                        height: available ? implicitHeight : 0
+                        onTriggered: {
+                            vehicleMenu.close()
+                            toolController.moveDown(layersList.currentIndex);
                         }
                     }
                 }
@@ -255,12 +257,11 @@ DsaPanel {
                 margins: 10 * scaleFactor
             }
 
-            spacing: 5 * scaleFactor
-
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Zoom to"
-                available: toolController.spatialReferenceOk(layersList.currentIndex)
+                visible: toolController.spatialReferenceOk(layersList.currentIndex)
                 onTriggered: {
                     var i = layersList.currentIndex;
                     mobileMenu.close();
@@ -269,8 +270,9 @@ DsaPanel {
                 }
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Remove"
                 onTriggered: {
                     toolController.removeAt(layersList.currentIndex);
@@ -278,8 +280,9 @@ DsaPanel {
                 }
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Move up"
                 visible: layersList.currentIndex !== 0
                 onTriggered: {
@@ -288,8 +291,9 @@ DsaPanel {
                 }
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Move down"
                 visible: layersList.currentIndex + 1 !== layersList.count
                 onTriggered: {
@@ -298,10 +302,10 @@ DsaPanel {
                 }
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Cancel"
-                separatorVisible: false
                 onTriggered: {
                     mobileMenu.close();
                 }

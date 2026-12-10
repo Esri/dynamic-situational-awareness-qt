@@ -134,26 +134,21 @@ DsaPanel {
                         id: feedMenu
                         width: 150 * scaleFactor
 
-                        Column {
-                            anchors.margins: 10 * scaleFactor
-                            width: parent.width
-                            spacing: 10 * scaleFactor
-
-                            ListLabel {
-                                text: qsTr("Track Display")
-                                onTriggered: {
-                                    feedMenu.close();
-                                    panelState = panelStateTrackDisplay;
-                                }
+                        MenuItem {
+                            font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                            text: qsTr("Track Display")
+                            onTriggered: {
+                                feedMenu.close();
+                                panelState = panelStateTrackDisplay;
                             }
+                        }
 
-                            ListLabel {
-                                text: qsTr("Find Track")
-                                separatorVisible: false
-                                onTriggered: {
-                                    feedMenu.close();
-                                    panelState = panelStateFind;
-                                }
+                        MenuItem {
+                            font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                            text: qsTr("Find Track")
+                            onTriggered: {
+                                feedMenu.close();
+                                panelState = panelStateFind;
                             }
                         }
                     }
@@ -575,26 +570,22 @@ DsaPanel {
                                 toolController.selectEntityAction(index, action);
                             }
 
-                            Column {
-                                anchors.margins: 10 * scaleFactor
-                                width: parent.width
-                                spacing: 10 * scaleFactor
+                            MenuItem {
+                                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                                text: qsTr("Zoom to")
+                                onTriggered: resultActionsMenu.selectAction("Follow")
+                            }
 
-                                ListLabel {
-                                    text: qsTr("Zoom to")
-                                    onTriggered: resultActionsMenu.selectAction("Follow")
-                                }
+                            MenuItem {
+                                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                                text: qsTr("Identify")
+                                onTriggered: resultActionsMenu.selectAction("Identify")
+                            }
 
-                                ListLabel {
-                                    text: qsTr("Identify")
-                                    onTriggered: resultActionsMenu.selectAction("Identify")
-                                }
-
-                                ListLabel {
-                                    text: qsTr("Line of sight")
-                                    separatorVisible: false
-                                    onTriggered: resultActionsMenu.selectAction("Line of sight")
-                                }
+                            MenuItem {
+                                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                                text: qsTr("Line of sight")
+                                onTriggered: resultActionsMenu.selectAction("Line of sight")
                             }
                         }
                     }
@@ -670,35 +661,37 @@ DsaPanel {
                 bottom: parent.bottom
                 margins: 10 * scaleFactor
             }
-            spacing: 5 * scaleFactor
-
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: qsTr("Zoom to")
                 onTriggered: mobileResultActionsMenu.selectAction("Zoom to")
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: qsTr("Follow")
                 onTriggered: mobileResultActionsMenu.selectAction("Follow")
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: qsTr("Identify")
                 onTriggered: mobileResultActionsMenu.selectAction("Identify")
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: qsTr("Line of sight")
                 onTriggered: mobileResultActionsMenu.selectAction("Line of sight")
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
-                separatorVisible: false
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: qsTr("Cancel")
                 onTriggered: mobileResultActionsMenu.close()
             }
@@ -770,10 +763,9 @@ DsaPanel {
                 margins: 10 * scaleFactor
             }
 
-            spacing: 5 * scaleFactor
-
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: qsTr("Track Display")
                 onTriggered: {
                     if (messageFeedsList.currentIndex > -1)
@@ -783,8 +775,9 @@ DsaPanel {
                 }
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: qsTr("Find Track")
                 onTriggered: {
                     if (messageFeedsList.currentIndex > -1)
@@ -794,9 +787,9 @@ DsaPanel {
                 }
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
-                separatorVisible: false
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: qsTr("Cancel")
                 onTriggered: {
                     mobileMenu.close();

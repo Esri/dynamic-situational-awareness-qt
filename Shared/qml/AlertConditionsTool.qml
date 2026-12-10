@@ -133,25 +133,21 @@ DsaPanel {
                             id: conditionMenu
                             width: 125 * scaleFactor
 
-                            Column {
-                                width: parent.width
-                                spacing: 10 * scaleFactor
-
-                                ListLabel {
-                                    text: "Edit"
-                                    onTriggered: {
-                                        conditionMenu.close();
-                                        editMenu.open();
-                                    }
+                            MenuItem {
+                                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                                text: "Edit"
+                                onTriggered: {
+                                    conditionMenu.close();
+                                    editMenu.open();
                                 }
+                            }
 
-                                ListLabel {
-                                    text: "Delete"
-                                    separatorVisible: false
-                                    onTriggered: {
-                                        conditionMenu.close();
-                                        toolController.removeConditionAt(index);
-                                    }
+                            MenuItem {
+                                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                                text: "Delete"
+                                onTriggered: {
+                                    conditionMenu.close();
+                                    toolController.removeConditionAt(index);
                                 }
                             }
                         }
@@ -383,10 +379,9 @@ DsaPanel {
                 margins: 10 * scaleFactor
             }
 
-            spacing: 5 * scaleFactor
-
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Edit"
                 onTriggered: {
                     editMobileMenu.open();
@@ -394,10 +389,10 @@ DsaPanel {
                 }
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Delete"
-                separatorVisible: false
                 onTriggered: {
                     toolController.removeConditionAt(conditionsList.currentIndex);
                     mobileMenu.close(true);

@@ -111,42 +111,38 @@ DsaPanel {
                     id: alertMenu
                     width: 125 * scaleFactor
 
-                    Column {
-                        anchors.margins: 10 * scaleFactor
-                        width: parent.width
-                        spacing: 10 * scaleFactor
+                    MenuItem {
+                        font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                        text: "Zoom to"
+                        onTriggered: {
+                            alertMenu.close();
+                            toolController.zoomTo(index);
+                        }
+                    }
 
-                        ListLabel {
-                            text: "Zoom to"
-                            onTriggered: {
-                                alertMenu.close();
-                                toolController.zoomTo(index);
+                    MenuItem {
+                        font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                        text: index === hightlightIndex ? "Highlight (off)" : "Highlight"
+                        onTriggered: {
+                            alertMenu.close();
+                            if (hightlightIndex === index) {
+                                toolController.highlight(index, false);
+                                hightlightIndex = -1;
+                            }
+                            else {
+                                toolController.highlight(hightlightIndex, false);
+                                toolController.highlight(index, true);
+                                hightlightIndex = index;
                             }
                         }
+                    }
 
-                        ListLabel {
-                            text: index === hightlightIndex ? "Highlight (off)" : "Highlight"
-                            onTriggered: {
-                                alertMenu.close();
-                                if (hightlightIndex === index) {
-                                    toolController.highlight(index, false);
-                                    hightlightIndex = -1;
-                                }
-                                else {
-                                    toolController.highlight(hightlightIndex, false);
-                                    toolController.highlight(index, true);
-                                    hightlightIndex = index;
-                                }
-                            }
-                        }
-
-                        ListLabel {
-                            text: "Dismiss"
-                            separatorVisible: false
-                            onTriggered: {
-                                alertMenu.close();
-                                toolController.dismiss(index);
-                            }
+                    MenuItem {
+                        font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                        text: "Dismiss"
+                        onTriggered: {
+                            alertMenu.close();
+                            toolController.dismiss(index);
                         }
                     }
                 }
@@ -313,10 +309,9 @@ DsaPanel {
                 margins: 10 * scaleFactor
             }
 
-            spacing: 5 * scaleFactor
-
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Zoom to"
                 onTriggered: {
                     toolController.zoomTo(alertsView.currentIndex);
@@ -324,8 +319,9 @@ DsaPanel {
                 }
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: alertsView.currentIndex === hightlightIndex ? "Highlight (off)" : "Highlight"
                 onTriggered: {
                     if (hightlightIndex === alertsView.currentIndex) {
@@ -341,10 +337,10 @@ DsaPanel {
                 }
             }
 
-            ListLabel {
-                anchors.horizontalCenter: parent.horizontalCenter
+            MenuItem {
+                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                width: parent.width
                 text: "Dismiss"
-                separatorVisible: false
                 onTriggered: {
                     toolController.dismiss(alertsView.currentIndex);
                     mobileMenu.close();

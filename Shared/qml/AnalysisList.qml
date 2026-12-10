@@ -18,12 +18,17 @@ import QtQuick
 import QtQml.Models
 import QtQuick.Controls
 import QtQuick.Window
+import Calcite as C
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
 DsaPanel {
     id: analysisRoot
     title: "Analysis List"
     clip: true
+
+    background: Rectangle {
+        color: C.Calcite.foreground1
+    }
 
     property bool isMobile
 
@@ -135,7 +140,7 @@ DsaPanel {
         }
     }
 
-    Rectangle {
+    Item {
         id: mobileMenu
         property bool isOpen: y === analysisRoot.y + analysisRoot.height - height
         property int closedY: analysisRoot.y + analysisRoot.height
@@ -145,26 +150,20 @@ DsaPanel {
             right: parent.right
             margins: 5 * scaleFactor
         }
-        color: "transparent"
         height: analysisRoot.height
         y: closedY
 
-        MouseArea {
-            anchors.fill: parent
-            onClicked: mobileMenu.close()
-        }
-
-        Rectangle {
+        Pane {
+            padding: 0
             anchors {
                 fill: mobileActionColumn
                 margins: -10 * scaleFactor
             }
-            color: Material.background
-            radius: 10 * scaleFactor
-            border {
-                color: Material.primary
-                width: 1 * scaleFactor
-            }
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            onClicked: mobileMenu.close()
         }
 
         function open() {

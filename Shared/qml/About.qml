@@ -30,12 +30,11 @@ Item {
         onPressed: mouse.accepted = true
     }
 
-    Rectangle {
+    Pane {
         anchors.centerIn: parent
         width: 300 * scaleFactor
         height: 350 * scaleFactor
-        color: Material.primary
-        radius: 5 * scaleFactor
+        padding: 0
         clip: true
 
         Column {

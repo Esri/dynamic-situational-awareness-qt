@@ -29,15 +29,6 @@ Item {
     }
     height: controlsColumn.height + 10 * scaleFactor
     width: controlsColumn.width + 10 * scaleFactor
-    property alias radius: backgroundRectangle.radius
-
-    MouseArea {
-        anchors.fill: parent
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        onClicked: mouse => mouse.accepted = true
-        onDoubleClicked: mouse => mouse.accepted = true
-        onWheel: wheel => wheel.accepted = true
-    }
 
     function startFollowing() {
         followingButton.checked = true;
@@ -45,11 +36,19 @@ Item {
         locationController.locationVisible = true;
     }
 
-    Rectangle {
+    Pane {
         id: backgroundRectangle
         anchors.fill: parent
-        color: Material.background
+        padding: 0
         opacity: parent.opacity
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => mouse.accepted = true
+        onDoubleClicked: mouse => mouse.accepted = true
+        onWheel: wheel => wheel.accepted = true
     }
 
     Column {

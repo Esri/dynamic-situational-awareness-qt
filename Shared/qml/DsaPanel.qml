@@ -19,8 +19,9 @@ import QtQuick.Controls
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
-Rectangle {
+Pane {
     id: dsaPanel
+    padding: 0
     property real scaleFactor: (Screen.logicalPixelDensity * 25.4) / (Qt.platform.os === "windows" || Qt.platform.os === "linux" ? 96 : 72)
     property string title: ""
     property alias titleBar: titleBar
@@ -31,7 +32,6 @@ Rectangle {
     property string leftActionText: ""
     property bool showLeftTitleAction: false
     property bool showRightCloseAction: false
-    color: Material.primary
 
     MouseArea {
         anchors.fill: parent
@@ -50,8 +50,7 @@ Rectangle {
             topMargin: 5 * scaleFactor
         }
 
-        Rectangle {
-            color: Material.primary
+        Item {
             height: showLeftTitleAction && showRightCloseAction ? 88 * scaleFactor : 44 * scaleFactor
             width: parent.width
 

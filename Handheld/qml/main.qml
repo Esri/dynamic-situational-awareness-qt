@@ -30,7 +30,6 @@ Handheld {
     property real scaleFactor: (Screen.logicalPixelDensity * 25.4) / (Qt.platform.os === "windows" || Qt.platform.os === "linux" ? 96 : 72)
     property alias messageFeeds: messageFeedsTool
     property real hudOpacity: 0.9
-    property real hudRadius: 3 * scaleFactor
     property real hudMargins: 5 * scaleFactor
     property bool configurationsChanged: false
     property bool promptedForDefaultDownload: false
@@ -152,7 +151,6 @@ Handheld {
                 left: sceneView.left
                 margins: hudMargins
             }
-            radius: hudRadius
             opacity: hudOpacity
         }
 
@@ -165,7 +163,6 @@ Handheld {
             }
             enabled: false
             opacity: hudOpacity
-            radius: hudRadius
         }
 
         NavigationTool {
@@ -176,7 +173,6 @@ Handheld {
                 right: sceneView.right
             }
             opacity: hudOpacity
-            radius: hudRadius
         }
 
         Toolkit.NorthArrow {
@@ -221,10 +217,9 @@ Handheld {
                 pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
             }
 
-            background: Rectangle {
-                color: Material.background
+            background: Pane {
+                padding: 0
                 opacity: hudOpacity
-                radius: hudRadius
             }
         }
 
@@ -439,8 +434,9 @@ Handheld {
             }
         }
 
-        Rectangle {
+        Pane {
             id: identifyResultsContainer
+            padding: 0
             anchors {
                 left: sceneView.left
                 top: sceneView.top
@@ -510,8 +506,9 @@ Handheld {
                 addConfigurationTool.state = "clear";
             }
 
-            Rectangle {
+            Pane {
                 id: toolRect
+                padding: 0
                 anchors.fill: parent
 
                 states: [

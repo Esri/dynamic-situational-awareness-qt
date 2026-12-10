@@ -24,8 +24,22 @@ import Esri.ArcGISRuntime.OpenSourceApps.DSA
 Item {
     width: backgroundRecatangle.width
     height: backgroundRecatangle.height
-    property alias radius: backgroundRecatangle.radius
     property real scaleFactor: (Screen.logicalPixelDensity * 25.4) / (Qt.platform.os === "windows" || Qt.platform.os === "linux" ? 96 : 72)
+
+    // Declare Controller Class
+    LocationTextController {
+        id: locationTextController
+    }
+
+    Pane {
+        id: backgroundRecatangle
+        padding: 0
+        anchors {
+            margins: -2 * scaleFactor
+            fill: displayColumn
+        }
+        opacity: parent.opacity
+    }
 
     MouseArea {
         anchors.fill: parent
@@ -33,22 +47,6 @@ Item {
         onClicked: mouse => mouse.accepted = true
         onDoubleClicked: mouse => mouse.accepted = true
         onWheel: wheel => wheel.accepted = true
-    }
-
-    // Declare Controller Class
-    LocationTextController {
-        id: locationTextController
-    }
-
-    // Fill Rectangle to display behind text
-    Rectangle {
-        id: backgroundRecatangle
-        anchors {
-            margins: -2 * scaleFactor
-            fill: displayColumn
-        }
-        color: Material.primary
-        opacity: parent.opacity
     }
 
     // Column that displays the location and elevation text

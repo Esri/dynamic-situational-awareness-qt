@@ -29,18 +29,18 @@ Item {
     signal settingsClicked()
     signal aboutClicked()
 
+    Pane {
+        anchors.fill: parent
+        padding: 0
+        opacity: 0.9
+    }
+
     MouseArea {
         anchors.fill: parent
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: mouse => mouse.accepted = true
         onDoubleClicked: mouse => mouse.accepted = true
         onWheel: wheel => wheel.accepted = true
-    }
-
-    Rectangle {
-        anchors.fill: parent
-        color: Material.background
-        opacity: 0.9
     }
 
     state: "home"

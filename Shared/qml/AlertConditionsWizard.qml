@@ -19,9 +19,9 @@ import QtQuick.Controls
 import QtQuick.Window
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
-Rectangle {
+Pane {
     id: conditionsWizardRoot
-    color: Material.primary
+    padding: 0
 
     property bool readyToAdd: conditionFrame.currentItem == reviewPage
     property real scaleFactor: (Screen.logicalPixelDensity * 25.4) / (Qt.platform.os === "windows" || Qt.platform.os === "linux" ? 96 : 72)

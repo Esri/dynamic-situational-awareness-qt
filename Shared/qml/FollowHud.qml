@@ -59,14 +59,22 @@ Item {
             }
         }
     ]
-
     visible: enabled
 
     onEnabledChanged: stopFollowing();
 
     width: backgroundRecatangle.width
     height: backgroundRecatangle.height
-    property alias radius: backgroundRecatangle.radius
+
+    Pane {
+        id: backgroundRecatangle
+        padding: 0
+        anchors {
+            fill: followHudRow
+
+        }
+        opacity: parent.opacity
+    }
 
     MouseArea {
         anchors.fill: parent
@@ -74,16 +82,6 @@ Item {
         onClicked: mouse => mouse.accepted = true
         onDoubleClicked: mouse => mouse.accepted = true
         onWheel: wheel => wheel.accepted = true
-    }
-
-    Rectangle {
-        id: backgroundRecatangle
-        anchors {
-            fill: followHudRow
-
-        }
-        color: Material.primary
-        opacity: parent.opacity
     }
 
     Row {

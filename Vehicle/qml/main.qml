@@ -30,7 +30,6 @@ Vehicle {
     property real scaleFactor: (Screen.logicalPixelDensity * 25.4) / (Qt.platform.os === "windows" || Qt.platform.os === "linux" ? 96 : 72)
     property alias messageFeeds: messageFeedsTool
     property real hudOpacity: 0.9
-    property real hudRadius: 3 * scaleFactor
     property real hudMargins: 5 * scaleFactor
     property bool configurationsChanged: false
     property bool promptedForDefaultDownload: false
@@ -151,7 +150,6 @@ Vehicle {
                 margins: hudMargins
             }
             opacity: hudOpacity
-            radius: hudRadius
         }
 
         FollowHud {
@@ -163,7 +161,6 @@ Vehicle {
             }
             enabled: false
             opacity: hudOpacity
-            radius: hudRadius
         }
 
         NavigationTool {
@@ -174,7 +171,6 @@ Vehicle {
                 right: sceneView.right
             }
             opacity: hudOpacity
-            radius: hudRadius
         }
 
         Toolkit.NorthArrow {
@@ -219,10 +215,9 @@ Vehicle {
                 pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
             }
 
-            background: Rectangle {
-                color: Material.background
+            background: Pane {
+                padding: 0
                 opacity: hudOpacity
-                radius: hudRadius
             }
         }
 
@@ -431,8 +426,9 @@ Vehicle {
             }
         }
 
-        Rectangle {
+        Pane {
             id: identifyResultsContainer
+            padding: 0
             width: identifyResults.width
             anchors {
                 top: sceneView.top
@@ -504,8 +500,9 @@ Vehicle {
                 addConfigurationTool.state = "clear";
             }
 
-            Rectangle {
+            Pane {
                 id: toolRect
+                padding: 0
                 anchors.fill: parent
 
                 states: [

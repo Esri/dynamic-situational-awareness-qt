@@ -17,12 +17,14 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
+import Calcite as C
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 import QtQuick.Layouts
 import Esri.ArcGISRuntime.Toolkit
 
-Rectangle {
+Pane {
     id: optionsRoot
+    padding: 0
     property real scaleFactor: (Screen.logicalPixelDensity * 25.4) / (Qt.platform.os === "windows" || Qt.platform.os === "linux" ? 96 : 72)
     property real settingsFontSize: DsaStyles.bodyFontPixelSize * scaleFactor
     property real settingsFieldHeight: 36 * scaleFactor
@@ -40,8 +42,6 @@ Rectangle {
         }
     }
 
-    color: Material.primary
-
     function showConfigurationsTab() {
         visible = true;
         bar.setCurrentIndex(1);
@@ -50,6 +50,17 @@ Rectangle {
     // Add the Options Controller Class
     OptionsController {
         id: optionsController
+    }
+
+    Rectangle {
+        anchors {
+            top: bar.bottom
+            left: parent.left
+            right: parent.right
+            bottom: parent.bottom
+        }
+        color: C.Calcite.foreground1
+        visible: bar.currentIndex === 1
     }
 
     TabBar {
@@ -406,8 +417,8 @@ Rectangle {
                 Component {
                     id: configurationListItemDelegate
 
-                    Rectangle {
-                        color: Material.backgroundColor
+                    Pane {
+                        padding: 0
                         height: 40 * scaleFactor
                         width: parent.width
                         property bool downloadOnCooldown: false

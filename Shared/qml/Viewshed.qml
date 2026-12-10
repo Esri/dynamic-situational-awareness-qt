@@ -44,15 +44,15 @@ Item {
     }
 
 
-    Rectangle {
+    Pane {
         id: fill
+        padding: 0
         anchors {
             top: parent.top
             bottom: finishToolbar.visible ? finishToolbar.bottom : viewshedTypeToolbar.bottom
             left: parent.left
             right: parent.right
         }
-        color: Material.background
 
         Label {
             anchors {

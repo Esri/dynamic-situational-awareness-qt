@@ -29,23 +29,23 @@ Item {
         active: rootLineOfSight.visible
     }
 
-    MouseArea {
-        anchors.fill: parent
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        onClicked: mouse => mouse.accepted = true
-        onDoubleClicked: mouse => mouse.accepted = true
-        onWheel: wheel => wheel.accepted = true
-    }
-
-    Rectangle {
+    Pane {
         id: fill
+        padding: 0
         anchors {
             top: parent.top
             bottom: viewCount.visible ? viewCount.bottom : overlayNameCB.bottom
             left: parent.left
             right: parent.right
         }
-        color: Material.background
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => mouse.accepted = true
+        onDoubleClicked: mouse => mouse.accepted = true
+        onWheel: wheel => wheel.accepted = true
     }
 
     CheckBox {

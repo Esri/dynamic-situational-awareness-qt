@@ -244,16 +244,15 @@ DsaPanel {
         }
     }
 
-    Rectangle {
+    Pane {
         id: footerBar
+        padding: 0
         anchors {
             bottom: parent.bottom
             left: parent.left
             right: parent.right
         }
         visible: packageFrame.currentIndex == 1
-        color: Material.primary
-
         height: 64 * scaleFactor
 
         Column {

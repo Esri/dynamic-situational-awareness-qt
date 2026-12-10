@@ -106,15 +106,14 @@ DsaPanel {
     }
 
 
-    Rectangle {
+    Pane {
         id: footerBar
+        padding: 0
         anchors{
             bottom: parent.bottom
             left: parent.left
             right: parent.right
         }
-        color: Material.primary
-
         height: 32 * scaleFactor
 
         Label {

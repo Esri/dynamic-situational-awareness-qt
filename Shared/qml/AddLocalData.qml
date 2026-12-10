@@ -124,7 +124,7 @@ DsaPanel {
         }
 
         // When this button is clicked, all checked items will be added as layers/elevation sources
-        PrimaryActionButton {
+        Button {
             id: addButton
             text: "Add Selected"
             width: parent.width

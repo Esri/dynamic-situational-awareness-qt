@@ -304,7 +304,7 @@ DsaPanel {
         }
     }
 
-    PrimaryActionButton {
+    Button {
         id: createNewConditionButton
         anchors {
             bottom: parent.bottom

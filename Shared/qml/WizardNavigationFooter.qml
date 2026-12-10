@@ -41,7 +41,7 @@ RowLayout {
         onClicked: footer.backRequested()
     }
 
-    ToolIcon {
+    LabeledToolButton {
         Layout.margins: {
             left: 0
             top: 4 * footer.scaleFactor
@@ -52,11 +52,10 @@ RowLayout {
         opacity: enabled ? 1.0 : 0.5
         iconSource: DsaResources.iconComplete
         toolName: "Create"
-        labelColor: Material.accent
         onToolSelected: footer.createRequested()
     }
 
-    ToolIcon {
+    LabeledToolButton {
         Layout.margins: {
             left: 0
             top: 4 * footer.scaleFactor

@@ -16,7 +16,6 @@
         <file>Viewshed.qml</file>
         <file>Options.qml</file>
         <file>CategoryToolbar.qml</file>
-        <file>ToolIcon.qml</file>
         <file>LabeledToolButton.qml</file>
         <file>MapToolRow.qml</file>
         <file>ReportToolRow.qml</file>

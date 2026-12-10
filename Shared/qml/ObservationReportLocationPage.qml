@@ -76,7 +76,7 @@ Item {
 
         spacing: 20 * scaleFactor
 
-        ToolIcon {
+        LabeledToolButton {
             id: pickButton
 
             selected: toolController.pickMode
@@ -89,7 +89,7 @@ Item {
             }
         }
 
-        ToolIcon {
+        LabeledToolButton {
             id: myLocationButton
 
             toolName: "My Location"

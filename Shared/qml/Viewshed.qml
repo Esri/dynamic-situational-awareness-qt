@@ -444,7 +444,7 @@ Item {
         spacing: 16 * scaleFactor
         height: finishIcon.height + (anchors.margins * 2)
 
-        ToolIcon {
+        LabeledToolButton {
             id: finishIcon
             anchors.verticalCenter: parent.verticalCenter
             iconSource: DsaResources.iconComplete
@@ -456,7 +456,7 @@ Item {
             }
         }
 
-        ToolIcon {
+        LabeledToolButton {
             anchors.verticalCenter: parent.verticalCenter
             iconSource: DsaResources.iconClose
             toolName: "Cancel"

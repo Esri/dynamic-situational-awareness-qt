@@ -226,7 +226,7 @@ Item {
             spacing: 40 * scaleFactor
             visible: parent.visible
 
-            ToolIcon {
+            LabeledToolButton {
                 anchors.verticalCenter: parent.verticalCenter
                 iconSource: DsaResources.iconSendMap
                 toolName: "Share"

@@ -40,7 +40,7 @@ Item {
     }
 
     function startFollowing() {
-        followingButton.selected = true;
+        followingButton.checked = true;
         followHud.enabled = true;
         locationController.locationVisible = true;
     }
@@ -57,65 +57,65 @@ Item {
         anchors.centerIn: parent
         spacing: 5 * scaleFactor
 
-        OverlayButton {
-            iconUrl: DsaResources.iconHome
+        IconToolButton {
+            icon.source: DsaResources.iconHome
             onClicked: {
                 followHud.stopFollowing();
                 navController.zoomToInitialLocation();
             }
         }
 
-        OverlayButton {
-            iconUrl: DsaResources.iconAdd
+        IconToolButton {
+            icon.source: DsaResources.iconAdd
             onClicked: {
                 navController.zoomFactor = 2.0;
                 navController.zoomIn();
             }
         }
 
-        OverlayButton {
-            iconUrl: DsaResources.iconRemove
+        IconToolButton {
+            icon.source: DsaResources.iconRemove
             onClicked: {
                 navController.zoomFactor = 0.5;
                 navController.zoomOut();
             }
         }
 
-        OverlayButton {
-            iconUrl: DsaResources.icon2d
+        IconToolButton {
+            icon.source: DsaResources.icon2d
             onClicked: {
                 navController.set2D();
             }
         }
 
-        OverlayButton {
+        IconToolButton {
             id: followingButton
-            iconUrl: selected ? DsaResources.iconGps : DsaResources.iconGpsOff
+            checkable: true
+            icon.source: checked ? DsaResources.iconGps : DsaResources.iconGpsOff
             onClicked: {
-                selected = !selected;
-                followHud.enabled = selected;
-                locationController.locationVisible = selected;
+                followHud.enabled = checked;
+                locationController.locationVisible = checked;
             }
         }
 
-        OverlayButton {
-            iconUrl: DsaResources.iconRotate
+        IconToolButton {
+            checkable: true
+            icon.source: DsaResources.iconRotate
             onClicked: {
-                selected = !selected;
-                if (selected)
+                if (checked)
                     navController.setRotation();
                 else
                     navController.pan();
             }
         }
 
-        OverlayButton {
+        IconToolButton {
             id: overlayButtonGrid
-            iconUrl: DsaResources.iconRaster
-            Component.onCompleted: selected = gridController.gridVisible
+            checkable: true
+            icon.source: DsaResources.iconRaster
+            Component.onCompleted: checked = gridController.gridVisible
             onClicked: {
-                selected = !selected;
-                gridController.gridVisible = selected;
+                gridController.gridVisible = checked;
             }
         }
     }

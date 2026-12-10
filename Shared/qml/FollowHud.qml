@@ -41,21 +41,21 @@ Item {
             name: disableLocation.name
             PropertyChanges {
                 target: disableLocation
-                selected: true
+                highlighted: true
             }
         },
         State {
             name: followLocation.name
             PropertyChanges {
                 target: followLocation
-                selected: true
+                highlighted: true
             }
         },
         State {
             name: northUpLocation.name
             PropertyChanges {
                 target: northUpLocation
-                selected: true
+                highlighted: true
             }
         }
     ]
@@ -92,36 +92,39 @@ Item {
         anchors.margins: 5 * scaleFactor
         spacing: 10 * scaleFactor
 
-        OverlayButton {
+        IconToolButton {
             id: disableLocation
+            property string name: "Off"
             anchors.verticalCenter: parent.verticalCenter
-            iconUrl: DsaResources.iconFollowLocationOff
-            color: "transparent"
-            name: "Off"
+            icon.source: DsaResources.iconFollowLocationOff
+            icon.color: "transparent"
+            background.visible: highlighted
             onClicked: {
                 followHudRoot.state = name;
                 followPositionController.followMode = FollowPositionController.Disabled;
             }
         }
 
-        OverlayButton {
+        IconToolButton {
             id: followLocation
+            property string name: "Follow"
             anchors.verticalCenter: parent.verticalCenter
-            iconUrl: DsaResources.iconFollowLocation
-            color: "transparent"
-            name: "Follow"
+            icon.source: DsaResources.iconFollowLocation
+            icon.color: "transparent"
+            background.visible: highlighted
             onClicked: {
                 followHudRoot.state = name;
                 followPositionController.followMode = FollowPositionController.TrackUp;
             }
         }
 
-        OverlayButton {
+        IconToolButton {
             id: northUpLocation
+            property string name: "North Up"
             anchors.verticalCenter: parent.verticalCenter
-            iconUrl: DsaResources.iconFollowLocationNorthUp
-            color: "transparent"
-            name: "North Up"
+            icon.source: DsaResources.iconFollowLocationNorthUp
+            icon.color: "transparent"
+            background.visible: highlighted
             onClicked: {
                 followHudRoot.state = name;
                 followPositionController.followMode = FollowPositionController.NorthUp;

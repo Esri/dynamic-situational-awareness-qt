@@ -17,11 +17,11 @@
 import QtQuick
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
-OverlayButton {
+IconToolButton {
     id: distressButton
     property var messageFeedsController
 
-    iconUrl: messageFeedsController.locationBroadcastInDistress ?
+    icon.source: messageFeedsController.locationBroadcastInDistress ?
                  DsaResources.iconDistressRed :
                  DsaResources.iconDistressGray
 

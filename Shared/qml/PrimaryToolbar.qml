@@ -35,17 +35,12 @@ ToolBar {
 
         spacing: 5 * scaleFactor
 
-        Image {
+        IconToolButton {
             anchors.verticalCenter: parent.verticalCenter
-            width: DsaStyles.secondaryIconSize * scaleFactor
-            height: width
-            source: DsaResources.iconDrawer
+            icon.source: DsaResources.iconDrawer
             visible: menuVisible
-
-            MouseArea {
-                anchors.fill: parent
-                onClicked: categoryToolbar.visible = !categoryToolbar.visible
-            }
+            background.visible: false
+            onClicked: categoryToolbar.visible = !categoryToolbar.visible
         }
 
         Label {

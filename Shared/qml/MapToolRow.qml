@@ -48,7 +48,7 @@ Row {
     }
 
     // Coordinate Conversion Tool
-    ToolIcon {
+    LabeledToolButton {
         id: coordinateConversionIcon
         iconSource: DsaResources.iconCoordinateConversion
         toolName: "Convert XY"
@@ -60,7 +60,7 @@ Row {
     }
 
     // Message Feeds
-    ToolIcon {
+    LabeledToolButton {
         id: messageFeedsIcon
         iconSource: DsaResources.iconMessages
         toolName: "Feeds"
@@ -72,7 +72,7 @@ Row {
     }
 
     // Table of Contents
-    ToolIcon {
+    LabeledToolButton {
         id: tocIcon
         iconSource: DsaResources.iconLayers
         toolName: "Overlays"
@@ -84,7 +84,7 @@ Row {
     }
 
     // Add Local Data Tool
-    ToolIcon {
+    LabeledToolButton {
         id: addLocalDataIcon
         iconSource: DsaResources.iconAddLayer
         toolName: "Add Data"
@@ -96,7 +96,7 @@ Row {
     }
 
     // Basemap Tool
-    ToolIcon {
+    LabeledToolButton {
         id: basemapIcon
         iconSource: DsaResources.iconChooseBasemap
         toolName: "Basemap"
@@ -108,7 +108,7 @@ Row {
     }
 
     // Open Scene Tool
-    ToolIcon {
+    LabeledToolButton {
         id: packageIcon
         iconSource: DsaResources.iconOpenScene
         toolName: "Open"

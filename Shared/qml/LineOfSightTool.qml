@@ -97,7 +97,7 @@ Item {
         }
     }
 
-    OverlayButton {
+    IconToolButton {
         id: clearButton
         height: analysisVisibleCB.height
         width: height
@@ -106,7 +106,7 @@ Item {
             right: parent.right
             margins: 5 * scaleFactor
         }
-        iconUrl: DsaResources.iconClose
+        icon.source: DsaResources.iconClose
 
         onClicked: {
             toolController.clearAnalysis();

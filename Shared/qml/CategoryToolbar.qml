@@ -49,7 +49,7 @@ Item {
             name: "home"
             PropertyChanges {
                 target: homeIcon
-                selected: true
+                highlighted: true
             }
             PropertyChanges {
                 target: categoryToolbar
@@ -60,7 +60,7 @@ Item {
             name: "map"
             PropertyChanges {
                 target: mapIcon
-                selected: true
+                highlighted: true
             }
             PropertyChanges {
                 target: categoryToolbar
@@ -71,7 +71,7 @@ Item {
             name: "reports"
             PropertyChanges {
                 target: reportsIcon
-                selected: true
+                highlighted: true
             }
             PropertyChanges {
                 target: categoryToolbar
@@ -82,7 +82,7 @@ Item {
             name: "analysis"
             PropertyChanges {
                 target: analysisIcon
-                selected: true
+                highlighted: true
             }
             PropertyChanges {
                 target: categoryToolbar
@@ -93,7 +93,7 @@ Item {
             name: "alerts"
             PropertyChanges {
                 target: alertIcon
-                selected: true
+                highlighted: true
             }
             PropertyChanges {
                 target: categoryToolbar
@@ -104,7 +104,7 @@ Item {
             name: "markup"
             PropertyChanges {
                 target: markupIcon
-                selected: true
+                highlighted: true
             }
             PropertyChanges {
                 target: categoryToolbar

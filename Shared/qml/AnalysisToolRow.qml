@@ -91,7 +91,7 @@ Row {
     ]
 
     // Viewshed Tool
-    ToolIcon {
+    LabeledToolButton {
         id: viewshedIcon
         iconSource: DsaResources.iconViewshed
         toolName: "Viewshed"
@@ -112,7 +112,7 @@ Row {
     }
 
     // Line of sight Tool
-    ToolIcon {
+    LabeledToolButton {
         id: lineOfSightIcon
         iconSource: DsaResources.iconLineOfSight
         toolName: "Line of Sight"
@@ -132,7 +132,7 @@ Row {
     }
 
     // Analysis List Tool
-    ToolIcon {
+    LabeledToolButton {
         id: analysisListIcon
         iconSource: DsaResources.iconListView
         toolName: "View List"

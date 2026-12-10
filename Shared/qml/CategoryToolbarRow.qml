@@ -32,44 +32,44 @@ CategoryToolbar {
         anchors.horizontalCenter: parent.horizontalCenter
         topPadding: 20 * scaleFactor
 
-        CategoryIcon {
+        IconToolButton {
             id: homeIcon
             anchors.verticalCenter: parent.verticalCenter
-            iconSource: DsaResources.iconDsaHome
-            categoryName: "home"
-            onCategorySelected: categoryToolbar.state = categoryName
+            icon.source: DsaResources.iconDsaHome
+            background.visible: highlighted
+            onClicked: categoryToolbar.state = "home"
         }
 
-        CategoryIcon {
+        IconToolButton {
             id: mapIcon
             anchors.verticalCenter: parent.verticalCenter
-            iconSource: DsaResources.iconMap
-            categoryName: "map"
-            onCategorySelected: categoryToolbar.state = categoryName
+            icon.source: DsaResources.iconMap
+            background.visible: highlighted
+            onClicked: categoryToolbar.state = "map"
         }
 
-        CategoryIcon {
+        IconToolButton {
             id: reportsIcon
             anchors.verticalCenter: parent.verticalCenter
-            iconSource: DsaResources.iconReport
-            categoryName: "reports"
-            onCategorySelected: categoryToolbar.state = categoryName
+            icon.source: DsaResources.iconReport
+            background.visible: highlighted
+            onClicked: categoryToolbar.state = "reports"
         }
 
-        CategoryIcon {
+        IconToolButton {
             id: analysisIcon
             anchors.verticalCenter: parent.verticalCenter
-            iconSource: DsaResources.iconTools
-            categoryName: "analysis"
-            onCategorySelected: categoryToolbar.state = categoryName
+            icon.source: DsaResources.iconTools
+            background.visible: highlighted
+            onClicked: categoryToolbar.state = "analysis"
         }
 
-        CategoryIcon {
+        IconToolButton {
             id: alertIcon
             anchors.verticalCenter: parent.verticalCenter
-            iconSource: DsaResources.iconAlert
-            categoryName: "alerts"
-            onCategorySelected: categoryToolbar.state = categoryName
+            icon.source: DsaResources.iconAlert
+            background.visible: highlighted
+            onClicked: categoryToolbar.state = "alerts"
 
             ViewedAlerts {
                 anchors {
@@ -79,12 +79,12 @@ CategoryToolbar {
             }
         }
 
-        CategoryIcon {
+        IconToolButton {
             id: markupIcon
             anchors.verticalCenter: parent.verticalCenter
-            iconSource: DsaResources.iconDraw
-            categoryName: "markup"
-            onCategorySelected: categoryToolbar.state = categoryName
+            icon.source: DsaResources.iconDraw
+            background.visible: highlighted
+            onClicked: categoryToolbar.state = "markup"
         }
     }
 }

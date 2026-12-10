@@ -26,17 +26,14 @@ Row {
     spacing: 10 * scaleFactor
     visible: categoryToolbar.state === "home"
 
-    Image {
+    IconToolButton {
         id: optionsIcon
         visible: isMobile
-        source: DsaResources.iconSettings
+        icon.source: DsaResources.iconSettings
         width: DsaStyles.primaryIconSize
         height: width
-
-        MouseArea {
-            anchors.fill: parent
-            onClicked: menu.open()
-        }
+        background.visible: false
+        onClicked: menu.open()
 
         Menu {
             id: menu

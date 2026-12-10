@@ -95,13 +95,11 @@ Item {
             }
             id: myLocationMode
 
-            OverlayButton {
+            IconToolButton {
                 anchors.horizontalCenter: parent.horizontalCenter
-                iconUrl: DsaResources.iconCurrentLocation
-                color: "transparent"
-                opacity: enabled ? 1 : 0.5
+                icon.source: DsaResources.iconCurrentLocation
                 enabled: !toolController.locationDisplayViewshedActive
-                selected: toolController.activeMode === ViewshedController.AddMyLocationViewshed360;
+                highlighted: toolController.activeMode === ViewshedController.AddMyLocationViewshed360
 
                 onClicked: {
                     if (toolController.activeMode !== ViewshedController.AddMyLocationViewshed360)
@@ -131,11 +129,10 @@ Item {
                 margins: 8 * scaleFactor
             }
 
-            OverlayButton {
-                iconUrl: DsaResources.iconPin
-                selected: toolController.activeMode === ViewshedController.AddGeoElementViewshed360;
+            IconToolButton {
+                icon.source: DsaResources.iconPin
+                highlighted: toolController.activeMode === ViewshedController.AddGeoElementViewshed360
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: "transparent"
                 onClicked: {
                     if (toolController.activeMode !== ViewshedController.AddGeoElementViewshed360)
                         toolController.activeMode = ViewshedController.AddGeoElementViewshed360;
@@ -163,11 +160,10 @@ Item {
                 margins: 8 * scaleFactor
             }
 
-            OverlayButton {
-                iconUrl: DsaResources.iconTouch
-                selected: toolController.activeMode === ViewshedController.AddLocationViewshed360;
+            IconToolButton {
+                icon.source: DsaResources.iconTouch
+                highlighted: toolController.activeMode === ViewshedController.AddLocationViewshed360
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: "transparent"
                 onClicked: {
                     if (toolController.activeMode !== ViewshedController.AddLocationViewshed360)
                         toolController.activeMode = ViewshedController.AddLocationViewshed360;

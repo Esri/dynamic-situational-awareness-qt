@@ -555,32 +555,19 @@ Rectangle {
                     delegate: configurationListItemDelegate
                 }
 
-                Rectangle {
-                    color: Material.accent
-                    radius: 5 * scaleFactor
+                IconToolButton {
+                    scaleFactor: optionsRoot.scaleFactor
                     height: 40 * scaleFactor
                     width: height
                     anchors {
                         right: parent.right
                         bottom: parent.bottom
                     }
-                    Image {
-                        id: imageAddConfiguration
-                        source: "qrc:/Resources/icons/xhdpi/ic_menu_add_dark_d.png"
-                        height: parent.height - 5 * scaleFactor
-                        width: parent.width - 5 * scaleFactor
-                        anchors {
-                            verticalCenter: parent.verticalCenter
-                            horizontalCenter: parent.horizontalCenter
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            onClicked: {
-                                toolRect.state = "add configuration";
-                                drawer.open();
-                            }
-                        }
+                    background.visible: true
+                    icon.source: DsaResources.iconAdd
+                    onClicked: {
+                        toolRect.state = "add configuration";
+                        drawer.open();
                     }
                 }
             }

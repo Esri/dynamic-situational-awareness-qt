@@ -48,7 +48,7 @@ Row {
     ]
 
     // Observation Tool
-    ToolIcon {
+    LabeledToolButton {
         id: observationIcon
         iconSource: DsaResources.iconCreateReport
         toolName: "Observation"

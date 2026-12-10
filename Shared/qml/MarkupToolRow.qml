@@ -106,7 +106,7 @@ Row {
     ]
 
     // Draw
-    ToolIcon {
+    LabeledToolButton {
         id: drawIcon
         iconSource: DsaResources.iconSketch
         toolName: "Draw"
@@ -122,7 +122,7 @@ Row {
     }
 
     // Color
-    ToolIcon {
+    LabeledToolButton {
         id: colorIcon
         iconSource: DsaResources.iconColorPalette
         toolName: "Color"
@@ -139,7 +139,7 @@ Row {
     }
 
     // Width
-    ToolIcon {
+    LabeledToolButton {
         id: widthIcon
         iconSource: DsaResources.iconLineWidth
         toolName: "Width"
@@ -157,7 +157,7 @@ Row {
     }
 
     // Clear
-    ToolIcon {
+    LabeledToolButton {
         id: clearIcon
         iconSource: DsaResources.iconTrash
         toolName: "Clear All"

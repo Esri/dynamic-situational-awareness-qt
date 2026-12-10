@@ -72,7 +72,7 @@ Row {
     ]
 
     // View Alert Tool
-    ToolIcon {
+    LabeledToolButton {
         id: viewAlertIcon
         iconSource: DsaResources.iconAlertList
         toolName: "View"
@@ -89,7 +89,7 @@ Row {
     }
 
     // Create Alert Tool
-    ToolIcon {
+    LabeledToolButton {
         id: createAlertIcon
         iconSource: DsaResources.iconAlertConditionList
         toolName: "Conditions"

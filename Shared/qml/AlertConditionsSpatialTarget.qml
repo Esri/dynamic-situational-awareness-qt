@@ -100,12 +100,11 @@ Item {
                 verticalAlignment: Text.AlignVCenter
             }
 
-            OverlayButton {
+            IconToolButton {
                 id: pickButton
                 enabled: singleFeatureRb.checked && targetCB.currentIndex !== -1
-                selected: toolController.pickMode
-                iconUrl: DsaResources.iconTouch
-                opacity: enabled ? 1.0 : 0.8
+                highlighted: toolController.pickMode
+                icon.source: DsaResources.iconTouch
                 anchors.verticalCenter: featureIdEdit.verticalCenter
                 onClicked: {
                     toolController.togglePickMode();

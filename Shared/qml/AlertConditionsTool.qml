@@ -205,11 +205,10 @@ DsaPanel {
                     Row {
                         spacing: 10 * scaleFactor
 
-                        OverlayButton {
+                        IconToolButton {
                             id: keepEditsButton
-                            iconUrl: DsaResources.iconComplete
+                            icon.source: DsaResources.iconComplete
                             enabled: parent.parent.valid
-                            opacity: parent.parent.valid ? 1.0 : 0.5
 
                             onClicked: {
                                 editMenu.close();
@@ -222,9 +221,9 @@ DsaPanel {
                             }
                         }
 
-                        OverlayButton {
+                        IconToolButton {
                             id: cancelEditsButton
-                            iconUrl: DsaResources.iconClose
+                            icon.source: DsaResources.iconClose
 
                             onClicked: {
                                 editMenu.close();
@@ -272,10 +271,9 @@ DsaPanel {
             Row {
                 spacing: 10 * scaleFactor
 
-                OverlayButton {
-                    iconUrl: DsaResources.iconComplete
+                IconToolButton {
+                    icon.source: DsaResources.iconComplete
                     enabled: parent.parent.validMobile
-                    opacity: parent.parent.validMobile ? 1.0 : 0.5
 
                     onClicked: {
                         if (conditionsList.currentName !== editConditionMobileName.text)
@@ -289,8 +287,8 @@ DsaPanel {
                     }
                 }
 
-                OverlayButton {
-                    iconUrl: DsaResources.iconClose
+                IconToolButton {
+                    icon.source: DsaResources.iconClose
 
                     onClicked: {
                         editMobileMenu.close();

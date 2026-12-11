@@ -68,106 +68,111 @@ DsaPanel {
         currentIndex: -1
         spacing: 8 * scaleFactor
 
-        delegate: Item {
+        delegate: ItemDelegate {
+            id: conditionDelegate
             width: conditionsList.width
-            height: 64 * scaleFactor
+            readonly property real headerHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
+                                                          implicitContentHeight + 2 * topPadding,
+                                                          conditionCheckBox.implicitHeight,
+                                                          menuButton.height)
+            readonly property real descriptionHeight: descriptionLabel.text.length > 0
+                                                       ? descriptionLabel.implicitHeight + topPadding : 0
+            height: headerHeight + descriptionHeight
+            leftPadding: conditionCheckBox.x + conditionCheckBox.width + spacing
+            rightPadding: menuButton.width + menuButton.anchors.rightMargin + padding
+            bottomPadding: topPadding + descriptionHeight
+            indicator: null
+            text: conditionName
+            icon.color: "transparent"
+            icon.source: level === 1 ?
+                          DsaResources.iconAlertLow
+                        : ( level === 2 ? DsaResources.iconAlertModerate
+                                        : ( level === 3 ? DsaResources.iconAlertHigh
+                                                        : level === 4 ? DsaResources.iconAlertCritical
+                                                                      : "") )
+            onClicked: conditionEnabled = !conditionEnabled
 
-            Column {
-                width: parent.width
-                height: parent.height
+            CheckBox {
+                id: conditionCheckBox
+                x: parent.padding
+                anchors.verticalCenter: conditionDelegate.contentItem.verticalCenter
+                checked: conditionEnabled
+                onClicked: conditionEnabled = checked
+            }
 
-                ListItemDelegate {
-                    id: conditionDelegate
-                    width: parent.width
-                    height: 40 * scaleFactor
-                    itemChecked: conditionEnabled
-                    menuIconVisible: true
-                    imageUrl: level === 1 ?
-                                  DsaResources.iconAlertLow
-                                : ( level === 2 ? DsaResources.iconAlertModerate
-                                                : ( level === 3 ? DsaResources.iconAlertHigh
-                                                                : level === 4 ? DsaResources.iconAlertCritical
-                                                                              : "") )
-                    imageVisible: true
-                    imageFrameVisible: false
+            Image {
+                id: menuButton
+                anchors {
+                    right: parent.right
+                    verticalCenter: conditionDelegate.contentItem.verticalCenter
+                    margins: 5 * scaleFactor
+                }
+                rotation: 90
+                source: DsaResources.iconMenu
+                height: 32 * scaleFactor
+                width: height
 
-                    onItemCheckedChanged: {
-                        if (conditionEnabled !== itemChecked)
-                            conditionEnabled = itemChecked;
-                    }
-
-                    mainText: conditionName
-
-                    Image {
-                        id: menuButton
-                        anchors {
-                            right: parent.right
-                            verticalCenter: parent.verticalCenter
-                            margins: 5 * scaleFactor
-                        }
-                        rotation: 90
-                        source: DsaResources.iconMenu
-                        height: 32 * scaleFactor
-                        width: height
-
-                        MouseArea {
-                            anchors.fill: parent
-                            onClicked: {
-                                conditionsList.currentIndex = index;
-                                if (!isMobile) {
-                                    conditionMenu.open();
-                                } else {
-                                    if (mobileMenu.isOpen) {
-                                        mobileMenu.close();
-                                    } else {
-                                        conditionsList.currentLevel = level;
-                                        conditionsList.currentName = conditionName;
-                                        mobileMenu.open();
-                                    }
-                                }
-                            }
-                        }
-
-                        // Menu for Vehicle
-                        Menu {
-                            id: conditionMenu
-                            width: 125 * scaleFactor
-
-                            MenuItem {
-                                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
-                                text: "Edit"
-                                onTriggered: {
-                                    conditionMenu.close();
-                                    editMenu.open();
-                                }
-                            }
-
-                            MenuItem {
-                                font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
-                                text: "Delete"
-                                onTriggered: {
-                                    conditionMenu.close();
-                                    toolController.removeConditionAt(index);
-                                }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: {
+                        conditionsList.currentIndex = index;
+                        if (!isMobile) {
+                            conditionMenu.open();
+                        } else {
+                            if (mobileMenu.isOpen) {
+                                mobileMenu.close();
+                            } else {
+                                conditionsList.currentLevel = level;
+                                conditionsList.currentName = conditionName;
+                                mobileMenu.open();
                             }
                         }
                     }
                 }
 
-                Label {
-                    anchors {
-                        left: parent.left
-                        leftMargin: 40 * scaleFactor
+                // Menu for Vehicle
+                Menu {
+                    id: conditionMenu
+                    width: 125 * scaleFactor
+
+
+                    MenuItem {
+                        font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                        text: "Edit"
+                        onTriggered: {
+                            conditionMenu.close();
+                            editMenu.open();
+                        }
                     }
-                    width: parent.width - anchors.leftMargin
-                    elide: Text.ElideRight
-                    wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                    text: description
-                    verticalAlignment: Text.AlignVCenter
-                    font {
-                        pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
-                        family: DsaStyles.fontFamily
+
+                    MenuItem {
+                        font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
+                        text: "Delete"
+                        onTriggered: {
+                            conditionMenu.close();
+                            toolController.removeConditionAt(index);
+                        }
                     }
+                }
+            }
+
+            Label {
+                id: descriptionLabel
+                anchors {
+                    left: parent.left
+                    leftMargin: conditionDelegate.leftPadding
+                                + (conditionDelegate.icon.source.toString() !== ""
+                                   ? conditionDelegate.icon.width + conditionDelegate.spacing : 0)
+                    right: parent.right
+                    rightMargin: conditionDelegate.padding
+                    top: parent.top
+                    topMargin: conditionDelegate.headerHeight
+                }
+                text: description
+                wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                font {
+                    pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
+                    family: DsaStyles.fontFamily
                 }
             }
 

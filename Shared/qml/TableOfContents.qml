@@ -65,26 +65,45 @@ DsaPanel {
         }
         highlightFollowsCurrentItem: isMobile
         highlightMoveVelocity: 10000
-        delegate: ListItemDelegate {
+        delegate: ItemDelegate {
             id: tocItemDelegate
             width: layersList.width
-            height: 40 * scaleFactor
-            itemChecked: layerVisible
-            imageUrl: imageSourceForGeomType(index)
-            imageVisible: true
-            imageFrameVisible: false
-            menuIconVisible: true
             property bool spatialReferenceOk: toolController.spatialReferenceOk(index)
-            mainText: name !== "" ? name : toolController.alternateName(index)
-            mainTextColor:  spatialReferenceOk ? Material.foreground : "red"
-            mainTextItalic: !spatialReferenceOk
-            onItemCheckedChanged: {
-                if (model.layerVisible === itemChecked)
-                    return;
-                model.layerVisible = itemChecked
+            property string layerName: name !== "" ? name : toolController.alternateName(index)
+            leftPadding: layerCheckBox.x + layerCheckBox.width + spacing
+            rightPadding: menuButton.width + menuButton.anchors.rightMargin + padding
+            indicator: null
+            text: spatialReferenceOk ? layerName : ""
+            font.italic: !spatialReferenceOk
+            icon.source: imageSourceForGeomType(index)
+            icon.color: "transparent"
+            onClicked: model.layerVisible = !model.layerVisible
+
+            CheckBox {
+                id: layerCheckBox
+                x: parent.padding
+                anchors.verticalCenter: parent.verticalCenter
+                checked: model.layerVisible
+                onClicked: model.layerVisible = checked
+            }
+
+            Label {
+                anchors.left: parent.left
+                anchors.leftMargin: tocItemDelegate.leftPadding
+                                    + (tocItemDelegate.indicator ? tocItemDelegate.indicator.width + tocItemDelegate.spacing : 0)
+                                    + (tocItemDelegate.icon.source.toString() !== "" ? tocItemDelegate.icon.width + tocItemDelegate.spacing : 0)
+                anchors.right: parent.right
+                anchors.rightMargin: tocItemDelegate.rightPadding
+                anchors.verticalCenter: parent.verticalCenter
+                visible: !tocItemDelegate.spatialReferenceOk
+                text: tocItemDelegate.layerName
+                color: "red"
+                font: tocItemDelegate.font
+                elide: Text.ElideMiddle
             }
 
             Image {
+                id: menuButton
                 anchors {
                     right: parent.right
                     verticalCenter: parent.verticalCenter
@@ -92,7 +111,7 @@ DsaPanel {
                 }
                 rotation: 90
                 source: DsaResources.iconMenu
-                height: 32 * scaleFactor
+                height: Math.min(32 * scaleFactor, parent.height)
                 width: height
 
                 MouseArea {

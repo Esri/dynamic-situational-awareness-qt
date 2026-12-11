@@ -56,21 +56,26 @@ DsaPanel {
             color: Material.accent
             opacity: 0.5
         }
-        delegate: ListItemDelegate {
+        delegate: ItemDelegate {
             width: analysisList.width
-            height: 40 * scaleFactor
-            itemChecked: analysisVisible
-            imageUrl: imageSourceForAnalysisType(analysisType)
-            imageVisible: true
-            imageFrameVisible: false
-            menuIconVisible: true
-            mainText: analysisName
-            onItemCheckedChanged: {
-                if (analysisVisible !== itemChecked)
-                    analysisVisible = itemChecked
+            leftPadding: analysisCheckBox.x + analysisCheckBox.width + spacing
+            rightPadding: menuButton.width + menuButton.anchors.rightMargin + padding
+            indicator: null
+            text: analysisName
+            icon.source: imageSourceForAnalysisType(analysisType)
+            icon.color: "transparent"
+            onClicked: analysisVisible = !analysisVisible
+
+            CheckBox {
+                id: analysisCheckBox
+                x: parent.padding
+                anchors.verticalCenter: parent.verticalCenter
+                checked: analysisVisible
+                onClicked: analysisVisible = checked
             }
 
             Image {
+                id: menuButton
                 anchors {
                     right: parent.right
                     verticalCenter: parent.verticalCenter
@@ -78,7 +83,7 @@ DsaPanel {
                 }
                 rotation: 90
                 source: DsaResources.iconMenu
-                height: 32 * scaleFactor
+                height: Math.min(32 * scaleFactor, parent.height)
                 width: height
 
                 MouseArea {

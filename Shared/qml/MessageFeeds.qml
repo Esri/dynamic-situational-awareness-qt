@@ -83,25 +83,26 @@ DsaPanel {
                 color: Material.accent
                 opacity: 0.5
             }
-            delegate:  ListItemDelegate {
-                id: control
-                width: parent.width
-                height: 40 * scaleFactor
-                itemSpacing: 1 * scaleFactor
-                mainText: feedName
-                itemChecked: feedVisible
+            delegate: ItemDelegate {
+                width: messageFeedsList.width
+                leftPadding: feedCheckBox.x + feedCheckBox.width + spacing
+                rightPadding: menuButton.width + menuButton.anchors.rightMargin + padding
+                indicator: null
+                text: feedName
+                icon.source: thumbnailUrl
+                icon.color: "transparent"
+                onClicked: feedVisible = !feedVisible
 
-                onItemCheckedChanged: {
-                    if (feedVisible === itemChecked)
-                        return;
-
-                    feedVisible = itemChecked
+                CheckBox {
+                    id: feedCheckBox
+                    x: parent.padding
+                    anchors.verticalCenter: parent.verticalCenter
+                    checked: feedVisible
+                    onClicked: feedVisible = checked
                 }
-                imageUrl: thumbnailUrl
-                imageVisible: true
-                imageFrameVisible: false
 
                 Image {
+                    id: menuButton
                     anchors {
                         right: parent.right
                         verticalCenter: parent.verticalCenter
@@ -109,7 +110,7 @@ DsaPanel {
                     }
                     rotation: 90
                     source: DsaResources.iconMenu
-                    height: 32 * scaleFactor
+                    height: Math.min(32 * scaleFactor, parent.height)
                     width: height
 
                     MouseArea {

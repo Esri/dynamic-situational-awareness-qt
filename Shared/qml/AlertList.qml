@@ -59,20 +59,16 @@ DsaPanel {
         highlightFollowsCurrentItem: isMobile
         highlightMoveVelocity: 10000
 
-        delegate: ListItemDelegate {
+        delegate: ItemDelegate {
             width: alertsView.width
-            height: 40 * scaleFactor
-            itemChecked: true
-            imageUrl: level === 1 ?
+            rightPadding: menuButton.width + menuButton.anchors.rightMargin + padding
+            text: name
+            icon.color: "transparent"
+            icon.source: level === 1 ?
                           DsaResources.iconAlertLow
                         : ( level === 2 ? DsaResources.iconAlertModerate
                                         : ( level === 3 ? DsaResources.iconAlertHigh
                                                         : DsaResources.iconAlertCritical) )
-            imageVisible: true
-            imageFrameVisible: false
-            checkBoxVisible: false
-            mainText: name
-            menuIconVisible: true
 
             Component.onCompleted: {
                 if (visible)
@@ -80,6 +76,7 @@ DsaPanel {
             }
 
             Image {
+                id: menuButton
                 anchors {
                     right: parent.right
                     verticalCenter: parent.verticalCenter
@@ -87,7 +84,7 @@ DsaPanel {
                 }
                 rotation: 90
                 source: DsaResources.iconMenu
-                height: 32 * scaleFactor
+                height: Math.min(32 * scaleFactor, parent.height)
                 width: height
 
                 MouseArea {

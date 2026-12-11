@@ -15,16 +15,16 @@ Item {
     readonly property int panelStateResults: 0
     readonly property int panelStatePopup: 1
     property int panelState: panelStateResults
+    property bool showingPopup: (controller.popup && panelState === panelStatePopup)
 
     IdentifyController {
         id: controller
 
         onResultsChanged: {
-            if (numberOfResults > 0)
-            {
+            if (numberOfResults > 0) {
                 root.visible = true;
                 root.collapsed = false;
-                panelState = numberOfResults > 1 ? panelStateResults : panelStatePopup
+                panelState = numberOfResults > 1 ? panelStateResults : panelStatePopup;
             }
         }
     }

@@ -21,6 +21,7 @@
 
 // C++ API
 #include "AttributeListModel.h"
+#include "CalloutData.h"
 #include "DynamicEntity.h"
 #include "DynamicEntityObservation.h"
 #include "FieldsPopupElement.h"
@@ -39,6 +40,7 @@
 #include "LayerResultListModel.h"
 #include "MessageFeedConstants.h"
 #include "ToolManager.h"
+#include "ToolResourceProvider.h"
 // Qt
 #include <QFile>
 #include <QJsonArray>
@@ -49,10 +51,31 @@ using namespace Esri::ArcGISRuntime;
 
 namespace Dsa {
 
-IdentifyController::IdentifyController(QObject* parent /* = nullptr */):
-    AbstractTool(parent), m_results(new LayerResultListModel(this))
+IdentifyController::IdentifyController(QObject* parent /* = nullptr */) :
+  AbstractTool(parent),
+  m_results(new LayerResultListModel(this))
 {
   ToolManager::instance().addTool(this);
+
+  connect(this, &IdentifyController::popupChanged, this, [this]
+  {
+    Popup* popup = this->popup();
+    GeoView* gv = ToolResourceProvider::instance()->geoView();
+    if (!popup || !gv)
+    {
+      return;
+    }
+
+    GeoElement* ge = popup->geoElement();
+    CalloutData* cd = gv->calloutData();
+    if (!ge || !cd)
+    {
+      return;
+    }
+
+    cd->setGeoElement(ge);
+    cd->setTitle(popup->title());
+  });
 }
 
 IdentifyController::~IdentifyController() = default;
@@ -97,7 +120,7 @@ void IdentifyController::showPopups(const QHash<QString, QList<GeoElement*>>& ge
       if (QVariant canHaveSubFeatureResultsV = features->data(idx, FeatureResultListModel::CanHaveSubFeatureResults);
           canHaveSubFeatureResultsV.canConvert<bool>())
       {
-        if (!canHaveSubFeatureResultsV.toBool())
+        if (!canHaveSubFeatureResultsV.value<bool>())
         {
           continue;
         }

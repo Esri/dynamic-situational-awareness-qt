@@ -21,6 +21,7 @@
 // C++ API headers
 #include "ArcGISRuntimeEnvironment.h"
 #include "SceneQuickView.h"
+#include "CalloutData.h"
 
 // Qt headers
 #include <QCommandLineParser>
@@ -152,6 +153,7 @@ int main(int argc, char *argv[])
   qmlRegisterType<Dsa::CoordinateConversionToolProxy>("Esri.ArcGISRuntime.OpenSourceApps.DSA", 1, 1, "CoordinateConversionToolProxy");
   qmlRegisterType<Dsa::ConfigurationController>("Esri.ArcGISRuntime.OpenSourceApps.DSA", 1, 1, "ConfigurationController");
   qmlRegisterType<Dsa::GridController>("Esri.ArcGISRuntime.OpenSourceApps.DSA", 1, 1, "GridController");
+  qmlRegisterUncreatableType<CalloutData>("Esri.ArcGISRuntime.OpenSourceApps.DSA", 1, 0, "CalloutData", "CalloutData is an uncreatable type");
 
   // Initialize application view
   QQuickView view;

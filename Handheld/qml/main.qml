@@ -134,7 +134,16 @@ Handheld {
         }
         objectName: "sceneView"
 
+        calloutData {
+            visible: identifyResults.showingPopup
+        }
+
         onMousePressed: followHud.stopFollowing();
+
+        Toolkit.Callout {
+            id: callout
+            calloutData: sceneView.calloutData
+        }
 
         DistressButton {
             anchors {

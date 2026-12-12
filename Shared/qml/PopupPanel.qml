@@ -280,10 +280,46 @@ Item {
                                             }
                                         }
 
-                                        Label {
-                                            text: title + (canHaveSubFeatureResults ? " (Latest)" : "")
+
+                                        Rectangle {
+                                            id: rectLiveIndicator
+                                            width: visible ? 8.0 * scaleFactor : 0.0
+                                            height: width
+                                            radius: width / 2.0
+                                            color: "#30D158"
+                                            opacity: 0.0
+                                            visible: canHaveSubFeatureResults
                                             anchors {
                                                 left: btnFeatureResultExpander.right
+                                                verticalCenter: lblFeatureResultTitle.verticalCenter
+                                            }
+
+                                            SequentialAnimation {
+                                                running: true
+                                                NumberAnimation {
+                                                    target: rectLiveIndicator
+                                                    properties: "opacity"
+                                                    from: 0.0
+                                                    to: 1.0
+                                                    duration: 250
+                                                }
+                                                NumberAnimation {
+                                                    target: rectLiveIndicator
+                                                    properties: "opacity"
+                                                    from: 1.0
+                                                    to: 0.0
+                                                    duration: 1000
+                                                }
+                                                loops: Animation.Infinite
+                                            }
+                                        }
+
+                                        Label {
+                                            id: lblFeatureResultTitle
+                                            text: title
+                                            anchors {
+                                                left: rectLiveIndicator.right
+                                                leftMargin: 4
                                             }
                                             color: Material.foreground
 

@@ -143,6 +143,7 @@ Handheld {
         Toolkit.Callout {
             id: callout
             calloutData: sceneView.calloutData
+            accessoryButtonVisible: false
         }
 
         DistressButton {

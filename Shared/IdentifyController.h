@@ -83,15 +83,11 @@ private:
   Esri::ArcGISRuntime::PopupDefinition* getPopupDefinitionForUrl(const QString& url, const QString& group = "");
   LayerResultListModel* results() const;
 
-  template<typename T>
-  void getSwatch(Esri::ArcGISRuntime::GeoElement* geoElement, MessageFeed* messageFeed);
-
   double m_tolerance = 5.0;
   int m_currentPopupIndex = -1;
   std::vector<Esri::ArcGISRuntime::Popup*> m_popups;
   std::unordered_map<QString, std::unordered_map<QString, Esri::ArcGISRuntime::PopupDefinition*>> m_popupDefinitions;
   LayerResultListModel* m_results;
-  QHash<Esri::ArcGISRuntime::GeoElement*, QImage> m_swatches;
 };
 
 // some shortcuts for working with multiple identify operation futures in a single 'QtFuture::whenAll' handler

@@ -35,15 +35,11 @@
 #include "PopupFieldFormat.h"
 #include "PopupFieldListModel.h"
 #include "PopupTypes.h"
-#include "Renderer.h"
-#include "Symbol.h"
 // DSA
 #include "GeoElementUtils.h"
 #include "LayerResultListModel.h"
 #include "MessageFeed.h"
 #include "MessageFeedConstants.h"
-#include "MessageFeedListModel.h"
-#include "MessageFeedsController.h"
 #include "MessagesOverlay.h"
 #include "ToolManager.h"
 #include "ToolResourceProvider.h"
@@ -108,12 +104,9 @@ IdentifyController::IdentifyController(QObject* parent /* = nullptr */) :
 
     // TODO: determine a better approach for clearing the image for RasterRenderer and DictionaryRenderer
     cd->setGeoElement(ge);
+    cd->setImageUrl({"https://nota.real.url"});
     cd->setTitle(popup->title());
     cd->setDetail(getTitleForGeoElement(ge));
-    if (m_swatches.contains(ge))
-    {
-      cd->setImage(m_swatches.value(ge));
-    }
   });
 }
 
@@ -213,7 +206,6 @@ void IdentifyController::clearPopups()
     popup->deleteLater();
 
   m_popups.clear();
-  m_swatches.clear();
 
   m_currentPopupIndex = -1;
 
@@ -254,19 +246,6 @@ bool isObjectIdFieldName(QStringView fieldName)
   static constexpr auto cend = std::cend(oidFieldNames);
 
   return std::any_of(cbegin, cend, [fieldName](auto oidFieldName) { return fieldName.compare(oidFieldName, Qt::CaseInsensitive) == 0; });
-}
-
-template<typename T>
-void IdentifyController::getSwatch(GeoElement* geoElement, MessageFeed* messageFeed)
-{
-  messageFeed->messagesOverlay()
-    ->renderer()
-    ->symbol(static_cast<T*>(geoElement))
-    ->createSwatchAsync(40, 40, 1.0)
-    .then(this, [this, geoElement](const QImage& image)
-  {
-    m_swatches.emplace(geoElement, image);
-  });
 }
 
 bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QString& popupTitle)
@@ -323,28 +302,6 @@ bool IdentifyController::addGeoElementPopup(GeoElement* geoElement, const QStrin
     {
       newPopup->popupDefinition()->setTitle(popupTitle);
       m_results->addSubFeatureResultForFeature(newPopup, popupTitle, resultTitle, resultTimestamp);
-    }
-
-    if (auto* mfc = ToolManager::instance().tool<MessageFeedsController>(); mfc)
-    {
-      auto* messageFeeds = static_cast<MessageFeedListModel*>(mfc->messageFeeds());
-      for (int i = 0; i < messageFeeds->count(); ++i)
-      {
-        MessageFeed* mf = messageFeeds->at(i);
-        if (mf->messagesOverlay()->name() != popupTitle)
-        {
-          continue;
-        }
-
-        if (isObservation)
-        {
-          getSwatch<DynamicEntityObservation>(geoElement, mf);
-        }
-        else
-        {
-          getSwatch<DynamicEntity>(geoElement, mf);
-        }
-      }
     }
 
     return true;

@@ -249,7 +249,7 @@ Handheld {
                 top: sceneView.top
                 right: sceneView.right
                 left: sceneView.left
-                bottom: sceneView.attributionTop
+                bottom: sceneView.bottom
             }
 
             onClosed: {
@@ -262,7 +262,7 @@ Handheld {
             anchors {
                 left: parent.left
                 top: parent.top
-                bottom: sceneView.attributionTop
+                bottom: sceneView.bottom
             }
             width: drawer.width
             visible: false
@@ -277,7 +277,7 @@ Handheld {
             anchors {
                 left: parent.left
                 top: parent.top
-                bottom: sceneView.attributionTop
+                bottom: sceneView.bottom
             }
             width: drawer.width
             visible: false
@@ -292,7 +292,7 @@ Handheld {
             anchors {
                 left: parent.left
                 top: parent.top
-                bottom: sceneView.attributionTop
+                bottom: sceneView.bottom
             }
             width: drawer.width
             visible: false
@@ -306,7 +306,7 @@ Handheld {
             anchors {
                 left: parent.left
                 top: parent.top
-                bottom: sceneView.attributionTop
+                bottom: sceneView.bottom
             }
             width: drawer.width
             visible: false
@@ -321,7 +321,7 @@ Handheld {
             anchors {
                 left: parent.left
                 top: parent.top
-                bottom: sceneView.attributionTop
+                bottom: sceneView.bottom
             }
             width: drawer.width
             visible: false
@@ -337,7 +337,7 @@ Handheld {
             anchors {
                 left: parent.left
                 top: parent.top
-                bottom: sceneView.attributionTop
+                bottom: sceneView.bottom
             }
             width: drawer.width
             visible: false
@@ -353,7 +353,7 @@ Handheld {
             anchors {
                 left: parent.left
                 top: parent.top
-                bottom: sceneView.attributionTop
+                bottom: sceneView.bottom
             }
             width: drawer.width
             visible: false
@@ -387,7 +387,7 @@ Handheld {
             anchors {
                 right: parent.right
                 top: parent.top
-                bottom: sceneView.attributionTop
+                bottom: sceneView.bottom
             }
             width: drawer.width
             visible: false
@@ -416,7 +416,7 @@ Handheld {
             anchors {
                 right: parent.right
                 top: parent.top
-                bottom: sceneView.attributionTop
+                bottom: sceneView.bottom
             }
             width: drawer.width
             visible: false
@@ -432,7 +432,7 @@ Handheld {
             anchors {
                 right: parent.right
                 top: parent.top
-                bottom: sceneView.attributionTop
+                bottom: sceneView.bottom
             }
             width: drawer.width
             visible: false

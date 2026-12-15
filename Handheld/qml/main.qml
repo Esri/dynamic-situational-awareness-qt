@@ -253,6 +253,10 @@ Handheld {
                 left: sceneView.left
                 bottom: sceneView.attributionTop
             }
+
+            onClosed: {
+                contextMenu.clearSelection();
+            }
         }
 
         MessageFeeds {

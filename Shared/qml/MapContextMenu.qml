@@ -46,6 +46,10 @@ Menu {
             contextMenuController.contextActive = visible;
     }
 
+    function clearSelection() {
+        contextMenuController.clearSelection();
+    }
+
     Repeater {
         id: optionsRepeater
         model: contextMenuController.options

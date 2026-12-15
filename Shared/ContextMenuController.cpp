@@ -22,16 +22,22 @@
 // C++ API
 #include "DynamicEntity.h"
 #include "DynamicEntityIterator.h"
+#include "DynamicEntityLayer.h"
 #include "DynamicEntityQueryParameters.h"
 #include "DynamicEntityQueryResult.h"
 #include "DynamicEntityObservation.h"
+#include "Feature.h"
+#include "FeatureLayer.h"
 #include "GlobeCameraController.h"
 #include "Graphic.h"
 #include "GraphicsOverlay.h"
 #include "IdentifyGraphicsOverlayResult.h"
 #include "IdentifyLayerResult.h"
+#include "Layer.h"
 #include "LayerContent.h"
+#include "LayerListModel.h"
 #include "MapView.h"
+#include "Scene.h"
 #include "SceneView.h"
 #include "Viewpoint.h"
 // Toolkit
@@ -408,24 +414,34 @@ void ContextMenuController::invokeIdentifyOnGeoView()
           QList<GeoElement*> geoElementsToOwn{};
           QList<GeoElement*> geoElements{};
           QString layerName = result->layerContent()->name();
+          bool isDynamic = false;
+          ObservationList selectObservations{};
+          EntityList selectEntities{};
+          FeatureList selectFeatures{};
           for (GeoElement* ge : geoElementsAll)
           {
             // any non-observations (Feature, etc) should be owned
-            DynamicEntityObservation* deo = dynamic_cast<DynamicEntityObservation*>(ge);
+            auto* deo = dynamic_cast<DynamicEntityObservation*>(ge);
             if (!deo)
             {
               geoElementsToOwn.append(ge);
               geoElements.append(ge);
+              if (auto* feature = dynamic_cast<Feature*>(ge); feature)
+              {
+                selectFeatures.append(feature);
+              }
               continue;
             }
 
             // if the observation is not the latest, add it
+            isDynamic = true;
             DynamicEntity* de = deo->dynamicEntity();
             bool clickedLatest = true;
             if (deo->observationId() != de->latestObservation()->observationId())
             {
               geoElementsToOwn.append(deo);
               geoElements.append(deo);
+              selectObservations.push_back(deo);
               clickedLatest = false;
             }
 
@@ -434,6 +450,7 @@ void ContextMenuController::invokeIdentifyOnGeoView()
             {
               geoElements.append(de);
               addedEntities[layerName].append(de->entityId());
+              selectEntities.push_back(de);
             }
 
             // when the latest observation was the click result, mark the observation as not needed
@@ -441,6 +458,22 @@ void ContextMenuController::invokeIdentifyOnGeoView()
             if (clickedLatest)
             {
               deo->deleteLater();
+            }
+          }
+
+          if (isDynamic)
+          {
+            if (auto* deLayer = dynamic_cast<DynamicEntityLayer*>(result->layerContent()); deLayer)
+            {
+              m_layerSelectionsNew.emplace_back(deLayer, selectObservations);
+              m_layerSelectionsNew.emplace_back(deLayer, selectEntities);
+            }
+          }
+          else
+          {
+            if (auto* ftrLayer = dynamic_cast<FeatureLayer*>(result->layerContent()); ftrLayer)
+            {
+              m_layerSelectionsNew.emplace_back(ftrLayer, selectFeatures);
             }
           }
 
@@ -534,6 +567,43 @@ void ContextMenuController::selectOption(const QString& option)
     IdentifyController* identifyTool = ToolManager::instance().tool<IdentifyController>();
     if (!identifyTool)
       return;
+
+    auto* sceneView = static_cast<SceneView*>(ToolResourceProvider::instance()->geoView());
+    auto* operationalLayers = sceneView->arcGISScene()->operationalLayers();
+    clearSelection();
+
+    // execute new selection
+    for (const LayerElementListPair& layerSelection : m_layerSelectionsNew)
+    {
+      if (std::holds_alternative<DynamicEntityLayer*>(layerSelection.first))
+      {
+        auto* deLyr = std::get<DynamicEntityLayer*>(layerSelection.first);
+        if (!operationalLayers->contains(static_cast<Layer*>(deLyr)))
+        {
+          continue;
+        }
+
+        if (std::holds_alternative<ObservationList>(layerSelection.second))
+        {
+          deLyr->selectDynamicEntityObservations(std::get<ObservationList>(layerSelection.second));
+          continue;
+        }
+
+        deLyr->selectDynamicEntities(std::get<EntityList>(layerSelection.second));
+        m_layerSelectionsPrevious.emplace_back(deLyr, deLyr->layerId());
+        continue;
+      }
+
+      auto* ftrLyr = std::get<FeatureLayer*>(layerSelection.first);
+      if (!operationalLayers->contains(ftrLyr))
+      {
+        continue;
+      }
+
+      ftrLyr->selectFeatures(std::get<FeatureList>(layerSelection.second));
+      m_layerSelectionsPrevious.emplace_back(ftrLyr, ftrLyr->layerId());
+    }
+    m_layerSelectionsNew.clear();
 
     // transfer the geoelements to the identify controller which takes ownership of them
     identifyTool->showPopups(m_contextGeoElements);
@@ -630,6 +700,50 @@ void ContextMenuController::selectOption(const QString& option)
     observationReportTool->setControlPoint(m_contextLocation);
     observationReportTool->setActive(true);
   }
+}
+
+template<typename T>
+static void clearLayerSelection(FeatureEntityLayerVariant v)
+{
+  auto* l = std::get<T*>(v);
+  l->clearSelection();
+}
+
+void ContextMenuController::clearSelection()
+{
+  GeoView* geoView = ToolResourceProvider::instance()->geoView();
+  if (!geoView)
+  {
+    return;
+  }
+
+  auto* sceneView = static_cast<SceneView*>(ToolResourceProvider::instance()->geoView());
+  QStringList layerIdsPresent{};
+  if (LayerListModel* operationalLayers = sceneView->arcGISScene()->operationalLayers(); operationalLayers)
+  {
+    for (Layer* layer : *operationalLayers)
+    {
+      layerIdsPresent.emplace_back(layer->layerId());
+    }
+  }
+
+  for (const LayerIdPair& p : m_layerSelectionsPrevious)
+  {
+    if (!layerIdsPresent.contains(p.second, Qt::CaseInsensitive))
+    {
+      continue;
+    }
+
+    if (std::holds_alternative<DynamicEntityLayer*>(p.first))
+    {
+      clearLayerSelection<DynamicEntityLayer>(p.first);
+      continue;
+    }
+
+    clearLayerSelection<FeatureLayer>(p.first);
+  }
+
+  m_layerSelectionsPrevious.clear();
 }
 
 /*!

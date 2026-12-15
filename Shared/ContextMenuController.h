@@ -29,10 +29,23 @@
 #include "AbstractTool.h"
 
 namespace Esri::ArcGISRuntime {
+  class DynamicEntity;
+  class DynamicEntityLayer;
+  class DynamicEntityObservation;
+  class Feature;
+  class FeatureLayer;
   class GeoElement;
 }
 
 namespace Dsa {
+
+  using FeatureEntityLayerVariant = std::variant<Esri::ArcGISRuntime::FeatureLayer*, Esri::ArcGISRuntime::DynamicEntityLayer*>;
+  using EntityList = QList<Esri::ArcGISRuntime::DynamicEntity*>;
+  using ObservationList = QList<Esri::ArcGISRuntime::DynamicEntityObservation*>;
+  using FeatureList = QList<Esri::ArcGISRuntime::Feature*>;
+  using LayerElementListPair = std::pair<FeatureEntityLayerVariant, std::variant<EntityList, ObservationList, FeatureList>>;
+  using LayerIdPair = std::pair<FeatureEntityLayerVariant, QString>;
+
 
 class ContextMenuController : public AbstractTool
 {
@@ -68,6 +81,7 @@ public:
   QStringListModel* options() const;
 
   Q_INVOKABLE void selectOption(const QString& option);
+  Q_INVOKABLE void clearSelection();
 
   QString result() const;
   QString resultTitle() const;
@@ -102,6 +116,8 @@ private:
   Esri::ArcGISRuntime::Point m_contextBaseSurfaceLocation;
   QHash<QString, QList<Esri::ArcGISRuntime::GeoElement*>> m_contextGeoElements;
   QMetaObject::Connection m_messageFeedsControllerConnection;
+  std::vector<LayerElementListPair> m_layerSelectionsNew;
+  std::vector<LayerIdPair> m_layerSelectionsPrevious;
 };
 
 } // Dsa

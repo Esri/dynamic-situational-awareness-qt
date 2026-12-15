@@ -265,6 +265,10 @@ Vehicle {
                 bottom: sceneView.attributionTop
             }
 
+            onClosed: {
+                contextMenu.clearSelection();
+            }
+
             width: drawer.width
         }
 

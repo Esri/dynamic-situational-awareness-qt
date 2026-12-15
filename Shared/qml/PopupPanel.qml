@@ -17,6 +17,8 @@ Item {
     property int panelState: panelStateResults
     property bool showingPopup: (controller.popup && panelState === panelStatePopup)
 
+    signal closed();
+
     IdentifyController {
         id: controller
 
@@ -127,6 +129,7 @@ Item {
                     onClicked: {
                         root.visible = false;
                         controller.clearPopups();
+                        closed();
                     }
                 }
             }

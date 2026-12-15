@@ -393,6 +393,7 @@ void ContextMenuController::invokeIdentifyOnGeoView()
 
   QtFuture::whenAll(idenfityLayers, identifyGraphicsOverlays).then(this, [this](const QList<IdentifyResultsVariant::FutureType>& identifyResults)
   {
+    m_layerSelectionsNew.clear();
     for (const IdentifyResultsVariant::FutureType& identifyResult : identifyResults)
     {
       if (identifyResult.index() == IdentifyResultsVariant::Types::LAYERS)
@@ -428,7 +429,7 @@ void ContextMenuController::invokeIdentifyOnGeoView()
               geoElements.append(ge);
               if (auto* feature = dynamic_cast<Feature*>(ge); feature)
               {
-                selectFeatures.append(feature);
+                selectFeatures.push_back(feature);
               }
               continue;
             }
@@ -578,7 +579,7 @@ void ContextMenuController::selectOption(const QString& option)
       if (std::holds_alternative<DynamicEntityLayer*>(layerSelection.first))
       {
         auto* deLyr = std::get<DynamicEntityLayer*>(layerSelection.first);
-        if (!operationalLayers->contains(static_cast<Layer*>(deLyr)))
+        if (!operationalLayers->contains(deLyr))
         {
           continue;
         }

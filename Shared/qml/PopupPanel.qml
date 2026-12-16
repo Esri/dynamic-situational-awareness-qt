@@ -33,7 +33,7 @@ Item {
 
     // OVERALL CONTAINER TO FILL THE ENTIRE PANEL ITEM AREA
     Rectangle {
-        color: "transparent"
+        color: Material.primaryColor
         anchors {
             fill: parent
         }
@@ -58,7 +58,7 @@ Item {
         Rectangle {
             id: bannerArea
             height: 40 * scaleFactor
-            color: Material.backgroundColor
+            color: Material.primaryColor
             width: parent.width
             anchors {
                 top: parent.top
@@ -422,6 +422,7 @@ Item {
                     fill: parent
                 }
                 visible: panelState === panelStatePopup
+                color: Material.primaryColor
 
                 Rectangle {
                     id: resultHeader
@@ -438,7 +439,8 @@ Item {
                 Toolkit.PopupView {
                     id: resultPopup
                     anchors {
-                        margins: 5
+                        topMargin: 1
+                        bottomMargin: 1
                         top: resultHeader.bottom
                         bottom: resultNavigation.top
                     }
@@ -450,14 +452,14 @@ Item {
 
                 Rectangle {
                     id: resultNavigation
-                    color: "purple"
                     anchors {
-                        margins: controller.numberOfResults > 1 ? 2 : 0
                         bottom: parent.bottom
                         left: parent.left
                         right: parent.right
+                        margins: 5
                     }
-                    height: controller.numberOfResults > 1 ? 25 : 0
+                    color: Material.primaryColor
+                    height: controller.numberOfResults > 1 ? 35 : 0
                     clip: true
 
                     Image {
@@ -482,38 +484,47 @@ Item {
 
                     Rectangle {
                         height: parent.height
-                        width: goToResults.width + resultsPositionLabel.width
+                        width: goToResults.implicitWidth + resultsPositionLabel.implicitWidth
                         anchors {
                             centerIn: parent
                         }
-                        color: "transparent"
+                        color: Material.backgroundColor
+                        border.color: Material.accentColor
+                        border.width: 1
 
                         Image {
                             id: goToResults
                             source: DsaResources.iconListView
-                            height: controller.numberOfResults > 1 ? 25 : 0
+                            height: controller.numberOfResults > 1 ? 35 : 0
                             width: height
                             anchors {
                                 left: parent.left
-                            }
-
-                            MouseArea {
-                                anchors {
-                                    fill: parent
-                                }
-
-                                onClicked: {
-                                    panelState = panelStateResults;
-                                }
+                                leftMargin: 5
+                                topMargin: 10
+                                bottomMargin: 10
                             }
                         }
 
                         Label {
                             id: resultsPositionLabel
                             text: controller.resultPositionLabel
+                            font.pixelSize: DsaStyles.secondaryTitleFontPixelSize * scaleFactor
                             anchors {
                                 right: parent.right
                                 verticalCenter: parent.verticalCenter
+                                rightMargin: 5
+                                topMargin: 10
+                                bottomMargin: 10
+                            }
+                        }
+
+                        MouseArea {
+                            anchors {
+                                fill: parent
+                            }
+
+                            onClicked: {
+                                panelState = panelStateResults;
                             }
                         }
                     }

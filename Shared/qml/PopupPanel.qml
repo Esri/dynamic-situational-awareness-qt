@@ -33,7 +33,7 @@ Item {
 
     // OVERALL CONTAINER TO FILL THE ENTIRE PANEL ITEM AREA
     Rectangle {
-        color: Material.primaryColor
+        color: "transparent"
         anchors {
             fill: parent
         }

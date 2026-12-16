@@ -76,14 +76,12 @@ Item {
             font.family: DsaStyles.fontFamily
         }
 
-        TextEdit {
+        TextField {
             id: dateInput
             Layout.alignment: Qt.AlignHCenter
             text: currentDate()
-            color: Material.foreground
             font.family: DsaStyles.fontFamily
             selectByMouse: true
-            selectByKeyboard: true
         }
 
         Label {
@@ -92,14 +90,12 @@ Item {
             font.family: DsaStyles.fontFamily
         }
 
-        TextEdit {
+        TextField {
             id: timeInput
             Layout.alignment: Qt.AlignHCenter
             text: new Date().toLocaleTimeString()
-            color: Material.foreground
             font.family: DsaStyles.fontFamily
             selectByMouse: true
-            selectByKeyboard: true
         }
     }
 }

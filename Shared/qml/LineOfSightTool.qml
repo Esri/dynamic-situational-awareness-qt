@@ -89,7 +89,6 @@ Item {
             anchors.centerIn: parent
             visible: overlayNameCB.currentIndex == -1
             text: "<select overlay>"
-            color: Material.accent
             font {
                 pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
                 italic: true
@@ -129,7 +128,6 @@ Item {
             pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
             italic: true
         }
-        color: Material.accent
         verticalAlignment: Text.AlignVCenter
 
         text: "Visible by <b>" + toolController.visibleByCount + ( toolController.visibleByCount === 1 ? "</b> Observer" :

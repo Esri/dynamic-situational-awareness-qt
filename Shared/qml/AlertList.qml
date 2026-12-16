@@ -25,10 +25,6 @@ DsaPanel {
     title: qsTr("Active Alerts")
     clip: true
 
-    background: Rectangle {
-        color: C.Calcite.foreground1
-    }
-
     property int hightlightIndex: -1
     property bool isMobile
 
@@ -53,7 +49,7 @@ DsaPanel {
         spacing: 5 * scaleFactor
         highlight: Rectangle {
             radius: 5 * scaleFactor
-            color: Material.accent
+            color: C.Calcite.brand
             opacity: 0.5
         }
         highlightFollowsCurrentItem: isMobile
@@ -107,7 +103,10 @@ DsaPanel {
                 Menu {
                     id: alertMenu
                     width: 125 * scaleFactor
-
+                    
+                    background: Rectangle {
+                        color: C.Calcite.foreground1
+                    }
                     MenuItem {
                         font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                         text: "Zoom to"
@@ -261,6 +260,9 @@ DsaPanel {
                 fill: mobileActionColumn
                 margins: -10 * scaleFactor
             }
+            background: Rectangle {
+                color: C.Calcite.foreground1
+            }
         }
 
         MouseArea {
@@ -305,7 +307,6 @@ DsaPanel {
                 bottom: parent.bottom
                 margins: 10 * scaleFactor
             }
-
             MenuItem {
                 font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                 width: parent.width

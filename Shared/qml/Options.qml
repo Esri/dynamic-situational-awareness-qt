@@ -31,6 +31,7 @@ Pane {
     property real settingsRowSpacing: 10 * scaleFactor
     property real settingsLabelMinWidth: 220 * scaleFactor
     property real settingsControlWidth: 150 * scaleFactor
+    readonly property real configurationsTop: bar.y + bar.height
 
     Connections {
         target: configurationController
@@ -52,20 +53,25 @@ Pane {
         id: optionsController
     }
 
-    Rectangle {
-        anchors {
-            top: bar.bottom
-            left: parent.left
-            right: parent.right
-            bottom: parent.bottom
-        }
-        color: C.Calcite.foreground1
-        visible: bar.currentIndex === 1
-    }
-
     TabBar {
         id: bar
         width: parent.width
+
+        Binding {
+            target: bar.currentItem?.contentItem ?? null
+            property: "color"
+            value: C.Calcite.brand
+            when: bar.currentItem?.enabled ?? false
+        }
+
+        // The fallback tab bar's highlight contains the selection underline.
+        Binding {
+            target: bar.contentItem?.highlightItem?.children[0] ?? null
+            property: "color"
+            value: C.Calcite.brand
+            when: !!bar.contentItem?.highlightItem
+        }
+
         TabButton {
             text: qsTr("Options")
         }
@@ -125,6 +131,7 @@ Pane {
                     // Toggle navigation controls
                     CheckBox {
                         text: "Show navigation controls"
+                        verticalPadding: 8 * scaleFactor
                         font {
                             pixelSize: settingsFontSize
                             family: DsaStyles.fontFamily
@@ -140,6 +147,7 @@ Pane {
                     // Toggle location/elevation overlay
                     CheckBox {
                         text: "Show location and elevation"
+                        verticalPadding: 8 * scaleFactor
                         font {
                             pixelSize: settingsFontSize
                             family: DsaStyles.fontFamily
@@ -154,6 +162,7 @@ Pane {
                     // Toggle friendly tracks labels
                     CheckBox {
                         text: "Show friendly tracks labels"
+                        verticalPadding: 8 * scaleFactor
                         font {
                             pixelSize: settingsFontSize
                             family: DsaStyles.fontFamily
@@ -178,6 +187,7 @@ Pane {
                     CheckBox {
                         id: useGPS
                         text: "Use GPS for current elevation display"
+                        verticalPadding: 8 * scaleFactor
                         font {
                             pixelSize: settingsFontSize
                             family: DsaStyles.fontFamily
@@ -189,6 +199,7 @@ Pane {
 
                     CheckBox {
                         text: "Location Broadcast"
+                        verticalPadding: 8 * scaleFactor
                         font {
                             pixelSize: settingsFontSize
                             family: DsaStyles.fontFamily
@@ -417,9 +428,7 @@ Pane {
                 Component {
                     id: configurationListItemDelegate
 
-                    Pane {
-                        padding: 0
-                        height: 40 * scaleFactor
+                    ItemDelegate {
                         width: parent.width
                         property bool downloadOnCooldown: false
 

@@ -17,6 +17,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
+import Calcite as C
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
 DsaPanel {
@@ -109,18 +110,22 @@ DsaPanel {
                 property variant sceneNamesModel: sceneNames
                 property bool sceneImages: sceneImagesReady
 
-                Rectangle {
+                Pane {
                     id: packageCard
 
                     anchors {
                         fill: parent
                         margins: 8 * scaleFactor
                     }
+                    padding: 0
 
-                    border.color: index === packagesList.currentIndex ? Material.accent : Material.background
-                    border.width: index === packagesList.currentIndex ? 2 * scaleFactor : 1 * scaleFactor
-                    color: Material.background
-                    radius: 2 * scaleFactor
+                    Rectangle {
+                        anchors.fill: parent
+                        visible: index === packagesList.currentIndex
+                        color: "transparent"
+                        border.color: C.Calcite.brand
+                        border.width: 2 * scaleFactor
+                    }
 
                     Image {
                         anchors {
@@ -136,9 +141,8 @@ DsaPanel {
                         anchors.centerIn: packageTitleLabel
                         width: packageTitleLabel.width + (8 * scaleFactor)
                         height: packageTitleLabel.height + (8 * scaleFactor)
-                        color: Material.primary
+                        color: C.Calcite.background
                         opacity: 0.5
-                        radius: 2 * scaleFactor
                     }
 
                     Label {
@@ -186,14 +190,18 @@ DsaPanel {
             spacing: 64 * scaleFactor
             visible: packageFrame.currentIndex === 1
 
-            delegate: Rectangle {
+            delegate: Pane {
                 width: parent.width
                 height: width * 0.4
+                padding: 0
 
-                border.color: index === sceneNamesList.currentIndex ? Material.accent : Material.background
-                border.width: index === sceneNamesList.currentIndex ? 2 * scaleFactor : 1 * scaleFactor
-                color: Material.background
-                radius: 2 * scaleFactor
+                Rectangle {
+                    anchors.fill: parent
+                    visible: index === sceneNamesList.currentIndex
+                    color: "transparent"
+                    border.color: C.Calcite.brand
+                    border.width: 2 * scaleFactor
+                }
 
                 Image {
                     anchors {

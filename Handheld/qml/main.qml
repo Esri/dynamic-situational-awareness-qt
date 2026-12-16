@@ -207,11 +207,6 @@ Handheld {
             inputFormat: dsaCoordinateController.inputFormat
             visible: dsaCoordinateController.active
 
-            palette {
-                text: Material.foreground
-                highlight: Material.accent
-            }
-
             font {
                 family: DsaStyles.fontFamily
                 pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
@@ -491,10 +486,13 @@ Handheld {
 
         Drawer {
             id: drawer
+            parent: optionsTool
             width: parent.width
-            height: parent.height - topToolbar.height
+            height: parent.height - optionsTool.configurationsTop
             edge: Qt.BottomEdge
-            interactive: false
+            dragMargin: 0
+            dim: false
+            closePolicy: Popup.CloseOnPressOutside | Popup.CloseOnEscape
 
             onClosed: {
                 // update state for each category

@@ -17,6 +17,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
+import Calcite as C
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
 DsaPanel {
@@ -32,15 +33,19 @@ DsaPanel {
     Component {
         id: tileCacheDelegate
 
-        Rectangle {
+        Pane {
             id: basemapCard
             width: basemapsList.cellWidth - 10 * scaleFactor
             height: basemapsList.cellHeight - 10 * scaleFactor
+            padding: 0
 
-            border.color: index === toolController.selectedBasemapIndex ? Material.accent : Material.background
-            border.width: index === toolController.selectedBasemapIndex ? 2 * scaleFactor : 1 * scaleFactor
-            color: Material.background
-            radius: 2 * scaleFactor
+            Rectangle {
+                anchors.fill: parent
+                visible: index === toolController.selectedBasemapIndex
+                color: "transparent"
+                border.color: C.Calcite.brand
+                border.width: 2 * scaleFactor
+            }
 
             Image {
                 source: thumbnailUrl;
@@ -55,9 +60,8 @@ DsaPanel {
                 anchors.centerIn: tileCacheTitle
                 width: tileCacheTitle.width + (8 * scaleFactor)
                 height: tileCacheTitle.height + (8 * scaleFactor)
-                color: Material.primary
+                color: C.Calcite.background
                 opacity: 0.5
-                radius: 2 * scaleFactor
             }
 
             Label {

@@ -25,10 +25,6 @@ DsaPanel {
     clip: true
     title: qsTr("Alert Conditions")
 
-    background: Rectangle {
-        color: C.Calcite.foreground1
-    }
-
     property bool isMobile
     property alias pickMode: toolController.pickMode
     property bool  toolActive: toolController.active
@@ -58,7 +54,7 @@ DsaPanel {
         }
         highlight: Rectangle {
             radius: 5 * scaleFactor
-            color: Material.accent
+            color: C.Calcite.brand
             opacity: 0.5
         }
         highlightFollowsCurrentItem: isMobile
@@ -135,6 +131,9 @@ DsaPanel {
                     id: conditionMenu
                     width: 125 * scaleFactor
 
+                    background: Rectangle {
+                        color: C.Calcite.foreground1
+                    }   
 
                     MenuItem {
                         font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
@@ -180,6 +179,10 @@ DsaPanel {
                 id: editMenu
                 width: parent.width
 
+                background: Rectangle {
+                    color: C.Calcite.foreground1
+                }
+
                 Column {
                     anchors.margins: 10 * scaleFactor
                     width: parent.width
@@ -200,12 +203,16 @@ DsaPanel {
 
                     TextField {
                         id: editConditionName
-                        color: parent.nameAlreadyInUse ? "red" : Material.accent
                         font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                         width: parent.width * 0.9
                         horizontalAlignment: Text.AlignLeft
                         verticalAlignment: Text.AlignVCenter
                         text: conditionName
+
+                        Binding on color {
+                            when: editConditionName.parent.nameAlreadyInUse
+                            value: C.Calcite.danger
+                        }
                     }
 
                     Row {
@@ -215,6 +222,7 @@ DsaPanel {
                             id: keepEditsButton
                             icon.source: DsaResources.iconComplete
                             enabled: parent.parent.valid
+                            background.visible: highlighted
 
                             onClicked: {
                                 editMenu.close();
@@ -230,6 +238,7 @@ DsaPanel {
                         IconToolButton {
                             id: cancelEditsButton
                             icon.source: DsaResources.iconClose
+                            background.visible: highlighted
 
                             onClicked: {
                                 editMenu.close();
@@ -245,6 +254,10 @@ DsaPanel {
         id: editMobileMenu
         width: parent.width
         y: parent.height - height
+
+        background: Rectangle {
+            color: C.Calcite.foreground1
+        }
 
         Column {
             anchors.margins: 10 * scaleFactor
@@ -266,12 +279,16 @@ DsaPanel {
 
             TextField {
                 id: editConditionMobileName
-                color: parent.nameAlreadyInUseMobile ? "red" : Material.accent
                 font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                 width: parent.width * 0.9
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter
                 text: conditionsList.currentName
+
+                Binding on color {
+                    when: editConditionMobileName.parent.nameAlreadyInUseMobile
+                    value: C.Calcite.danger
+                }
             }
 
             Row {
@@ -280,6 +297,7 @@ DsaPanel {
                 IconToolButton {
                     icon.source: DsaResources.iconComplete
                     enabled: parent.parent.validMobile
+                    background.visible: highlighted
 
                     onClicked: {
                         if (conditionsList.currentName !== editConditionMobileName.text)
@@ -295,6 +313,7 @@ DsaPanel {
 
                 IconToolButton {
                     icon.source: DsaResources.iconClose
+                    background.visible: highlighted
 
                     onClicked: {
                         editMobileMenu.close();
@@ -337,6 +356,9 @@ DsaPanel {
             anchors {
                 fill: mobileActionColumn
                 margins: -10 * scaleFactor
+            }
+            background: Rectangle {
+                color: C.Calcite.foreground1
             }
         }
 
@@ -383,7 +405,6 @@ DsaPanel {
                 bottom: parent.bottom
                 margins: 10 * scaleFactor
             }
-
             MenuItem {
                 font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                 width: parent.width

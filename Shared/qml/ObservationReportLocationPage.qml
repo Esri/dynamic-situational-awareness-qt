@@ -17,6 +17,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
+import Calcite as C
 import Esri.ArcGISRuntime.OpenSourceApps.DSA
 
 Item {
@@ -112,7 +113,7 @@ Item {
             margins: 16 * scaleFactor
         }
         width: parent.width * 0.75
-        color: Material.foreground
+        color: C.Calcite.text1
         font {
             pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
             family: DsaStyles.fontFamily
@@ -131,11 +132,12 @@ Item {
 
         Rectangle {
             anchors.fill: parent
+            z: -1
+            color: C.Calcite.foreground1
             border {
-                color: Material.accent
+                color: C.Calcite.brand
                 width: 1 * scaleFactor
             }
-            color: "transparent"
         }
 
         Label {
@@ -149,7 +151,6 @@ Item {
             opacity: 0.5
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
-            color: Material.accent
 
             text: "<enter location description>"
         }

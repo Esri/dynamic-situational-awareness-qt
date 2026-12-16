@@ -64,7 +64,6 @@ DsaPanel {
         verticalAlignment: Text.AlignVCenter
         horizontalAlignment: Text.AlignHCenter
         font.pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
-        color: Material.accent
         text: reportFrame.currentItem.instruction
     }
 

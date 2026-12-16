@@ -23,14 +23,16 @@ RowLayout {
         horizontalCenter: parent.horizontalCenter
         bottomMargin: footer.bottomMargin
     }
+    width: Math.min(implicitWidth, Math.max(0, parent.width - 16 * scaleFactor))
 
     Button {
         enabled: footer.backEnabled
         opacity: enabled ? 1.0 : 0.0
         Layout.margins: 4 * footer.scaleFactor
-        Material.roundedScale: Material.NotRounded
-        height: nextButton.height
-        width: nextButton.width
+        Layout.fillWidth: true
+        Layout.minimumWidth: 0
+        Layout.preferredHeight: 32 * footer.scaleFactor
+        Layout.preferredWidth: 64 * footer.scaleFactor
         text: "Back"
         leftPadding: 0
         rightPadding: 0
@@ -68,18 +70,18 @@ RowLayout {
     }
 
     Button {
-        id: nextButton
         enabled: footer.nextEnabled
         opacity: enabled ? 1.0 : 0.0
+        Layout.fillWidth: true
+        Layout.minimumWidth: 0
+        Layout.preferredHeight: 32 * footer.scaleFactor
+        Layout.preferredWidth: 64 * footer.scaleFactor
         Layout.margins: {
             left: 0
             top: 4 * footer.scaleFactor
             right: 4 * footer.scaleFactor
             bottom: 4 * footer.scaleFactor
         }
-        Material.roundedScale: Material.NotRounded
-        height: 32 * footer.scaleFactor
-        width: 64 * footer.scaleFactor
         text: "Next"
         leftPadding: 0
         rightPadding: 0

@@ -127,11 +127,6 @@ Pane {
                 width: 36 * scaleFactor
                 height: width
 
-                background: Rectangle {
-                    anchors.fill: closeButton
-                    color: Material.primary
-                }
-
                 Image {
                     anchors.fill: parent
                     source: iconSource

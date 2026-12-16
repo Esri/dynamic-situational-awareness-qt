@@ -50,7 +50,6 @@ Pane {
         verticalAlignment: Text.AlignVCenter
         horizontalAlignment: Text.AlignHCenter
         font.pixelSize: DsaStyles.titleFontPixelSize * scaleFactor
-        color: Material.accent
         text: "Create new Condition"
     }
 
@@ -82,7 +81,6 @@ Pane {
         verticalAlignment: Text.AlignVCenter
         horizontalAlignment: Text.AlignHCenter
         font.pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
-        color: Material.accent
         text: conditionFrame.currentItem.instruction
     }
 

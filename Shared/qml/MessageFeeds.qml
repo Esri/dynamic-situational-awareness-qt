@@ -28,10 +28,6 @@ DsaPanel {
     leftActionText: panelState === panelStateFeeds ? "" : qsTr("< Feeds")
     showLeftTitleAction: panelState !== panelStateFeeds
 
-    background: Rectangle {
-        color: C.Calcite.foreground1
-    }
-
     property alias controller: toolController
     property bool isMobile
     property real spinBoxHeight: DsaStyles.titleFontPixelSize * 1.6 * scaleFactor
@@ -80,7 +76,7 @@ DsaPanel {
             highlightMoveVelocity: 10000
             highlight: Rectangle {
                 radius: 5 * scaleFactor
-                color: Material.accent
+                color: C.Calcite.brand
                 opacity: 0.5
             }
             delegate: ItemDelegate {
@@ -135,6 +131,10 @@ DsaPanel {
                         id: feedMenu
                         width: 150 * scaleFactor
 
+                        background: Rectangle {
+                            color: C.Calcite.foreground1
+                        }
+
                         MenuItem {
                             font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                             text: qsTr("Track Display")
@@ -183,13 +183,6 @@ DsaPanel {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 32 * scaleFactor
                 Layout.bottomMargin: trackControlSpacing
-
-                Rectangle {
-                    anchors.fill: parent
-                    radius: 5 * scaleFactor
-                    color: Material.accent
-                    opacity: 0.5
-                }
 
                 RowLayout {
                     anchors {
@@ -270,7 +263,7 @@ DsaPanel {
                             radius: width / 2
                             color: modelData
                             border {
-                                color: Material.foreground
+                                color: C.Calcite.text1
                                 width: 1 * scaleFactor
                             }
 
@@ -357,7 +350,7 @@ DsaPanel {
                             radius: width / 2
                             color: modelData
                             border {
-                                color: Material.foreground
+                                color: C.Calcite.text1
                                 width: 1 * scaleFactor
                             }
 
@@ -395,11 +388,9 @@ DsaPanel {
                     Layout.topMargin: trackDividerSpacing
                     spacing: trackSectionSpacing
 
-                    Rectangle {
-                        color: "gray"
+                    ToolSeparator {
+                        orientation: Qt.Horizontal
                         Layout.fillWidth: true
-                        radius: 5 * scaleFactor
-                        height: 5 * scaleFactor
                     }
 
                     Label {
@@ -452,13 +443,6 @@ DsaPanel {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 32 * scaleFactor
 
-                Rectangle {
-                    anchors.fill: parent
-                    radius: 5 * scaleFactor
-                    color: Material.accent
-                    opacity: 0.5
-                }
-
                 RowLayout {
                     anchors {
                         horizontalCenter: parent.horizontalCenter
@@ -499,11 +483,6 @@ DsaPanel {
 
                     width: searchClearButtonSize
                     height: searchClearButtonSize
-
-                    background: Rectangle {
-                        anchors.fill: parent
-                        color: Material.primary
-                    }
 
                     Image {
                         anchors.fill: parent
@@ -565,6 +544,9 @@ DsaPanel {
                         Menu {
                             id: resultActionsMenu
                             width: 150 * scaleFactor
+                            background: Rectangle {
+                                color: C.Calcite.foreground1
+                            }
 
                             function selectAction(action) {
                                 close();
@@ -614,6 +596,9 @@ DsaPanel {
             anchors {
                 fill: mobileResultActionsColumn
                 margins: -10 * scaleFactor
+            }
+            background: Rectangle {
+                color: C.Calcite.foreground1
             }
         }
 
@@ -719,6 +704,9 @@ DsaPanel {
                 fill: mobileActionColumn
                 margins: -10 * scaleFactor
             }
+            background: Rectangle {
+                color: C.Calcite.foreground1
+            }
         }
 
         MouseArea {
@@ -763,7 +751,6 @@ DsaPanel {
                 bottom: parent.bottom
                 margins: 10 * scaleFactor
             }
-
             MenuItem {
                 font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                 width: parent.width

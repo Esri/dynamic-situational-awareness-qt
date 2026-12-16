@@ -49,6 +49,8 @@ Item {
             top: parent.top
             margins: 16 * scaleFactor
         }
+        spacing: 4 * scaleFactor
+
         ButtonGroup {
             id: spatialOperationGroup
         }

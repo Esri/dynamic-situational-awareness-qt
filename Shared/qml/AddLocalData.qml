@@ -61,14 +61,11 @@ DsaPanel {
             text: fileName
             width: localDataList.width
 
-            contentItem: Label {
-                rightPadding: control.indicator.width + control.spacing
-                text: control.text
-                font: control.font
-                opacity: enabled ? 1.0 : 0.3
-                elide: Text.ElideRight
-                horizontalAlignment: Text.AlignLeft
-                verticalAlignment: Text.AlignVCenter
+            Binding {
+                target: control.contentItem
+                property: "horizontalAlignment"
+                value: Text.AlignLeft
+                when: control.contentItem && control.contentItem.hasOwnProperty("horizontalAlignment")
             }
 
             onClicked: {
@@ -114,12 +111,11 @@ DsaPanel {
             text: "Add as elevation source"
             checked: false
             visible: filter.currentText.indexOf("Raster") !== -1 || filter.currentText.indexOf("All")  !== -1 || filter.currentText.indexOf("tpk") !== -1
-            contentItem: Label {
-                text: elevationCheckbox.text
-                font: elevationCheckbox.font
-                verticalAlignment: Text.AlignVCenter
-                horizontalAlignment: Text.AlignHCenter
-                leftPadding: elevationCheckbox.indicator.width + elevationCheckbox.spacing
+            verticalPadding: 8 * scaleFactor
+            Binding {
+                target: elevationCheckbox.contentItem
+                property: "horizontalAlignment"
+                value: Text.AlignHCenter
             }
         }
 

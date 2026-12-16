@@ -195,29 +195,8 @@ Item {
             Switch {
                 id: control
                 anchors.horizontalCenter: parent.horizontalCenter
-                width: DsaStyles.secondaryIconSize * 1.25 * scaleFactor
-                height: width
 
                 checked: toolController.activeViewshed360Mode
-
-                indicator: Rectangle {
-                    implicitWidth: parent.width * 0.75
-                    implicitHeight: parent.height * 0.4
-                    x: control.leftPadding
-                    y: parent.height / 2 - height / 2
-                    radius: 13
-                    color: control.checked ? Material.accent : "#ffffff"
-                    border.color: Material.background
-
-                    Rectangle {
-                        x: control.checked ? parent.width - width : 0
-                        width: height
-                        height: parent.height
-                        radius: height
-                        color: control.down ? "#cccccc" : "#ffffff"
-                        border.color: Material.background
-                    }
-                }
 
                 onCheckedChanged: {
                     toolController.activeViewshed360Mode = checked;
@@ -314,26 +293,6 @@ Item {
 
         model: toolController.activeMode === ViewshedController.AddMyLocationViewshed360 ? trackModel : allAnglesModel
         font.pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
-
-        background: Rectangle {
-            color: Material.primary
-            border.color: Material.accent
-            border.width: 1 * scaleFactor
-            radius: 2 * scaleFactor
-            anchors.fill: parent
-        }
-
-        delegate: ItemDelegate {
-            width: angleSelector.width
-            contentItem: Text {
-                text: modelData
-                color: highlighted ? Material.accent : Material.foreground
-                font: angleSelector.font
-                elide: Text.ElideRight
-                verticalAlignment: Text.AlignVCenter
-            }
-            highlighted: angleSelector.highlightedIndex === index
-        }
     }
 
     Slider {

@@ -71,10 +71,9 @@ Item {
                 }
             }
 
-            Rectangle {
+            ToolSeparator {
+                orientation: Qt.Horizontal
                 width: parent.width
-                height: 1 * scaleFactor
-                color: Material.foreground
             }
 
             Label {

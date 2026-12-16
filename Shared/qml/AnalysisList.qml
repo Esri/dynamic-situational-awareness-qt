@@ -26,10 +26,6 @@ DsaPanel {
     title: "Analysis List"
     clip: true
 
-    background: Rectangle {
-        color: C.Calcite.foreground1
-    }
-
     property bool isMobile
 
     // Create the controller
@@ -53,7 +49,7 @@ DsaPanel {
         highlightFollowsCurrentItem: isMobile
         highlight: Rectangle {
             radius: 5 * scaleFactor
-            color: Material.accent
+            color: C.Calcite.brand
             opacity: 0.5
         }
         delegate: ItemDelegate {
@@ -106,6 +102,9 @@ DsaPanel {
                 Menu {
                     id: vehicleMenu
                     width: 125 * scaleFactor
+                    background: Rectangle {
+                        color: C.Calcite.foreground1
+                    }
 
                     MenuItem {
                         font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
@@ -159,6 +158,9 @@ DsaPanel {
                 fill: mobileActionColumn
                 margins: -10 * scaleFactor
             }
+            background: Rectangle {
+                color: C.Calcite.foreground1
+            }
         }
 
         MouseArea {
@@ -203,7 +205,6 @@ DsaPanel {
                 bottom: parent.bottom
                 margins: 10 * scaleFactor
             }
-
             MenuItem {
                 font.pixelSize: DsaStyles.bodyFontPixelSize * scaleFactor
                 width: parent.width

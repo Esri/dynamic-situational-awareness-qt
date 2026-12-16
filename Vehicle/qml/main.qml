@@ -205,11 +205,6 @@ Vehicle {
             inputFormat: dsaCoordinateController.inputFormat
             visible: dsaCoordinateController.active
 
-            palette {
-                text: Material.foreground
-                highlight: Material.accent
-            }
-
             font {
                 family: DsaStyles.fontFamily
                 pixelSize: DsaStyles.toolFontPixelSize * scaleFactor
@@ -484,11 +479,14 @@ Vehicle {
 
         Drawer {
             id: drawer
+            parent: optionsTool
             width: 272 * scaleFactor
-            height: sceneView.height - 20 * scaleFactor // approximation for attribution text
+            height: parent.height - optionsTool.configurationsTop
             edge: Qt.RightEdge
-            y: topToolbar.height
-            interactive: false
+            y: optionsTool.configurationsTop
+            dragMargin: 0
+            dim: false
+            closePolicy: Popup.CloseOnPressOutside | Popup.CloseOnEscape
 
             onClosed: {
                 // update state for each category

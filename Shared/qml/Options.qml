@@ -64,7 +64,6 @@ Pane {
             when: bar.currentItem?.enabled ?? false
         }
 
-        // The fallback tab bar's highlight contains the selection underline.
         Binding {
             target: bar.contentItem?.highlightItem?.children[0] ?? null
             property: "color"

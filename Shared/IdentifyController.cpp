@@ -132,7 +132,20 @@ void IdentifyController::showPopups(const QHash<QString, QList<GeoElement*>>& ge
 
   for (const auto& [title, geoElements] : geoElementsByTitle.asKeyValueRange())
   {
+    // add any dynamic entity types first
+    QList<GeoElement*> nonEntities{};
     for (auto* geoElement : geoElements)
+    {
+      if (auto* de = dynamic_cast<DynamicEntity*>(geoElement); de)
+      {
+        addGeoElementPopup(geoElement, title);
+        continue;
+      }
+      nonEntities.push_back(geoElement);
+    }
+
+    // add everything else
+    for (auto* geoElement : nonEntities)
     {
       addGeoElementPopup(geoElement, title);
     }

@@ -211,6 +211,8 @@ DsaPanel {
             CheckBox {
                 id: switchObservations
                 Layout.topMargin: trackSectionSpacing
+                Layout.minimumHeight: indicator ? indicator.height + topPadding + bottomPadding : implicitHeight
+                verticalPadding: 8 * scaleFactor
                 checked: toolController.selectedFeed ? toolController.selectedFeed.showPreviousObservations : false
                 onCheckedChanged: {
                     if (toolController.selectedFeed)
@@ -297,7 +299,9 @@ DsaPanel {
             // TRACK LINE
             CheckBox {
                 id: switchTrackLine
-                Layout.topMargin: switchObservations.checked ? trackSectionSpacing : 0
+                Layout.topMargin: switchObservations.checked ? trackSectionSpacing : trackControlSpacing
+                Layout.minimumHeight: indicator ? indicator.height + topPadding + bottomPadding : implicitHeight
+                verticalPadding: 8 * scaleFactor
                 checked: toolController.selectedFeed ? toolController.selectedFeed.showTrackLine : false
                 onCheckedChanged: {
                     if (toolController.selectedFeed)

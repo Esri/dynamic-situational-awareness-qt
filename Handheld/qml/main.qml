@@ -25,8 +25,39 @@ import Esri.ArcGISRuntime.Toolkit as Toolkit
 
 Handheld {
     id: appRoot
-    width: 320 * scaleFactor
-    height: 480 * scaleFactor
+
+    states: [
+        State {
+          name: "device"
+          PropertyChanges {
+              target: appRoot
+              height: undefined
+              width: undefined
+              anchors.fill: parent
+              anchors.leftMargin: adjustedMargins.left
+              anchors.topMargin: adjustedMargins.top
+              anchors.rightMargin: adjustedMargins.right
+              anchors.bottomMargin: adjustedMargins.bottom
+          }
+        },
+        State {
+            name: "desktop"
+            PropertyChanges {
+                target: appRoot
+                height: 480 * scaleFactor
+                width: 320 * scaleFactor
+                anchors.fill: undefined
+                anchors.leftMargin: undefined
+                anchors.topMargin: undefined
+                anchors.rightMargin: undefined
+                anchors.bottomMargin: undefined
+            }
+        }
+    ]
+
+    onAdjustedMarginsChanged: {
+        state = Qt.platform.os === "android" ? "device" : "desktop";
+    }
 
     property real scaleFactor: (Screen.logicalPixelDensity * 25.4) / (Qt.platform.os === "windows" || Qt.platform.os === "linux" ? 96 : 72)
     property alias messageFeeds: messageFeedsTool

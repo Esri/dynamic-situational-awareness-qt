@@ -98,6 +98,8 @@ using namespace Esri::ArcGISRuntime;
 QObject* dsaStylesProvider(QQmlEngine* engine, QJSEngine* scriptEngine);
 QObject* dsaResourcesProvider(QQmlEngine* engine, QJSEngine* scriptEngine);
 
+static bool s_colorSchemeChangeSignalConnected = false;
+
 int main(int argc, char *argv[])
 {
 #ifdef Q_OS_ANDROID
@@ -180,6 +182,30 @@ int main(int argc, char *argv[])
   // To quit via Qt.quit() from QML, you must connect the QQmlEngine::quit()
   // signal to the QCoreApplication::quit() slot
   QObject::connect(view.engine(), &QQmlEngine::quit, &QCoreApplication::quit);
+
+#ifdef Q_OS_ANDROID
+  QObject::connect(&view, &QQuickView::statusChanged, &view, [&view](const QQuickView::Status status)
+  {
+    if (s_colorSchemeChangeSignalConnected || status != QQuickView::Status::Ready)
+    {
+      return;
+    }
+
+    const QStyleHints* styleHints = QGuiApplication::styleHints();
+    if (!styleHints)
+    {
+      return;
+    }
+
+    // set the appropriate background color based on system theme and connect to the changed signal
+    s_colorSchemeChangeSignalConnected = true;
+    view.setColor(styleHints->colorScheme() == Qt::ColorScheme::Light ? Qt::white : Qt::black);
+    QObject::connect(styleHints, &QStyleHints::colorSchemeChanged, &view, [&view](Qt::ColorScheme colorScheme)
+    {
+      view.setColor(colorScheme == Qt::ColorScheme::Light ? Qt::white : Qt::black);
+    });
+  });
+#endif
 
   // Set the source
   view.setSource(QUrl(kApplicationSourceUrl));

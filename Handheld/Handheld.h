@@ -18,6 +18,7 @@
 #define HANDHELD_H
 
 // Qt headers
+#include <QMarginsF>
 #include <QQuickItem>
 
 namespace Esri::ArcGISRuntime {
@@ -38,15 +39,22 @@ public:
   Handheld(QQuickItem* parent = nullptr);
   ~Handheld();
 
+  Q_PROPERTY(QMarginsF adjustedMargins READ adjustedMargins NOTIFY adjustedMarginsChanged)
+
   void componentComplete() override;
   Q_INVOKABLE void resetToDefaultScene();
+  QMarginsF adjustedMargins() const { return m_adjustedMargins; }
 
 signals:
   void errorOccurred(const QString& message, const QString& additionalMessage);
+  void adjustedMarginsChanged();
 
 private:
   Esri::ArcGISRuntime::SceneQuickView*    m_sceneView = nullptr;
   DsaController*                          m_controller = nullptr;
+  QMarginsF m_adjustedMargins{0, 0, 0, 0};
+  QMetaObject::Connection m_adjustedMarginsChangedConnection;
+  void adjustMargins(Qt::ScreenOrientation orientation = Qt::ScreenOrientation::PrimaryOrientation);
 };
 
 } // Handheld

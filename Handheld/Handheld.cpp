@@ -20,13 +20,10 @@
 #include "Handheld.h"
 
 // C++ API headers
-#include "IdentifyGraphicsOverlayResult.h"
-#include "IdentifyLayerResult.h"
 #include "SceneQuickView.h"
 
 // DSA headers
 #include "DsaController.h"
-#include "ToolManager.h"
 #include "ToolResourceProvider.h"
 
 using namespace Esri::ArcGISRuntime;
@@ -54,6 +51,8 @@ Handheld::~Handheld()
 void Handheld::componentComplete()
 {
   QQuickItem::componentComplete();
+
+  adjustMargins();
 
   // find QML SceneView component
   m_sceneView = findChild<SceneQuickView*>("sceneView");
@@ -101,6 +100,73 @@ void Handheld::componentComplete()
 void Handheld::resetToDefaultScene()
 {
   m_controller->resetToDefaultScene();
+}
+
+void Handheld::adjustMargins(Qt::ScreenOrientation)
+{
+#ifdef Q_OS_ANDROID
+  std::vector<QJniObject> jniObjects{};
+  jniObjects.reserve(4);
+  jniObjects.emplace_back(QNativeInterface::QAndroidApplication::context());
+  const static std::vector<std::pair<const char*, const char*>> methodsAndTypesChain{
+    {"getWindow", "()Landroid/view/Window;"},
+    {"getDecorView", "()Landroid/view/View;"},
+    {"getRootWindowInsets", "()Landroid/view/WindowInsets;"},
+  };
+  for (const auto& [methodName, typeName] : methodsAndTypesChain)
+  {
+    QJniObject& previous = jniObjects.back();
+    if (!previous.isValid())
+    {
+      // terminate if an invalid jni object exists anywhere in the chain of
+      // properties from the context to the root window insets
+      return;
+    }
+    jniObjects.emplace_back(previous.callObjectMethod(methodName, typeName));
+  }
+  QJniObject& rootInsets = jniObjects.back();
+
+  QScreen* primaryScreen = QGuiApplication::primaryScreen();
+  if (!primaryScreen)
+  {
+    return;
+  }
+
+  if (!m_adjustedMarginsChangedConnection)
+  {
+    m_adjustedMarginsChangedConnection =
+      connect(primaryScreen, &QScreen::primaryOrientationChanged, this, &Handheld::adjustMargins);
+  }
+
+  // get device pixel ratio
+  qreal dpr = primaryScreen->devicePixelRatio();
+  Q_ASSERT(dpr != 0);
+
+  if (QNativeInterface::QAndroidApplication::sdkVersion() >= 30)
+  {
+    // Combine systemBars() [type 7] and displayCutout() [type 128]
+    jint systemBarsType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "systemBars", "()I");
+    jint cutoutType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "displayCutout", "()I");
+
+    QJniObject insets = rootInsets.callObjectMethod("getInsets", "(I)Landroid/graphics/Insets;", static_cast<size_t>(systemBarsType) | static_cast<size_t>(cutoutType));
+    if (insets.isValid())
+    {
+      m_adjustedMargins.setLeft(insets.getField<jint>("left") / dpr);
+      m_adjustedMargins.setTop(insets.getField<jint>("top") / dpr);
+      m_adjustedMargins.setRight(insets.getField<jint>("right") / dpr);
+      m_adjustedMargins.setBottom(insets.getField<jint>("bottom") / dpr);
+    }
+  }
+  else
+  {
+    // Fallback for Android 9–10 (API 28–29)
+    m_adjustedMargins.setLeft(rootInsets.callMethod<jint>("getSystemWindowInsetLeft", "()I") / dpr);
+    m_adjustedMargins.setTop(rootInsets.callMethod<jint>("getSystemWindowInsetTop", "()I") / dpr);
+    m_adjustedMargins.setRight(rootInsets.callMethod<jint>("getSystemWindowInsetRight", "()I") / dpr);
+    m_adjustedMargins.setBottom(rootInsets.callMethod<jint>("getSystemWindowInsetBottom", "()I") / dpr);
+  }
+#endif
+  emit adjustedMarginsChanged();
 }
 
 } // Handheld

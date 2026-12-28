@@ -26,6 +26,15 @@
 #include "DsaController.h"
 #include "ToolResourceProvider.h"
 
+#ifdef Q_OS_ANDROID
+#include <QCoreApplication>
+#include <QGuiApplication>
+#include <QJniObject>
+#include <QScreen>
+#include <utility>
+#include <vector>
+#endif
+
 using namespace Esri::ArcGISRuntime;
 
 namespace Dsa {
@@ -120,7 +129,7 @@ void Handheld::adjustMargins(Qt::ScreenOrientation)
   };
   for (const auto& [methodName, typeName] : methodsAndTypesChain)
   {
-    QJniObject& previous = jniObjects.back();
+    const QJniObject& previous = jniObjects.back();
     if (!previous.isValid())
     {
       // terminate if an invalid jni object exists anywhere in the chain of
@@ -129,9 +138,15 @@ void Handheld::adjustMargins(Qt::ScreenOrientation)
     }
     jniObjects.emplace_back(previous.callObjectMethod(methodName, typeName));
   }
-  QJniObject& rootInsets = jniObjects.back();
 
-  QScreen* primaryScreen = QGuiApplication::primaryScreen();
+  // verify the root insets object
+  const QJniObject& rootInsets = jniObjects.back();
+  if (!rootInsets.isValid())
+  {
+    return;
+  }
+
+  const QScreen* primaryScreen = QGuiApplication::primaryScreen();
   if (!primaryScreen)
   {
     return;
@@ -144,7 +159,7 @@ void Handheld::adjustMargins(Qt::ScreenOrientation)
   }
 
   // get device pixel ratio
-  qreal dpr = primaryScreen->devicePixelRatio();
+  const qreal dpr = primaryScreen->devicePixelRatio();
   Q_ASSERT(dpr != 0);
 
   if (QNativeInterface::QAndroidApplication::sdkVersion() >= 30)

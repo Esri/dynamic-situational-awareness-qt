@@ -71,6 +71,7 @@
 
 #ifdef Q_OS_ANDROID
 #include <cstdlib>
+#include <QStyleHints>
 #endif
 
 //------------------------------------------------------------------------------

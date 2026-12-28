@@ -160,10 +160,10 @@ void Handheld::adjustMargins(Qt::ScreenOrientation)
   if (QNativeInterface::QAndroidApplication::sdkVersion() >= 30)
   {
     // Combine systemBars() [type 7] and displayCutout() [type 128]
-    jint systemBarsType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "systemBars", "()I");
-    jint cutoutType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "displayCutout", "()I");
+    const jint systemBarsType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "systemBars", "()I");
+    const jint cutoutType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "displayCutout", "()I");
 
-    QJniObject insets = rootInsets.callObjectMethod("getInsets", "(I)Landroid/graphics/Insets;", static_cast<size_t>(systemBarsType) | static_cast<size_t>(cutoutType));
+    const QJniObject insets = rootInsets.callObjectMethod("getInsets", "(I)Landroid/graphics/Insets;", static_cast<size_t>(systemBarsType) | static_cast<size_t>(cutoutType));
     if (insets.isValid())
     {
       m_adjustedMargins.setLeft(insets.getField<jint>("left") / dpr);

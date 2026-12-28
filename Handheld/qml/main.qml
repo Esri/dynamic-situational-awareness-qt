@@ -34,10 +34,10 @@ Handheld {
               height: undefined
               width: undefined
               anchors.fill: parent
-              anchors.leftMargin: adjustedMargins.left
-              anchors.topMargin: adjustedMargins.top
-              anchors.rightMargin: adjustedMargins.right
-              anchors.bottomMargin: adjustedMargins.bottom
+              anchors.leftMargin: marginLeft
+              anchors.topMargin: marginTop
+              anchors.rightMargin: marginRight
+              anchors.bottomMargin: marginBottom
           }
         },
         State {
@@ -55,7 +55,7 @@ Handheld {
         }
     ]
 
-    onAdjustedMarginsChanged: {
+    onMarginsChanged: {
         state = Qt.platform.os === "android" ? "device" : "desktop";
     }
 

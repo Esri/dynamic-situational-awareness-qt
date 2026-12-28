@@ -61,8 +61,6 @@ void Handheld::componentComplete()
 {
   QQuickItem::componentComplete();
 
-  adjustMargins();
-
   // find QML SceneView component
   m_sceneView = findChild<SceneQuickView*>("sceneView");
   connect(m_sceneView, &SceneQuickView::errorOccurred, m_controller, &DsaController::onError);
@@ -74,8 +72,10 @@ void Handheld::componentComplete()
     emit errorOccurred(message, additionalMessage);
   });
 
-  connect(ToolResourceProvider::instance(), &ToolResourceProvider::sceneChanged, this, [this]()
+  connect(ToolResourceProvider::instance(), &ToolResourceProvider::sceneChanged, this, [this]
   {
+    adjustMargins();
+
     m_sceneView->setArcGISScene(m_controller->scene());
   });
 
@@ -109,11 +109,6 @@ void Handheld::componentComplete()
 void Handheld::resetToDefaultScene()
 {
   m_controller->resetToDefaultScene();
-}
-
-QMarginsF Handheld::adjustedMargins() const
-{
-  return m_adjustedMargins;
 }
 
 void Handheld::adjustMargins(Qt::ScreenOrientation)
@@ -186,7 +181,27 @@ void Handheld::adjustMargins(Qt::ScreenOrientation)
     m_adjustedMargins.setBottom(rootInsets.callMethod<jint>("getSystemWindowInsetBottom", "()I") / dpr);
   }
 #endif
-  emit adjustedMarginsChanged();
+  emit marginsChanged();
+}
+
+qreal Handheld::marginLeft() const
+{
+  return m_adjustedMargins.left();
+}
+
+qreal Handheld::marginTop() const
+{
+  return m_adjustedMargins.top();
+}
+
+qreal Handheld::marginRight() const
+{
+  return m_adjustedMargins.right();
+}
+
+qreal Handheld::marginBottom() const
+{
+  return m_adjustedMargins.bottom();
 }
 
 } // Handheld

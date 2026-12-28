@@ -43,7 +43,7 @@ public:
 
   void componentComplete() override;
   Q_INVOKABLE void resetToDefaultScene();
-  QMarginsF adjustedMargins() const { return m_adjustedMargins; }
+  QMarginsF adjustedMargins() const;
 
 signals:
   void errorOccurred(const QString& message, const QString& additionalMessage);

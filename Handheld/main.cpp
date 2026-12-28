@@ -98,7 +98,9 @@ using namespace Esri::ArcGISRuntime;
 QObject* dsaStylesProvider(QQmlEngine* engine, QJSEngine* scriptEngine);
 QObject* dsaResourcesProvider(QQmlEngine* engine, QJSEngine* scriptEngine);
 
+#ifdef Q_OS_ANDROID
 static bool s_colorSchemeChangeSignalConnected = false;
+#endif
 
 int main(int argc, char *argv[])
 {

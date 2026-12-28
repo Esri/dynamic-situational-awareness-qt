@@ -102,6 +102,11 @@ void Handheld::resetToDefaultScene()
   m_controller->resetToDefaultScene();
 }
 
+QMarginsF Handheld::adjustedMargins() const
+{
+  return m_adjustedMargins;
+}
+
 void Handheld::adjustMargins(Qt::ScreenOrientation)
 {
 #ifdef Q_OS_ANDROID

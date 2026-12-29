@@ -71,30 +71,26 @@ DsaPanel {
                     toolController.setViewed(index);
             }
 
-            Image {
+            IconToolButton {
                 id: menuButton
                 anchors {
                     right: parent.right
                     verticalCenter: parent.verticalCenter
                     margins: 5 * scaleFactor
                 }
-                rotation: 90
-                source: DsaResources.iconMenu
+                icon.source: DsaResources.iconMenu
                 height: Math.min(32 * scaleFactor, parent.height)
                 width: height
-
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: {
-                        alertsView.currentIndex = index;
-                        if (!isMobile) {
-                            alertMenu.open();
+                background.visible: false
+                onClicked: {
+                    alertsView.currentIndex = index;
+                    if (!isMobile) {
+                        alertMenu.open();
+                    } else {
+                        if (mobileMenu.isOpen) {
+                            mobileMenu.close();
                         } else {
-                            if (mobileMenu.isOpen) {
-                                mobileMenu.close();
-                            } else {
-                                mobileMenu.open();
-                            }
+                            mobileMenu.open();
                         }
                     }
                 }

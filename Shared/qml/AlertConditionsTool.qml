@@ -96,32 +96,28 @@ DsaPanel {
                 onClicked: conditionEnabled = checked
             }
 
-            Image {
+            IconToolButton {
                 id: menuButton
                 anchors {
                     right: parent.right
                     verticalCenter: conditionDelegate.contentItem.verticalCenter
                     margins: 5 * scaleFactor
                 }
-                rotation: 90
-                source: DsaResources.iconMenu
+                icon.source: DsaResources.iconMenu
                 height: 32 * scaleFactor
                 width: height
-
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: {
-                        conditionsList.currentIndex = index;
-                        if (!isMobile) {
-                            conditionMenu.open();
+                background.visible: false
+                onClicked: {
+                    conditionsList.currentIndex = index;
+                    if (!isMobile) {
+                        conditionMenu.open();
+                    } else {
+                        if (mobileMenu.isOpen) {
+                            mobileMenu.close();
                         } else {
-                            if (mobileMenu.isOpen) {
-                                mobileMenu.close();
-                            } else {
-                                conditionsList.currentLevel = level;
-                                conditionsList.currentName = conditionName;
-                                mobileMenu.open();
-                            }
+                            conditionsList.currentLevel = level;
+                            conditionsList.currentName = conditionName;
+                            mobileMenu.open();
                         }
                     }
                 }

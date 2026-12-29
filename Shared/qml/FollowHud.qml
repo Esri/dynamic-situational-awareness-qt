@@ -95,7 +95,6 @@ Item {
             property string name: "Off"
             anchors.verticalCenter: parent.verticalCenter
             icon.source: DsaResources.iconFollowLocationOff
-            icon.color: "transparent"
             background.visible: highlighted
             onClicked: {
                 followHudRoot.state = name;
@@ -108,7 +107,6 @@ Item {
             property string name: "Follow"
             anchors.verticalCenter: parent.verticalCenter
             icon.source: DsaResources.iconFollowLocation
-            icon.color: "transparent"
             background.visible: highlighted
             onClicked: {
                 followHudRoot.state = name;
@@ -121,7 +119,6 @@ Item {
             property string name: "North Up"
             anchors.verticalCenter: parent.verticalCenter
             icon.source: DsaResources.iconFollowLocationNorthUp
-            icon.color: "transparent"
             background.visible: highlighted
             onClicked: {
                 followHudRoot.state = name;

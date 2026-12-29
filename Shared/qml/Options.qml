@@ -481,22 +481,20 @@ Pane {
                             visible: model.RequiresRestart
                         }
 
-                        Image {
+                        IconToolButton {
                             id: imageCancel
-                            source: "qrc:/Resources/icons/xhdpi/ic_menu_closeclear_dark.png"
+                            icon.source: DsaResources.iconClose
                             height: parent.height
                             width: model.Downloading && model.IsCancellable ? parent.height : 0
+                            background.visible: false
                             anchors {
                                 right: imageDownload.left
                                 verticalCenter: parent.verticalCenter
                             }
-                            MouseArea {
-                                anchors.fill: parent
-                                onClicked: {
-                                    configurationController.cancel(index);
-                                    if (timerDebounce.running)
-                                        imageDownload.visible = true;
-                                }
+                            onClicked: {
+                                configurationController.cancel(index);
+                                if (timerDebounce.running)
+                                    imageDownload.visible = true;
                             }
                         }
 
@@ -511,49 +509,44 @@ Pane {
                             }
                         }
 
-                        Image {
+                        IconToolButton {
                             id: imageDownload
-                            source: "qrc:/Resources/icons/xhdpi/ic_menu_sendmap_dark_d.png"
+                            icon.source: DsaResources.iconDownload
                             height: parent.height
                             width: model.CanDownload ? parent.height : 0
                             enabled: model.CanDownload
+                            background.visible: false
                             anchors {
                                 right: imageRemove.left
                                 verticalCenter: parent.verticalCenter
                             }
-                            MouseArea {
-                                anchors.fill: parent
-                                onClicked: {
-                                    if (downloadOnCooldown)
-                                        return;
+                            onClicked: {
+                                if (downloadOnCooldown)
+                                    return;
 
-                                    downloadOnCooldown = true;
-                                    imageDownload.visible = false;
-                                    configurationController.download(index);
-                                    timerDebounce.start();
-                                }
+                                downloadOnCooldown = true;
+                                imageDownload.visible = false;
+                                configurationController.download(index);
+                                timerDebounce.start();
                             }
-                            rotation: 180
                         }
 
-                        Image {
+                        IconToolButton {
                             id: imageRemove
-                            source: DsaResources.iconTrash
+                            icon.source: DsaResources.iconTrash
                             height: parent.height
                             width: model.CanDelete ? parent.height : 0
+                            background.visible: false
                             anchors {
                                 right: parent.right
                                 verticalCenter: parent.verticalCenter
                             }
-                            MouseArea {
-                                anchors.fill: parent
-                                onClicked: {
-                                    configurationDialogConfirmRemove.configurationName = model.Name
-                                    configurationDialogConfirmRemove.alsoRemoveEntry = !model.Downloaded
-                                    var msg = "Remove '" + model.Name + "' " + (model.Downloaded ? "files from the device?" : "from the list?");
-                                    configurationDialogConfirmRemove.confirmationMessage = msg;
-                                    configurationDialogConfirmRemove.open();
-                                }
+                            onClicked: {
+                                configurationDialogConfirmRemove.configurationName = model.Name
+                                configurationDialogConfirmRemove.alsoRemoveEntry = !model.Downloaded
+                                var msg = "Remove '" + model.Name + "' " + (model.Downloaded ? "files from the device?" : "from the list?");
+                                configurationDialogConfirmRemove.confirmationMessage = msg;
+                                configurationDialogConfirmRemove.open();
                             }
                         }
                     }

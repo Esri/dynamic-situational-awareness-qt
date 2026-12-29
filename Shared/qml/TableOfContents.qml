@@ -72,7 +72,6 @@ DsaPanel {
             text: spatialReferenceOk ? layerName : ""
             font.italic: !spatialReferenceOk
             icon.source: imageSourceForGeomType(index)
-            icon.color: "transparent"
             onClicked: model.layerVisible = !model.layerVisible
 
             CheckBox {
@@ -98,30 +97,26 @@ DsaPanel {
                 elide: Text.ElideMiddle
             }
 
-            Image {
+            IconToolButton {
                 id: menuButton
                 anchors {
                     right: parent.right
                     verticalCenter: parent.verticalCenter
                     margins: 5 * scaleFactor
                 }
-                rotation: 90
-                source: DsaResources.iconMenu
+                icon.source: DsaResources.iconMenu
                 height: Math.min(32 * scaleFactor, parent.height)
                 width: height
-
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: {
-                        layersList.currentIndex = index;
-                        if (!isMobile) {
-                            vehicleMenu.open();
+                background.visible: false
+                onClicked: {
+                    layersList.currentIndex = index;
+                    if (!isMobile) {
+                        vehicleMenu.open();
+                    } else {
+                        if (mobileMenu.isOpen) {
+                            mobileMenu.close();
                         } else {
-                            if (mobileMenu.isOpen) {
-                                mobileMenu.close();
-                            } else {
-                                mobileMenu.open();
-                            }
+                            mobileMenu.open();
                         }
                     }
                 }
@@ -206,7 +201,7 @@ DsaPanel {
                 case TableOfContentsController.SceneLayer:
                     return DsaResources.iconSceneLayer;
                 case TableOfContentsController.VectorTiles:
-                    return DsaResources.iconChooseBasemap;
+                    return DsaResources.iconTileLayer;
                 }
             }
         }

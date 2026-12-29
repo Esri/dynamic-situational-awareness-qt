@@ -63,6 +63,7 @@ RESOURCES += \
     qml/qml.qrc \
     ../Shared/Resources/Resources.qrc \
     ../Shared/Resources/application.qrc \
+    ../Shared/Resources/calcite-icons.qrc \
     ../Shared/qml/shared_qml.qrc \
     ../arcgis-maps-sdk-toolkit-qt/calcite/Calcite/calcite.qrc
 

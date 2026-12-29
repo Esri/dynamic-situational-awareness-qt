@@ -70,30 +70,26 @@ DsaPanel {
                 onClicked: analysisVisible = checked
             }
 
-            Image {
+            IconToolButton {
                 id: menuButton
                 anchors {
                     right: parent.right
                     verticalCenter: parent.verticalCenter
                     margins: 5 * scaleFactor
                 }
-                rotation: 90
-                source: DsaResources.iconMenu
+                icon.source: DsaResources.iconMenu
                 height: Math.min(32 * scaleFactor, parent.height)
                 width: height
-
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: {
-                        analysisList.currentIndex = index;
-                        if (!isMobile) {
-                            vehicleMenu.open();
+                background.visible: false
+                onClicked: {
+                    analysisList.currentIndex = index;
+                    if (!isMobile) {
+                        vehicleMenu.open();
+                    } else {
+                        if (mobileMenu.isOpen) {
+                            mobileMenu.close();
                         } else {
-                            if (mobileMenu.isOpen) {
-                                mobileMenu.close();
-                            } else {
-                                mobileMenu.open();
-                            }
+                            mobileMenu.open();
                         }
                     }
                 }

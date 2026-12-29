@@ -97,31 +97,27 @@ DsaPanel {
                     onClicked: feedVisible = checked
                 }
 
-                Image {
+                IconToolButton {
                     id: menuButton
                     anchors {
                         right: parent.right
                         verticalCenter: parent.verticalCenter
                         margins: 5 * scaleFactor
                     }
-                    rotation: 90
-                    source: DsaResources.iconMenu
+                    icon.source: DsaResources.iconMenu
                     height: Math.min(32 * scaleFactor, parent.height)
                     width: height
-
-                    MouseArea {
-                        anchors.fill: parent
-                        onClicked: {
-                            toolController.selectedFeedIndex = index;
-                            messageFeedsList.currentIndex = index;
-                            if (!isMobile) {
-                                feedMenu.open();
+                    background.visible: false
+                    onClicked: {
+                        toolController.selectedFeedIndex = index;
+                        messageFeedsList.currentIndex = index;
+                        if (!isMobile) {
+                            feedMenu.open();
+                        } else {
+                            if (mobileMenu.isOpen) {
+                                mobileMenu.close();
                             } else {
-                                if (mobileMenu.isOpen) {
-                                    mobileMenu.close();
-                                } else {
-                                    mobileMenu.open();
-                                }
+                                mobileMenu.open();
                             }
                         }
                     }
@@ -477,22 +473,18 @@ DsaPanel {
                 placeholderText: qsTr("Search by track ID...")
                 onTextChanged: toolController.findEntities(text);
 
-                Button {
+                IconToolButton {
                     anchors {
                         right: parent.right
                         verticalCenter: parent.verticalCenter
                         margins: 8 * scaleFactor
                     }
                     visible: textFindEntity.text !== ""
-
+                    scaleFactor: messageFeedsRoot.scaleFactor
                     width: searchClearButtonSize
                     height: searchClearButtonSize
-
-                    Image {
-                        anchors.fill: parent
-                        source: DsaResources.iconClose
-                        fillMode: Image.PreserveAspectFit
-                    }
+                    icon.source: DsaResources.iconClose
+                    background.visible: false
 
                     onClicked: {
                         textFindEntity.text = "";
@@ -518,7 +510,7 @@ DsaPanel {
                             mapToolRow.reset();
                     }
 
-                    Image {
+                    IconToolButton {
                         id: resultActionsButton
                         anchors {
                             right: parent.right
@@ -527,21 +519,16 @@ DsaPanel {
                         }
                         width: 32 * scaleFactor
                         height: width
-                        rotation: 90
-                        source: DsaResources.iconMenu
-                        fillMode: Image.PreserveAspectFit
-
-                        MouseArea {
-                            anchors.fill: parent
-                            onClicked: {
-                                if (!isMobile) {
-                                    resultActionsMenu.open();
-                                } else if (mobileResultActionsMenu.isOpen) {
-                                    mobileResultActionsMenu.close();
-                                } else {
-                                    listEntityResults.currentIndex = index;
-                                    mobileResultActionsMenu.open();
-                                }
+                        icon.source: DsaResources.iconMenu
+                        background.visible: false
+                        onClicked: {
+                            if (!isMobile) {
+                                resultActionsMenu.open();
+                            } else if (mobileResultActionsMenu.isOpen) {
+                                mobileResultActionsMenu.close();
+                            } else {
+                                listEntityResults.currentIndex = index;
+                                mobileResultActionsMenu.open();
                             }
                         }
 

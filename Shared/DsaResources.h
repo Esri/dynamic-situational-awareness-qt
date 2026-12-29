@@ -50,6 +50,7 @@ class DsaResources : public QObject
   Q_PROPERTY(QUrl iconCurrentLocation READ iconCurrentLocation CONSTANT)
   Q_PROPERTY(QUrl iconDistressGray READ iconDistressGray CONSTANT)
   Q_PROPERTY(QUrl iconDistressRed READ iconDistressRed CONSTANT)
+  Q_PROPERTY(QUrl iconDownload READ iconDownload CONSTANT)
   Q_PROPERTY(QUrl iconDraw READ iconDraw CONSTANT)
   Q_PROPERTY(QUrl iconDrawer READ iconDrawer CONSTANT)
   Q_PROPERTY(QUrl iconDsaHome READ iconDsaHome CONSTANT)
@@ -79,6 +80,7 @@ class DsaResources : public QObject
   Q_PROPERTY(QUrl iconSendMap READ iconSendMap CONSTANT)
   Q_PROPERTY(QUrl iconSettings READ iconSettings CONSTANT)
   Q_PROPERTY(QUrl iconSketch READ iconSketch CONSTANT)
+  Q_PROPERTY(QUrl iconTileLayer READ iconTileLayer CONSTANT)
   Q_PROPERTY(QUrl iconTools READ iconTools CONSTANT)
   Q_PROPERTY(QUrl iconTouch READ iconTouch CONSTANT)
   Q_PROPERTY(QUrl iconTrash READ iconTrash CONSTANT)
@@ -128,6 +130,7 @@ private:
   QUrl iconCurrentLocation() const;
   QUrl iconDistressGray() const;
   QUrl iconDistressRed() const;
+  QUrl iconDownload() const;
   QUrl iconDraw() const;
   QUrl iconDrawer() const;
   QUrl iconDsaHome() const;
@@ -157,6 +160,7 @@ private:
   QUrl iconSendMap() const;
   QUrl iconSettings() const;
   QUrl iconSketch() const;
+  QUrl iconTileLayer() const;
   QUrl iconTools() const;
   QUrl iconTouch() const;
   QUrl iconTrash() const;

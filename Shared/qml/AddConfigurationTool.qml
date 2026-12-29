@@ -124,16 +124,12 @@ DsaPanel {
                 Layout.rightMargin: 5
             }
 
-            Image {
-                source: DsaResources.iconBrowse
+            IconToolButton {
                 visible: comboResourceType.currentIndex === 2
+                scaleFactor: addConfigurationRoot.scaleFactor
+                icon.source: DsaResources.iconBrowse
                 Layout.alignment: Qt.AlignRight
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: {
-                        fileDialog.open();
-                    }
-                }
+                onClicked: fileDialog.open()
             }
 
 

@@ -115,9 +115,10 @@ Pane {
                 onClicked: titleActionTriggered()
             }
 
-            Button {
+            IconToolButton {
                 id: closeButton
                 visible: showRightCloseAction
+                scaleFactor: dsaPanel.scaleFactor
                 anchors {
                     right: parent.right
                     verticalCenter: showLeftTitleAction && showRightCloseAction ? actionButtonsRow.verticalCenter : parent.verticalCenter
@@ -126,12 +127,7 @@ Pane {
 
                 width: 36 * scaleFactor
                 height: width
-
-                Image {
-                    anchors.fill: parent
-                    source: iconSource
-                    fillMode: Image.PreserveAspectFit
-                }
+                icon.source: iconSource
 
                 onClicked: closed()
             }

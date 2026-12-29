@@ -37,8 +37,7 @@
 
 using namespace Esri::ArcGISRuntime;
 
-namespace Dsa {
-namespace Vehicle {
+namespace Dsa::Vehicle {
 
 Vehicle::Vehicle(QQuickItem* parent /* = nullptr */):
   QQuickItem(parent),
@@ -107,10 +106,10 @@ void Vehicle::adjustMargins(Qt::ScreenOrientation)
   jniObjects.reserve(4);
   jniObjects.emplace_back(QNativeInterface::QAndroidApplication::context());
   const static std::vector<std::pair<const char*, const char*>> methodsAndTypesChain{
-                                                                                     {"getWindow", "()Landroid/view/Window;"},
-                                                                                     {"getDecorView", "()Landroid/view/View;"},
-                                                                                     {"getRootWindowInsets", "()Landroid/view/WindowInsets;"},
-                                                                                     };
+    {"getWindow", "()Landroid/view/Window;"},
+    {"getDecorView", "()Landroid/view/View;"},
+    {"getRootWindowInsets", "()Landroid/view/WindowInsets;"},
+  };
   for (const auto& [methodName, typeName] : methodsAndTypesChain)
   {
     const QJniObject& previous = jniObjects.back();
@@ -138,8 +137,7 @@ void Vehicle::adjustMargins(Qt::ScreenOrientation)
 
   if (!m_adjustedMarginsChangedConnection)
   {
-    m_adjustedMarginsChangedConnection =
-      connect(primaryScreen, &QScreen::primaryOrientationChanged, this, &Vehicle::adjustMargins);
+    m_adjustedMarginsChangedConnection = connect(primaryScreen, &QScreen::primaryOrientationChanged, this, &Vehicle::adjustMargins);
   }
 
   // get device pixel ratio
@@ -152,7 +150,8 @@ void Vehicle::adjustMargins(Qt::ScreenOrientation)
     const jint systemBarsType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "systemBars", "()I");
     const jint cutoutType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "displayCutout", "()I");
 
-    const QJniObject insets = rootInsets.callObjectMethod("getInsets", "(I)Landroid/graphics/Insets;", static_cast<size_t>(systemBarsType) | static_cast<size_t>(cutoutType));
+    const QJniObject insets =
+      rootInsets.callObjectMethod("getInsets", "(I)Landroid/graphics/Insets;", static_cast<size_t>(systemBarsType) | static_cast<size_t>(cutoutType));
     if (insets.isValid())
     {
       m_adjustedMargins.setLeft(insets.getField<jint>("left") / dpr);
@@ -193,8 +192,7 @@ qreal Vehicle::marginBottom() const
   return m_adjustedMargins.bottom();
 }
 
-} // Vehicle
-} // Dsa
+} // namespace Dsa::Vehicle
 
 // Signal Documentation
 

@@ -37,8 +37,7 @@
 
 using namespace Esri::ArcGISRuntime;
 
-namespace Dsa {
-namespace Handheld {
+namespace Dsa::Handheld {
 
 Handheld::Handheld(QQuickItem* parent /* = nullptr */):
   QQuickItem(parent),
@@ -70,7 +69,7 @@ void Handheld::componentComplete()
   {
     adjustMargins();
 
-    m_sceneView->setArcGISScene(m_controller->scene());
+    m_sceneView->setArcGISScene(ToolResourceProvider::instance()->scene());
   });
 
   m_controller->init(m_sceneView);
@@ -157,7 +156,8 @@ void Handheld::adjustMargins(Qt::ScreenOrientation)
     const jint systemBarsType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "systemBars", "()I");
     const jint cutoutType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "displayCutout", "()I");
 
-    const QJniObject insets = rootInsets.callObjectMethod("getInsets", "(I)Landroid/graphics/Insets;", static_cast<size_t>(systemBarsType) | static_cast<size_t>(cutoutType));
+    const QJniObject insets =
+      rootInsets.callObjectMethod("getInsets", "(I)Landroid/graphics/Insets;", static_cast<size_t>(systemBarsType) | static_cast<size_t>(cutoutType));
     if (insets.isValid())
     {
       m_adjustedMargins.setLeft(insets.getField<jint>("left") / dpr);
@@ -198,8 +198,7 @@ qreal Handheld::marginBottom() const
   return m_adjustedMargins.bottom();
 }
 
-} // Handheld
-} // Dsa
+} // namespace Dsa::Handheld
 
 // Signal Documentation
 /*!

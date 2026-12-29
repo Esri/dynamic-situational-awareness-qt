@@ -46,13 +46,7 @@ Handheld::Handheld(QQuickItem* parent /* = nullptr */):
 {
 }
 
-/*!
-   \brief Destructor
- */
-Handheld::~Handheld()
-{
-}
-
+Handheld::~Handheld() = default;
 
 /*!
    \brief Apply scene to the SceneView.

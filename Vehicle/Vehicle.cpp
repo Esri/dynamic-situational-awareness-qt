@@ -20,18 +20,35 @@
 #include "Vehicle.h"
 
 // C++ API headers
-#include "IdentifyGraphicsOverlayResult.h"
-#include "IdentifyLayerResult.h"
 #include "SceneQuickView.h"
 
 // DSA headers
 #include "DsaController.h"
 #include "ToolResourceProvider.h"
 
+#ifdef Q_OS_ANDROID
+#include <QCoreApplication>
+#include <QGuiApplication>
+#include <QJniObject>
+#include <QScreen>
+#include <utility>
+#include <vector>
+#endif
+
 using namespace Esri::ArcGISRuntime;
 
-namespace Dsa {
-namespace Vehicle {
+namespace
+{
+  enum Margin : size_t
+  {
+    Left,
+    Top,
+    Right,
+    Bottom,
+  };
+} // namespace
+
+namespace Dsa::Vehicle {
 
 Vehicle::Vehicle(QQuickItem* parent /* = nullptr */):
   QQuickItem(parent),
@@ -39,10 +56,11 @@ Vehicle::Vehicle(QQuickItem* parent /* = nullptr */):
 {
 }
 
-Vehicle::~Vehicle()
-{
-}
+Vehicle::~Vehicle() = default;
 
+/*!
+   \brief Apply scene to the SceneView.
+ */
 void Vehicle::componentComplete()
 {
   QQuickItem::componentComplete();
@@ -58,8 +76,10 @@ void Vehicle::componentComplete()
     emit errorOccurred(message, additionalMessage);
   });
 
-  connect(ToolResourceProvider::instance(), &ToolResourceProvider::sceneChanged, this, [this]()
+  connect(ToolResourceProvider::instance(), &ToolResourceProvider::sceneChanged, this, [this]
   {
+    adjustMargins();
+
     m_sceneView->setArcGISScene(ToolResourceProvider::instance()->scene());
   });
 
@@ -90,8 +110,100 @@ void Vehicle::resetToDefaultScene()
   m_controller->resetToDefaultScene();
 }
 
-} // Vehicle
-} // Dsa
+void Vehicle::adjustMargins(Qt::ScreenOrientation)
+{
+#ifdef Q_OS_ANDROID
+  std::vector<QJniObject> jniObjects{};
+  jniObjects.reserve(4);
+  jniObjects.emplace_back(QNativeInterface::QAndroidApplication::context());
+  const static std::vector<std::pair<const char*, const char*>> methodsAndTypesChain{
+    {"getWindow", "()Landroid/view/Window;"},
+    {"getDecorView", "()Landroid/view/View;"},
+    {"getRootWindowInsets", "()Landroid/view/WindowInsets;"},
+  };
+  for (const auto& [methodName, typeName] : methodsAndTypesChain)
+  {
+    const QJniObject& previous = jniObjects.back();
+    if (!previous.isValid())
+    {
+      // terminate if an invalid jni object exists anywhere in the chain of
+      // properties from the context to the root window insets
+      return;
+    }
+    jniObjects.emplace_back(previous.callObjectMethod(methodName, typeName));
+  }
+
+  // verify the root insets object
+  const QJniObject& rootInsets = jniObjects.back();
+  if (!rootInsets.isValid())
+  {
+    return;
+  }
+
+  const QScreen* primaryScreen = QGuiApplication::primaryScreen();
+  if (!primaryScreen)
+  {
+    return;
+  }
+
+  if (!m_adjustedMarginsChangedConnection)
+  {
+    m_adjustedMarginsChangedConnection = connect(primaryScreen, &QScreen::primaryOrientationChanged, this, &Vehicle::adjustMargins);
+  }
+
+  // get device pixel ratio
+  const qreal dpr = primaryScreen->devicePixelRatio();
+  Q_ASSERT(dpr != 0);
+
+  if (QNativeInterface::QAndroidApplication::sdkVersion() >= 30)
+  {
+    // Combine systemBars() [type 7] and displayCutout() [type 128]
+    const jint systemBarsType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "systemBars", "()I");
+    const jint cutoutType = QJniObject::callStaticMethod<jint>("android/view/WindowInsets$Type", "displayCutout", "()I");
+
+    const QJniObject insets =
+      rootInsets.callObjectMethod("getInsets", "(I)Landroid/graphics/Insets;", static_cast<size_t>(systemBarsType) | static_cast<size_t>(cutoutType));
+    if (insets.isValid())
+    {
+      m_adjustedMargins.at(Margin::Left) = insets.getField<jint>("left") / dpr;
+      m_adjustedMargins.at(Margin::Top) = insets.getField<jint>("top") / dpr;
+      m_adjustedMargins.at(Margin::Right) = insets.getField<jint>("right") / dpr;
+      m_adjustedMargins.at(Margin::Bottom) = insets.getField<jint>("bottom") / dpr;
+    }
+  }
+  else
+  {
+    // Fallback for Android 9–10 (API 28–29)
+    m_adjustedMargins.at(Margin::Left) = rootInsets.callMethod<jint>("getSystemWindowInsetLeft", "()I") / dpr;
+    m_adjustedMargins.at(Margin::Top) = rootInsets.callMethod<jint>("getSystemWindowInsetTop", "()I") / dpr;
+    m_adjustedMargins.at(Margin::Right) = rootInsets.callMethod<jint>("getSystemWindowInsetRight", "()I") / dpr;
+    m_adjustedMargins.at(Margin::Bottom) = rootInsets.callMethod<jint>("getSystemWindowInsetBottom", "()I") / dpr;
+  }
+#endif
+  emit marginsChanged();
+}
+
+qreal Vehicle::marginLeft() const
+{
+  return m_adjustedMargins.at(Margin::Left);
+}
+
+qreal Vehicle::marginTop() const
+{
+  return m_adjustedMargins.at(Margin::Top);
+}
+
+qreal Vehicle::marginRight() const
+{
+  return m_adjustedMargins.at(Margin::Right);
+}
+
+qreal Vehicle::marginBottom() const
+{
+  return m_adjustedMargins.at(Margin::Bottom);
+}
+
+} // namespace Dsa::Vehicle
 
 // Signal Documentation
 

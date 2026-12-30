@@ -37,6 +37,17 @@
 
 using namespace Esri::ArcGISRuntime;
 
+namespace
+{
+  enum Margin : size_t
+  {
+    Left,
+    Top,
+    Right,
+    Bottom,
+  };
+} // namespace
+
 namespace Dsa::Handheld {
 
 Handheld::Handheld(QQuickItem* parent /* = nullptr */):
@@ -160,19 +171,19 @@ void Handheld::adjustMargins(Qt::ScreenOrientation)
       rootInsets.callObjectMethod("getInsets", "(I)Landroid/graphics/Insets;", static_cast<size_t>(systemBarsType) | static_cast<size_t>(cutoutType));
     if (insets.isValid())
     {
-      m_adjustedMargins.setLeft(insets.getField<jint>("left") / dpr);
-      m_adjustedMargins.setTop(insets.getField<jint>("top") / dpr);
-      m_adjustedMargins.setRight(insets.getField<jint>("right") / dpr);
-      m_adjustedMargins.setBottom(insets.getField<jint>("bottom") / dpr);
+      m_adjustedMargins.at(Margin::Left) = insets.getField<jint>("left") / dpr;
+      m_adjustedMargins.at(Margin::Top) = insets.getField<jint>("top") / dpr;
+      m_adjustedMargins.at(Margin::Right) = insets.getField<jint>("right") / dpr;
+      m_adjustedMargins.at(Margin::Bottom) = insets.getField<jint>("bottom") / dpr;
     }
   }
   else
   {
     // Fallback for Android 9–10 (API 28–29)
-    m_adjustedMargins.setLeft(rootInsets.callMethod<jint>("getSystemWindowInsetLeft", "()I") / dpr);
-    m_adjustedMargins.setTop(rootInsets.callMethod<jint>("getSystemWindowInsetTop", "()I") / dpr);
-    m_adjustedMargins.setRight(rootInsets.callMethod<jint>("getSystemWindowInsetRight", "()I") / dpr);
-    m_adjustedMargins.setBottom(rootInsets.callMethod<jint>("getSystemWindowInsetBottom", "()I") / dpr);
+    m_adjustedMargins.at(Margin::Left) = rootInsets.callMethod<jint>("getSystemWindowInsetLeft", "()I") / dpr;
+    m_adjustedMargins.at(Margin::Top) = rootInsets.callMethod<jint>("getSystemWindowInsetTop", "()I") / dpr;
+    m_adjustedMargins.at(Margin::Right) = rootInsets.callMethod<jint>("getSystemWindowInsetRight", "()I") / dpr;
+    m_adjustedMargins.at(Margin::Bottom) = rootInsets.callMethod<jint>("getSystemWindowInsetBottom", "()I") / dpr;
   }
 #endif
   emit marginsChanged();
@@ -180,22 +191,22 @@ void Handheld::adjustMargins(Qt::ScreenOrientation)
 
 qreal Handheld::marginLeft() const
 {
-  return m_adjustedMargins.left();
+  return m_adjustedMargins.at(Margin::Left);
 }
 
 qreal Handheld::marginTop() const
 {
-  return m_adjustedMargins.top();
+  return m_adjustedMargins.at(Margin::Top);
 }
 
 qreal Handheld::marginRight() const
 {
-  return m_adjustedMargins.right();
+  return m_adjustedMargins.at(Margin::Right);
 }
 
 qreal Handheld::marginBottom() const
 {
-  return m_adjustedMargins.bottom();
+  return m_adjustedMargins.at(Margin::Bottom);
 }
 
 } // namespace Dsa::Handheld

@@ -18,7 +18,6 @@
 #define HANDHELD_H
 
 // Qt headers
-#include <QMarginsF>
 #include <QQuickItem>
 
 namespace Esri::ArcGISRuntime {
@@ -54,7 +53,7 @@ signals:
 private:
   Esri::ArcGISRuntime::SceneQuickView*    m_sceneView = nullptr;
   DsaController*                          m_controller = nullptr;
-  QMarginsF m_adjustedMargins{0, 0, 0, 0};
+  std::array<qreal, 4> m_adjustedMargins{0, 0, 0, 0};
   QMetaObject::Connection m_adjustedMarginsChangedConnection;
   void adjustMargins(Qt::ScreenOrientation orientation = Qt::ScreenOrientation::PrimaryOrientation);
 
